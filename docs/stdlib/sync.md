@@ -2,7 +2,7 @@
 
 Status: experimental
 
-Synchronisation primitives beyond channels.
+Synchronisation primitives beyond channels. State goroutines share and change together lives in a `MutexCell`; `Mutex` guards code. See https://gossamer-lang.org/docs/stdlib/mutex_cell/.
 
 ## Items
 
@@ -13,9 +13,9 @@ Synchronisation primitives beyond channels.
 | `Channel` | `type Channel` | Bidirectional channel handle. |
 | `Sender` | `type Sender` | The sending end of a channel: `send(v)`, `close()`. |
 | `Receiver` | `type Receiver` | The receiving end of a channel: `recv() -> Option<T>` waits for a value, `None` once it is closed and drained; `try_recv() -> Option<T>` answers at once, `None` when nothing is queued. |
-| `Mutex` | `type Mutex` | Mutual-exclusion lock: `lock()` / `unlock()` around the code it guards. |
+| `Mutex` | `type Mutex` | Mutual-exclusion lock: `lock()` / `unlock()` around the code it guards. It owns no value; state that goroutines change together belongs in a `MutexCell` (https://gossamer-lang.org/docs/stdlib/mutex_cell/). |
 | `RwLock` | `type RwLock` | Reader-writer lock guarding an `i64`: `read`, `write`, `with_read` (calls back with the value read under the shared lock, released first), `with_write` (calls back holding the exclusive lock and stores the answer). |
-| `Shared` | `type Shared` | A value of any type several goroutines reach, every read and write taken under one lock: the place for state that must change together. Build with `Shared::new(v)`; read a copy with `get` or read under the lock with `with`, replace with `set`, and read-modify-write with `update(|mut v| { ..; v })`, which runs the callback on a copy under the lock and stores what it answers only when it returns, so a panic inside leaves the old value and the lock free. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`). |
+| `MutexCell` | `type MutexCell` | A value of any type several goroutines reach, every read and write taken under one lock: the place for state that must change together. Build with `MutexCell::new(v)`; read a copy with `get` or read under the lock with `with`, replace with `set`, and read-modify-write with `update(|mut v| { ..; v })`, which runs the callback on a copy under the lock and stores what it answers only when it returns, so a panic inside leaves the old value and the lock free. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`). When to use it over `Mutex` and `RwLock`: https://gossamer-lang.org/docs/stdlib/mutex_cell/. |
 | `Once` | `type Once` | One-shot initialisation latch: `call(f)` runs `f` the first time and answers whether this call ran it. |
 | `WaitGroup` | `type WaitGroup` | Counts goroutines and waits for them to finish: `add(n)`, `done()`, `wait()`, and `wait_ctx(ctx)`, which answers whether the group finished before `ctx` ended. |
 | `Barrier` | `type Barrier` | Synchronisation barrier across goroutines: `wait()` returns once every party has arrived. |

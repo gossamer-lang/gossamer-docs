@@ -465,6 +465,6 @@ Kotlin defaults to public, Gossamer defaults to private. There is no
 | `@SerialName("key")` / `@Transient` | `#[rename("key")]` / `#[skip]` |
 | `CRC32().apply { update(b) }.value` | `hash::crc32::checksum(b)`, a `u32` |
 | `kotlinx.coroutines.launch` | `spawn(|| { ... })` |
-| `AtomicReference<T>` / `MutableStateFlow<T>` | `sync::Shared<T>`; `update(\|mut v\| { ..; v })` replaces it under one lock |
+| `AtomicReference<T>` / `MutableStateFlow<T>` | `sync::MutexCell<T>`; `update(\|mut v\| { ..; v })` replaces it under one lock |
 | `Mutex()` | `sync::Mutex::new()`; `mutex.withLock { }` is `let guard = m.lock()` |
 | `CountDownLatch(n)` | `sync::WaitGroup::new()` |

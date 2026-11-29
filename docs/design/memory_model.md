@@ -57,8 +57,8 @@ Gossamer establishes these edges:
   actually runs. A `default` arm does not synchronize with another
   goroutine.
 - `Mutex` unlock publishes to a later lock of the same mutex.
-- A `Shared` write (`set`, or an `update` that returns) publishes to a later
-  read or update of the same `Shared`.
+- A `MutexCell` write (`set`, or an `update` that returns) publishes to a later
+  read or update of the same `MutexCell`.
 - `RwLock` write unlock publishes to later readers and writers that
   acquire the same lock. Concurrent readers are mutually compatible but
   do not publish to each other merely by overlapping.

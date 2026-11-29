@@ -302,7 +302,7 @@ reference-counted exactly as regular struct fields would be.
 ## When to reach for `RefCell<T>`-like patterns
 
 You generally don't. Shared aliasing works directly. State goroutines
-share that must change together lives in one `sync::Shared<T>`, of any
+share that must change together lives in one `sync::MutexCell<T>`, of any
 type: `update(|mut v| { ..; v })` changes a copy under the lock and stores
 it only when the closure returns, so a panic inside leaves the value as it
 was and the lock free. A `sync::Mutex` guards code rather than a value,

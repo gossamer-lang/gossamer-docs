@@ -107,7 +107,7 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::sort`](sort.md) | Explicit stable ordering and sorted-sequence search, the deliberate counterpart to Vec's unstable inherent `sort`. |
 | [`std::strconv`](strconv.md) | Conversions between strings and primitive numeric types. |
 | [`std::strings`](strings.md) | String operations. |
-| [`std::sync`](sync.md) | Synchronisation primitives beyond channels. |
+| [`std::sync`](sync.md) | Synchronisation primitives beyond channels. State goroutines share and change together lives in a `MutexCell`; `Mutex` guards code. See https://gossamer-lang.org/docs/stdlib/mutex_cell/. |
 | [`std::term`](term.md) | The terminal a program runs in: detection, size, raw mode, and input, on the standard streams or on a descriptor the program opened (`fs::File::fd` of `/dev/tty` or `CONIN$`). Written in Gossamer over the platform C library. |
 | [`std::testing`](testing.md) | Assertions and sub-test harness helpers. |
 | [`std::text::template`](text_template.md) | Plain-text templates (Go `text/template` style) with no escaping, for configuration, code generation, and mail bodies: `{{ .field }}`, `{{ if }}`/`{{ else }}`, `{{ range }}`, and pipelines. Emit HTML through `html::template`. |

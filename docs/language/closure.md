@@ -71,7 +71,7 @@ fn main() {
 ```
 
 Answer the value through `join()` instead, send it on a channel, or keep it
-in a `sync::Shared`, of any type, updated with `update(|v| ..)` so concurrent
+in a `sync::MutexCell`, of any type, updated with `update(|v| ..)` so concurrent
 writes are not lost (`GL0066`).
 
 Calling a method declared `&mut self` on a captured value is a write too,

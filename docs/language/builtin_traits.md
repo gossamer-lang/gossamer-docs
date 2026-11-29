@@ -541,13 +541,13 @@ cohort { spawn(|| work(value)) }
 
 ### `Sync`
 
-Shared access is the runtime's business, not a marker's: reach for `sync::Mutex` or a channel when goroutines share state.
+Shared access is the runtime's business, not a marker's: keep state goroutines share in a `sync::MutexCell`, or pass it on a channel.
 
 Instead: Remove the block.
 
 <!-- fragment -->
 ```gossamer
-let guard = sync::Mutex::new()
+let cell = sync::MutexCell::new(0)
 ```
 
 ### `Into`

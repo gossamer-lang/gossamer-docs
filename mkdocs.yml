@@ -89,6 +89,7 @@ nav:
       - Prelude (no imports): prelude.md
       - Methods by type: method_support.md
       - Collection patterns: stdlib/collection_patterns.md
+      - "MutexCell: shared state": stdlib/mutex_cell.md
       - Coverage matrix: stdlib_coverage.md
       - Compared with other languages: stdlib_comparison.md
   - Toolchain:
@@ -163,6 +164,7 @@ not_in_nav: |
   /stdlib/*.md
   !/stdlib/index.md
   !/stdlib/collection_patterns.md
+  !/stdlib/mutex_cell.md
   /language/*.md
   !/language/index.md
   !/language/top_level_statements.md

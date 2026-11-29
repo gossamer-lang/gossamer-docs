@@ -496,7 +496,7 @@ Gossamer's `pub(crate)`, and it is the only restricted form: `pub(crate)`,
 | `std::process::Command` | `process::run(program, args)` |
 | `std::process::exit(code)` | `process::exit(code)` |
 | `Path::join` | `path::join(base, part)` |
-| `Arc<Mutex<T>>` holding state | `sync::Shared<T>`; `update(\|mut v\| { ..; v })` changes it under the lock, and a panic inside leaves the old value instead of poisoning |
+| `Arc<Mutex<T>>` holding state | `sync::MutexCell<T>`; `update(\|mut v\| { ..; v })` changes it under the lock, and a panic inside leaves the old value instead of poisoning |
 | `std::sync::Mutex` | `sync::Mutex`; `let guard = m.lock()` unlocks at the end of its block |
 | `std::time::Duration::from_millis` | `time::Duration::from_millis` |
 | `reqwest::blocking::get(url)` | `http::get(url, [])` |

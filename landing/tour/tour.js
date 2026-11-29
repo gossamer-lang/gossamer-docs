@@ -732,7 +732,7 @@ println(f"merged total = {total}")
     prose: `
       <p>When sharing memory is simpler than passing messages, keep the
       state the goroutines change together in one
-      <code>sync::Shared</code>, of any type. <code>update</code> runs its
+      <code>sync::MutexCell</code>, of any type. <code>update</code> runs its
       closure on a copy under the lock and stores what the closure answers
       only when it returns: a worker that panics halfway through leaves the
       value as it was, and the lock free for the next one.</p>
@@ -741,16 +741,16 @@ println(f"merged total = {total}")
       <code>wait</code> blocks until the count reaches zero - no sleeps.
       Sync handles are shared by value: a copy refers to the same
       underlying state.</p>`,
-    code: `use std::sync::{Shared, WaitGroup}
+    code: `use std::sync::{MutexCell, WaitGroup}
 
-// State the workers change together lives in one \`Shared\`: each update
+// State the workers change together lives in one \`MutexCell\`: each update
 // runs on a copy under the lock and is stored when its closure returns.
 struct Tally {
     count: i64
     sum: i64
 }
 
-fn worker(tally: Shared<Tally>, wg: WaitGroup, i: i64) {
+fn worker(tally: MutexCell<Tally>, wg: WaitGroup, i: i64) {
     let _ = tally.update(|mut t| {
         t.count += 1
         t.sum += i * i
@@ -759,7 +759,7 @@ fn worker(tally: Shared<Tally>, wg: WaitGroup, i: i64) {
     wg.done()
 }
 
-let tally = Shared::new(Tally { count: 0, sum: 0 })
+let tally = MutexCell::new(Tally { count: 0, sum: 0 })
 let wg = WaitGroup::new()
 for i in 1..=4 {
     wg.add(1)
