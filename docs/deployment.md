@@ -268,10 +268,10 @@ drain:
 ```gossamer
 fn handler(req: http::Request) -> Result<http::Response, errors::Error> {
     match req.path {
-        "/healthz" => Ok(http::Response::text(200, "ok")),
-        "/readyz" if lifecycle::is_ready() => Ok(http::Response::text(200, "ready")),
-        "/readyz" => Ok(http::Response::text(503, "not ready")),
-        _ => app_handler(req),
+        "/healthz" => Ok(http::Response::text(200, "ok"))
+        "/readyz" if lifecycle::is_ready() => Ok(http::Response::text(200, "ready"))
+        "/readyz" => Ok(http::Response::text(503, "not ready"))
+        _ => app_handler(req)
     }
 }
 ```
@@ -291,7 +291,7 @@ load balancer:
 4. Repeat.
 
 In-place hot-swap (`SIGUSR2` exec-the-new-binary-without-dropping-listeners)
-is not in v1; `os::exec` and `os::signal` are available building
+is not in v1; `process::exec` and `os::signal` are available building
 blocks, but listener handoff and supervisor coordination still need a
 dedicated runtime pattern.
 
@@ -358,6 +358,17 @@ same target produce bit-identical artifacts. Releases shipped
 through `.github/workflows/release.yml` are cosign-signed
 (keyless / OIDC), carry a SLSA-3 build-provenance attestation,
 and ship alongside a CycloneDX SBOM.
+
+Each asset carries its signature as a Sigstore bundle beside it,
+`<asset>.sigstore.json`. Verify a download against the release
+workflow's identity:
+
+```sh
+cosign verify-blob --bundle gos-0.86.1-linux-x86_64.tar.gz.sigstore.json \
+  --certificate-identity https://github.com/gossamer-lang/gossamer/.github/workflows/release.yml@refs/tags/v0.86.1 \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  gos-0.86.1-linux-x86_64.tar.gz
+```
 
 ## Cross-references
 

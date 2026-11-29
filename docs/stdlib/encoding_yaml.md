@@ -9,7 +9,9 @@ YAML 1.2 parser/emitter (serde_norway-backed).
 | Item | Signature | Description |
 |---|---|---|
 | `Value` | `type Value` | Dynamically typed YAML value. |
-| `parse` | `fn parse(source: String) -> Result<json::Value, errors::Error>` | Parses a YAML document into a Value. |
+| `parse` | `fn parse(source: String) -> Result<json::Value, errors::Error>` | Parses a YAML document into a Value. A key a mapping repeats is an error naming it (YAML 1.2 requires unique keys) unless `duplicate_keys: DuplicateKeys::UseFirst` or `UseLast` says which value stands; `yaml::decode::<T>` takes the same argument. |
+| `DuplicateKeys` | `type DuplicateKeys` | `json::DuplicateKeys` under this module's name: `Error` (the default), `UseFirst`, or `UseLast`, for a key a mapping repeats. |
+| `__parse_with` | `fn __parse_with(source: String, duplicate_keys: i64) -> Result<json::Value, errors::Error>` | Internal: `yaml::parse(text, duplicate_keys: d)`, the policy as its index. |
 | `encode` | `fn encode<T>(value: T, sort: bool = false) -> Result<String, errors::Error>` | Encodes a value as a YAML document, answering `Result<String, errors::Error>`: a struct's members in declaration order (by key with `sort: true`), a `json::Value` object's and a `Map`'s keys sorted. `yaml::encode::<T>(v)` names the type. |
 | `encode_all` | `fn encode_all(values: Vec<json::Value>) -> Result<String, errors::Error>` | Encodes a `Vec<json::Value>` as a multi-document YAML stream, as `parse_all` reads it back. |
 | `decode` | `fn decode<T>(source: String) -> Result<T, errors::Error>` | `yaml::decode::<T>(text)` decodes a YAML document into any type with a JSON form, as `json::decode::<T>` decodes JSON. |

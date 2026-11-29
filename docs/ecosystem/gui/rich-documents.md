@@ -8,6 +8,7 @@ formatting, list commands and background import/export/image loading.
 
 ```gossamer
 use gui::rich::{Document, Format, Edit, Mark}
+
 let document = Document::import(Format::Markdown, "# Notes\n\nHello **world**")?
 let block = document.outline(0, 1)?[0].block
 let info = document.info()?

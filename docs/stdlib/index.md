@@ -20,14 +20,20 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::context`](context.md) | Request-scoped cancellation, deadlines, and timeouts. |
 | [`std::crypto::aead`](crypto_aead.md) | Authenticated encryption with associated data. |
 | [`std::crypto::blake3`](crypto_blake3.md) | BLAKE3 hashing. |
+| [`std::crypto::ecdh`](crypto_ecdh.md) | Key agreement over X25519 (RFC 7748), P-256, and P-384 with static or ephemeral keys, answering a `SharedSecret` meant for HKDF. |
 | [`std::crypto::ecdsa`](crypto_ecdsa.md) | ECDSA over the NIST P-256 curve. |
 | [`std::crypto::ed25519`](crypto_ed25519.md) | Ed25519 digital signatures. |
 | [`std::crypto::hmac`](crypto_hmac.md) | HMAC-SHA-256 keyed MACs. |
 | [`std::crypto::insecure`](crypto_insecure.md) | Legacy / broken hashes (MD5, SHA-1). Compat only - never use for new code. |
 | [`std::crypto::kdf`](crypto_kdf.md) | Password-based key-derivation functions. |
+| [`std::crypto::mlkem`](crypto_mlkem.md) | ML-KEM-768 and ML-KEM-1024 key encapsulation (FIPS 203), answering a `SharedSecret` meant for HKDF. |
 | [`std::crypto::password`](crypto_password.md) | Argon2id password hashing facade: PHC-string hash / verify / re-hash policy. |
 | [`std::crypto::rand`](crypto_rand.md) | Secure random bytes from the host CSPRNG. |
+| [`std::crypto::rsa`](crypto_rsa.md) | RSA signatures over SHA-256: PKCS#1 v1.5 (`RS256`) and PSS (`PS256`), with keys in PEM. Keys are imported, not generated. |
 | [`std::crypto::sha256`](crypto_sha256.md) | SHA-256 hashing. |
+| [`std::crypto::sha384`](crypto_sha384.md) | SHA-384 hashing (FIPS 180-4). |
+| [`std::crypto::sha3_256`](crypto_sha3_256.md) | SHA3-256 hashing (FIPS 202). |
+| [`std::crypto::sha3_512`](crypto_sha3_512.md) | SHA3-512 hashing (FIPS 202). |
 | [`std::crypto::sha512`](crypto_sha512.md) | SHA-512 hashing. |
 | [`std::crypto::subtle`](crypto_subtle.md) | Constant-time comparison helpers. |
 | [`std::crypto::x509`](crypto_x509.md) | X.509 certificate parsing. |
@@ -53,12 +59,11 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::hash::crc32`](hash_crc32.md) | CRC-32 (IEEE) checksums. |
 | [`std::hash::crc32c`](hash_crc32c.md) | CRC-32C (Castagnoli) checksums, computed with the CPU's CRC instruction where there is one. |
 | [`std::hash::fnv`](hash_fnv.md) | FNV-1a non-cryptographic hash (32-bit, 64-bit). |
-| [`std::html`](html.md) | HTML text escaping and unescaping. |
+| [`std::html`](html.md) | HTML escaping, and parsing into a document tree, CSS selection, and tokens. |
 | [`std::html::template`](html_template.md) | Context-aware HTML templates with auto-escape (text/attr/URL/JS). The context classifier is heuristic - sound for typical server-rendered responses but NOT a content-security-policy substitute; sanitize untrusted HTML fragments with a dedicated sanitizer. |
 | [`std::http`](http.md) | HTTP/1.1 and HTTP/2 client and server. HTTP/2 negotiates via ALPN over TLS automatically (Go-style); h2c entry points are explicit. Write a handler as a cohort and an arena: `cohort { }` joins or cancels every goroutine the request spawned before the response is written, and its first child failure becomes the block's `Err` for the handler to turn into a status; `arena { }` bump-allocates what the request builds and frees it wholesale on every exit path, with escape checked at compile time. Dependency injection is closure capture - build the router from closures capturing the pool and the configuration. |
 | [`std::http::chunked`](http_chunked.md) | RFC 7230 §4.1 chunked transfer-encoding reader and writer. |
 | [`std::http::cookie`](http_cookie.md) | RFC 6265 cookie parser and Set-Cookie builder. |
-| [`std::http::csrf`](http_csrf.md) | Double-submit-cookie CSRF protection with Origin / Referer allowlist. |
 | [`std::http::form`](http_form.md) | application/x-www-form-urlencoded parser and builder. |
 | [`std::http::health`](http_health.md) | Liveness and readiness endpoints are ordinary handlers over `std::lifecycle`: answer 200 from a liveness route, and 200/503 from `lifecycle::is_ready()` on a readiness route, which drops to false on its own when shutdown begins. A probe registry with per-check timeouts belongs in an application package. |
 | [`std::http::middleware`](http_middleware.md) | Composable middleware: request_id, cors, security_headers, hsts, cache_control, etag, rate_limit, body_limit, timeout, compress_gzip, logger, recoverer, basic_auth, bearer_auth, safe_defaults. |
@@ -67,17 +72,13 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::http::proxy`](http_proxy.md) | Reverse proxy on top of http::Client. Director-style request mutator + hop-by-hop strip + error handler. |
 | [`std::http::query`](http_query.md) | A request's query string is already parsed: read `request.query` for the raw text and `request.query_pairs` for the decoded name/value pairs. |
 | [`std::http::router`](http_router.md) | Go 1.22-class ServeMux: method-aware path patterns with parameter captures + prefix routes. |
-| [`std::http::session`](http_session.md) | Signs and verifies a session payload. The cookie itself - name, attributes, expiry, a server-side store, id rotation on privilege change, revocation - is application policy and belongs in a session package built on these two. |
 | [`std::http::sse`](http_sse.md) | Server-Sent Events (text/event-stream) emitter with heartbeat ticks and retry hint. |
-| [`std::http::state`](http_state.md) | Dependency injection is closure capture: build the router from closures that capture the pool, the cache, and the configuration, and each handler reads what it captured. A captured heap value is shared, so one map serves every request. |
 | [`std::http::static_files`](http_static_files.md) | Caching static-file handler: ETag, Last-Modified, byte ranges, MIME sniff. |
 | [`std::http::websocket`](http_websocket.md) | RFC 6455 WebSocket support. Server-side accept + send_text / send_binary / ping / pong / close. |
-| [`std::http_h3`](http_h3.md) | HTTP/3 over QUIC. std::http_h3 is the retained 0.27 spelling; no std::http::h3 alias. |
 | [`std::httptest`](httptest.md) | Fixtures for testing HTTP code. A handler is a function from a request to a response, so `record` calls one in memory; a test that is about the wire builds an `http::Server`, binds port 0, and reads the address back. |
-| [`std::image`](image.md) | Opaque RGBA8 image handles with PNG and JPEG codecs. |
+| [`std::image`](image.md) | RGBA8 images as values, with PNG, JPEG, and GIF decoding, PNG and JPEG encoding, and Lanczos-3 resizing, all under one pixel limit. |
 | [`std::io`](io.md) | Stream-oriented I/O abstractions and process standard streams. |
 | [`std::iter`](iter.md) | Sequence adapters: map, filter, fold, zip, enumerate, chain, etc. A `Vec` argument is traversed eagerly; an `Iterator` argument keeps the adapter lazy and answers with another iterator. |
-| [`std::jwt`](jwt.md) | RFC 7519 tokens. Signs with HS256 / HS384 / HS512, ES256, and EdDSA; verifies those plus the RS256 / RS384 / RS512 family every mainstream identity provider mints with. Claims cross the boundary as JSON text. |
 | [`std::lifecycle`](lifecycle.md) | Process readiness and graceful shutdown, with systemd sd_notify. Shutdown is observed, not dispatched: wait for it, then drain with ordinary statements - `spawn(|| serve())`, `lifecycle::ready()`, `lifecycle::await_shutdown()`, then the cleanup. |
 | [`std::math`](math.md) | Mathematical constants and f64 functions (Go's math package shape). |
 | [`std::math::big`](math_big.md) | Arbitrary-precision integers (num-bigint). |
@@ -87,19 +88,18 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::mime`](mime.md) | RFC 2045 media type parsing, parameter extraction, and extension lookup. |
 | [`std::net`](net.md) | TCP/UDP networking primitives. |
 | [`std::net::ip`](net_ip.md) | String-level IPv4 / IPv6 parsing and classification helpers. |
+| [`std::net::mail`](net_mail.md) | Email addresses (RFC 5322): parse a mailbox or an address list, and write one in the form a header carries. |
 | [`std::net::netip`](net_netip.md) | Typed IP-address parsing, classification, and addr:port helpers (Go's net/netip shape). |
-| [`std::net::smtp`](net_smtp.md) | Sends one message per call, so an application can mail a password reset, an address verification, a magic link, or a security notice. A pool, a queue, retries, and bounce handling are application policy and belong in a package built on these. Port 465 speaks TLS from the first byte; any other port starts in the clear and upgrades through STARTTLS when the server offers it, and credentials are refused rather than sent to a server offering no encryption. |
 | [`std::net::url`](net_url.md) | Network URL parsing and component escaping; never use filesystem-path rules. |
 | [`std::option`](option.md) | Option combinators as data-first free functions for pipelines: map, filter, unwrap_or, and_then, etc. |
 | [`std::os`](os.md) | Operating-system identity. |
-| [`std::os::exec`](os_exec.md) | Deprecated compatibility facade for child processes; new code uses std::process. |
 | [`std::os::fd`](os_fd.md) | Waiting for a file descriptor (a handle on Windows) to be readable or writable without holding a scheduler worker. |
 | [`std::os::signal`](os_signal.md) | POSIX-style signal subscription (Go's os/signal shape). |
 | [`std::os::user`](os_user.md) | POSIX user / group lookup. Unix-backed by `nix`; Windows falls back to env vars. |
 | [`std::panic`](panic.md) | Goroutine-scoped panics; there is no `catch_unwind`, and `runtime::set_panic_hook` observes one. |
 | [`std::path`](path.md) | Lexical filesystem-path operations; one grammar on every platform (`/` and `\` separate, roots `/`, `C:/`, `//host/share`), no URL parsing. |
 | [`std::pprof`](pprof.md) | Runtime profiles in the text format `go tool pprof` reads, plus a Chrome-trace scheduler capture. |
-| [`std::process`](process.md) | Canonical process control and child-process API; std::os::exec is compatibility-only. |
+| [`std::process`](process.md) | Process control and child processes. |
 | [`std::regex`](regex.md) | Compiled regular expressions (Rust `regex` crate syntax; no backreferences or look-around). |
 | [`std::result`](result.md) | Result combinators as data-first free functions for pipelines: map, map_err, unwrap_or_else, etc. |
 | [`std::runtime`](runtime.md) | Goroutine / scheduler introspection and tuning. |
@@ -110,13 +110,12 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::sync`](sync.md) | Synchronisation primitives beyond channels. |
 | [`std::term`](term.md) | The terminal a program runs in: detection, size, raw mode, and input, on the standard streams or on a descriptor the program opened (`fs::File::fd` of `/dev/tty` or `CONIN$`). Written in Gossamer over the platform C library. |
 | [`std::testing`](testing.md) | Assertions and sub-test harness helpers. |
+| [`std::text::template`](text_template.md) | Plain-text templates (Go `text/template` style) with no escaping, for configuration, code generation, and mail bodies: `{{ .field }}`, `{{ if }}`/`{{ else }}`, `{{ range }}`, and pipelines. Emit HTML through `html::template`. |
 | [`std::thread`](thread.md) | OS-thread scheduling hints and CPU introspection; user concurrency uses goroutines, not thread spawning. |
 | [`std::time`](time.md) | Wall-clock and monotonic time facilities. |
-| [`std::tls`](tls.md) | Rustls-backed TLS support exposed through `http::serve_tls` and `net::TcpStream` TLS upgrades. The configuration constructors are host-runtime internals, not Gossamer callables. |
-| [`std::trace`](trace.md) | W3C trace-context-compatible distributed tracing. Identifier types, request-scoped SpanContext, process-level Tracer, and OTLP JSON export. |
+| [`std::tls`](tls.md) | Rustls-backed TLS support: `ServerConfig` for `http::serve_tls_config`, `http::serve_tls` for a single certificate, and `net::TcpStream` TLS upgrades (`start_tls`, `start_tls_ca`, `start_tls_identity` with a client certificate, `start_tls_insecure`). |
 | [`std::unicode`](unicode.md) | Unicode general-category predicates, casing, normalization, and segmentation. |
 | [`std::utf16`](utf16.md) | UTF-16 encoding/decoding and surrogate pair helpers. |
 | [`std::utf8`](utf8.md) | UTF-8 validation and scalar decoding. |
 | [`std::uuid`](uuid.md) | UUID v4 (random) and v7 (timestamp-ordered) generation, parse, and normalize. |
-| [`std::validate`](validate.md) | Trait-based field validation: implement Validate, collect FieldErrors into Errors. |
 

@@ -62,6 +62,7 @@ pub(package) fn shared() -> i64 { helper() + 1 } // anywhere in this package
 pub fn public() -> i64 { shared() + 1 }          // this package's API
 ```
 
+<!-- fragment -->
 ```gossamer
 // src/main.gos - the package root
 use util::{shared, public}
@@ -120,8 +121,8 @@ and the declaring module's constructor becomes the only way in.
 ```gossamer
 mod money {
     pub struct Amount {
-        pub currency: String,
-        cents: i64,             // private: the representation
+        pub currency: String
+        cents: i64             // private: the representation
     }
 
     impl Amount {

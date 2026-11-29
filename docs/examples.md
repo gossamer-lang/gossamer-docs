@@ -20,12 +20,12 @@ use std::option
 
 fn double(x: i64) -> i64 { x * 2 }
 fn add(a: i64, b: i64) -> i64 { a + b }
-fn clamp(lo: i64, hi: i64, x: i64) -> i64 {
+fn bound(lo: i64, hi: i64, x: i64) -> i64 {
     if x < lo { lo } else if x > hi { hi } else { x }
 }
 
 fn main() {
-    let n = 3 |> double |> |v| add(10, v) |> |v| clamp(0, 100, v)
+    let n = 3 |> double |> |v| add(10, v) |> |v| bound(0, 100, v)
     println("arithmetic: {n}")
 
     let total = iter::range_inclusive(1, 10)

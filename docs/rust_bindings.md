@@ -176,8 +176,8 @@ pub fn parse_int(s: String) -> Result<i64, GosError> {
 <!-- fragment -->
 ```gossamer
 match native::parse_int("nope") {
-    Ok(n) => println(f"{n}"),
-    Err(e) => eprintln(f"{e}"),
+    Ok(n) => println(f"{n}")
+    Err(e) => eprintln(f"{e}")
 }
 ```
 
@@ -343,9 +343,9 @@ const TYPE: Type = Type::Variant(&[
 enum Reply { Integer(i64), Text(String), Nothing }
 
 match conn::reply(id) {
-    Reply::Integer(n) => println(f"int {n}"),
-    Reply::Text(s) => println(f"text {s}"),
-    Reply::Nothing => println("nothing"),
+    Reply::Integer(n) => println(f"int {n}")
+    Reply::Text(s) => println(f"text {s}")
+    Reply::Nothing => println("nothing")
 }
 ```
 

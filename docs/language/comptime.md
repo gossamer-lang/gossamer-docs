@@ -120,10 +120,10 @@ comptime fn create_table(table: String, fields: [(String, String)]) -> String {
         if !first { cols += ", " }
         first = false
         let sql_ty = match ty {
-            "i64" => "INTEGER",
-            "String" => "TEXT",
-            "bool" => "BOOLEAN",
-            _ => "BLOB",
+            "i64" => "INTEGER"
+            "String" => "TEXT"
+            "bool" => "BOOLEAN"
+            _ => "BLOB"
         }
         cols += name + " " + sql_ty
     }
@@ -160,9 +160,9 @@ fn record<T>(v: T) -> String {
     let mut out = ""
     for (name, ty) in typeInfo::<T>() {
         let label = match ty {
-            "String" => "str",
-            "bool" => "bool",
-            _ => "int",
+            "String" => "str"
+            "bool" => "bool"
+            _ => "int"
         }
         out += name + ":" + label + "=" + format("{}", field_of(v, name)) + ";"
     }
@@ -209,8 +209,9 @@ statement it checked:
 
 ```gossamer
 use std::regex
+
 let pattern = regex::compile("^\\d{4}-\\d{2}-\\d{2}$")   // compiled + checked at build time
-let query   = sql::statement("SELECT id, name FROM users WHERE id = 1")
+let query = sql::statement("SELECT id, name FROM users WHERE id = 1")
 ```
 
 Both take only a literal (`GP0052` otherwise). A pattern built at run time

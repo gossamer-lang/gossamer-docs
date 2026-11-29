@@ -11,6 +11,8 @@
 // - Every tour lesson and every home-page listing runs to a successful exit:
 //   one that no longer parses, type-checks, or runs teaches the wrong
 //   spelling.
+// - Those programs, and every fence that checks or pins its output, are laid
+//   out as `gos fmt` writes them, so an example teaches the canonical layout.
 // - The playground's advertised run shortcut outranks CodeMirror's own
 //   binding for the same chord.
 // - The docs header reads the repository's facts live from GitHub.
@@ -183,7 +185,12 @@ fn fences_in(file: String) -> Vec<Fence> {
         while end < lines.len() && lines[end].trim_start() != "```" {
             end += 1
         }
-        let body = lines[start..end].join("\n") + "\n"
+        // A fence inside a list item is indented with it; the program is
+        // the text below that indent.
+        let pad = lines[i].substring(0, lines[i].byte_len() - info.byte_len())
+        let body = lines[start..end]
+            .map(|line| if line.starts_with(pad) { line.substring(pad.byte_len(), line.byte_len()) } else { line })
+            .join("\n") + "\n"
         fences.push(Fence { place: f"{file}:{i + 1}", expect: marker_expectation(marker), code: body })
         marker = ""
         i = end + 1
@@ -243,6 +250,10 @@ fn check_fences(scratch: String, failures: &mut Vec<String>) -> i64 {
             }
             let report = out.stdout + out.stderr
             match fence.expect {
+                Expect::Checks | Expect::Prints(_) => check_formatted(fence.place, program, failures)
+                _ => ()
+            }
+            match fence.expect {
                 Expect::Checks => if out.code != 0 { failures.push(f"{fence.place}: {first_error(report)}") }
                 Expect::Rejected(code) => if !report.contains(f"error[{code}]") {
                     failures.push(f"{fence.place}: expected {code}, got: {report.trim()}")
@@ -299,14 +310,27 @@ fn landing_listings(page: String) -> Vec<String> {
         .collect()
 }
 
-/// Runs each program, recording the ones that do not exit successfully.
+/// Records `name` when `gos fmt` would rewrite `file`: an example teaches
+/// the layout the formatter writes.
+fn check_formatted(name: String, file: String, failures: &mut Vec<String>) {
+    match process::run(gos(), #["fmt", "--check", file]) {
+        Ok(out) => if out.code != 0 { failures.push(f"{name}: `gos fmt` would rewrite it") }
+        Err(e) => failures.push(f"{name}: running {gos()} fmt: {e}")
+    }
+}
+
+/// Runs each program, recording the ones that do not exit successfully or
+/// that `gos fmt` would rewrite.
 fn check_runs(scratch: String, programs: Vec<(String, String)>, failures: &mut Vec<String>) {
     for (name, code) in programs {
         let file = path::join(scratch, f"{name}.gos")
+        // A listing's markup may close its last line without a newline.
+        let code = if code.ends_with("\n") { code } else { code + "\n" }
         if let Err(e) = fs::write(file, code.bytes()) {
             failures.push(f"{name}: writing the program: {e}")
             continue
         }
+        check_formatted(name, file, failures)
         match process::run(gos(), #["run", file]) {
             Ok(out) => if out.code != 0 { failures.push(f"{name} no longer runs:\n{out.stderr.trim()}") }
             Err(e) => failures.push(f"{name}: running {gos()}: {e}")

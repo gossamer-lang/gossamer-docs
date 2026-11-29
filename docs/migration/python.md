@@ -261,6 +261,7 @@ HTTP responses can serve binary bodies directly:
 
 ```gos
 use std::http
+
 http::Response {
     status: 200
     body: [65, 0, 66]
@@ -363,8 +364,8 @@ its ancestors' private items, never the reverse.
 ```gossamer
 // src/money/mod.gos
 pub struct Amount {
-    pub currency: String,
-    cents: i64,                     // private representation
+    pub currency: String
+    cents: i64                     // private representation
 }
 
 impl Amount {

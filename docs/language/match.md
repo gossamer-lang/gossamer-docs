@@ -42,10 +42,10 @@ Same-line expression arms use a comma. Block-bodied arms need no comma.
 <!-- fragment -->
 ```gossamer
 let kind = match s {
-    Shape::Dot => 0,
-    Shape::Line(..) => 1,
-    Shape::Box(w, h) if w == h => 2,
-    Shape::Box(..) => 3,
+    Shape::Dot => 0
+    Shape::Line(..) => 1
+    Shape::Box(w, h) if w == h => 2
+    Shape::Box(..) => 3
 }
 ```
 

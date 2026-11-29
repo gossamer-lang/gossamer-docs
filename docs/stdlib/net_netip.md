@@ -19,5 +19,6 @@ Typed IP-address parsing, classification, and addr:port helpers (Go's net/netip 
 | `host_of` | `fn host_of(addr_port: String) -> String` | Host portion of an addr:port string, or empty on parse failure. |
 | `port_of` | `fn port_of(addr_port: String) -> i64` | Port portion of an addr:port string, or -1 on parse failure. |
 | `join_addr_port` | `fn join_addr_port(addr: String, port: i64) -> String` | Compose an addr:port string from host and port, or empty on failure. |
+| `Prefix` | `type Prefix` | An IP prefix after Go's `netip.Prefix`: `Prefix::parse("10.0.0.1/8")?` keeps the address as written (`addr()`, `bits()`); `masked()` answers the canonical prefix; `first()` and `last()` its first and last addresses for both families; `contains(addr)` and `overlaps(other)`, where an IPv4 prefix never contains an IPv6 address, the mapped `::ffff:10.0.0.1` included; `addresses()` iterates lazily, so an IPv6 /64 works. A length outside 0..=32 (IPv4) or 0..=128 (IPv6) is an `Err`. |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

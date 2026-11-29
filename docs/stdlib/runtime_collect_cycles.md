@@ -6,6 +6,7 @@ Requests collection of unreachable reference cycles.
 
 ## Signature
 
+<!-- fragment -->
 ```gos
 fn collect_cycles() -> ()
 fn cycle_collection_supported() -> bool
@@ -13,7 +14,7 @@ fn cycle_collection_supported() -> bool
 
 ## Behavior
 
-On compiled tiers, `collect_cycles()` runs the native runtime's cycle
+In a native build, `collect_cycles()` runs the native runtime's cycle
 collector for thread-local reference-counted graphs. It can reclaim cycles
 that are unreachable except through their own strong references.
 
@@ -22,7 +23,8 @@ consistently. VM heap values are `Arc`-backed, so the call does not provide
 collection-driven weak invalidation there.
 
 Use `cycle_collection_supported()` when behavior must be selected explicitly:
-it returns `false` in the bytecode VM and `true` in JIT and AOT builds. It
+it returns `false` under `gos run`, whose JIT works on the bytecode VM's
+heap, and `true` in a native build (`gos build`, `gos run --native`). It
 reports capability only; it does not make cross-goroutine cycles collectable.
 
 Values that have crossed goroutine boundaries are excluded from the native

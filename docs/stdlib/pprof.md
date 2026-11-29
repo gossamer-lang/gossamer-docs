@@ -39,8 +39,8 @@ use std::{errors, http, pprof}
 
 fn debug_handler(r: http::Request) -> Result<http::Response, errors::Error> {
     match pprof::route(r.path, r.query) {
-        Some(body) => Ok(http::Response::text(200, body)),
-        None => Ok(http::Response::text(404, "not found")),
+        Some(body) => Ok(http::Response::text(200, body))
+        None => Ok(http::Response::text(404, "not found"))
     }
 }
 ```

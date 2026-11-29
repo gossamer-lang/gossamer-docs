@@ -56,6 +56,7 @@ volume(width: 1, width: 2)  // error[GR0013]: `width` is given twice
 Write `= value` after a parameter's type. A call that omits the parameter
 gets that value spliced in at its position.
 
+<!-- fragment -->
 ```gossamer
 fn label(text: String, prefix: String = "item", times: i64 = 1) -> String
 ```

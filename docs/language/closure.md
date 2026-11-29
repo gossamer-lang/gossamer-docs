@@ -70,8 +70,8 @@ fn main() {
 }
 ```
 
-Answer the value through `join()` instead, send it on a channel, or share an
-integer through a `sync::Shared`, updated with `update(|n| ..)` so concurrent
+Answer the value through `join()` instead, send it on a channel, or keep it
+in a `sync::Shared`, of any type, updated with `update(|v| ..)` so concurrent
 writes are not lost (`GL0066`).
 
 Calling a method declared `&mut self` on a captured value is a write too,
@@ -149,8 +149,8 @@ struct Button {
 fn main() {
     let mut b = Button { clicks: 3, on_click: None }
     b.on_click = Some([weak b] || match b {
-        Some(b) => b.clicks,
-        None => 0,
+        Some(b) => b.clicks
+        None => 0
     })
     if let Some(f) = b.on_click {
         println(f())  // 3

@@ -61,10 +61,11 @@ Inside a handler, read captured segments via the request:
 
 ```gos
 use std::http
+
 fn show_user(r: http::Request) -> http::Response {
     let id = r.path_value("id")           // -> String, "" if absent
-    let n  = r.path_int("id")             // -> Option<i64>
-    let f  = r.path_float("qty")          // -> Option<f64>
+    let n = r.path_int("id")             // -> Option<i64>
+    let f = r.path_float("qty")          // -> Option<f64>
     http::Response::text(200, f"id={id}")
 }
 ```

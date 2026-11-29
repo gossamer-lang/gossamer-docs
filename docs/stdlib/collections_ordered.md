@@ -23,7 +23,7 @@ GT0091. Bounds that are absent or inverted answer the entries between them,
 which may be none.
 
 ```gos
-let mut m: BTreeMap<String, i64> = {"cy": 3, "ana": 9, "bo": 5}
+let mut m: BTreeMap<String, i64> = { "cy": 3, "ana": 9, "bo": 5 }
 let middle: Vec<(String, i64)> = m.range("b".."d").collect()
 println(middle)
 println(m.pop_first())

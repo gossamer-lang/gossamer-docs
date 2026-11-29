@@ -411,8 +411,8 @@ its ancestors' private items, never the reverse.
 ```gossamer
 // src/money/mod.gos
 pub struct Amount {
-    pub currency: String,
-    cents: i64,                     // private representation
+    pub currency: String
+    cents: i64                     // private representation
 }
 
 impl Amount {
@@ -465,5 +465,6 @@ Kotlin defaults to public, Gossamer defaults to private. There is no
 | `@SerialName("key")` / `@Transient` | `#[rename("key")]` / `#[skip]` |
 | `CRC32().apply { update(b) }.value` | `hash::crc32::checksum(b)`, a `u32` |
 | `kotlinx.coroutines.launch` | `spawn(|| { ... })` |
+| `AtomicReference<T>` / `MutableStateFlow<T>` | `sync::Shared<T>`; `update(\|mut v\| { ..; v })` replaces it under one lock |
 | `Mutex()` | `sync::Mutex::new()`; `mutex.withLock { }` is `let guard = m.lock()` |
 | `CountDownLatch(n)` | `sync::WaitGroup::new()` |

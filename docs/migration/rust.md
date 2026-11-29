@@ -116,10 +116,10 @@ spellings are not accepted - each container has exactly one name.
 ```gos
 let values = #[1, 2, 3]
 let fixed = [1, 2, 3]
-let map = {"ada": 36, "grace": 37}
+let map = { "ada": 36, "grace": 37 }
 let empty: Map<String, i64> = {}
-let set = #{"parse", "lower"}
-let ordered: BTreeSet<String> = #{"lower", "parse"}
+let set = #{ "parse", "lower" }
+let ordered: BTreeSet<String> = #{ "lower", "parse" }
 let queue = Queue::from([1, 2, 3])
 let stack = Stack::from([1, 2, 3])
 let deque = Deque::from([1, 2, 3])
@@ -459,8 +459,8 @@ its ancestors' private items, never the reverse.
 ```gossamer
 // src/money/mod.gos
 pub struct Amount {
-    pub currency: String,
-    cents: i64,                     // private representation
+    pub currency: String
+    cents: i64                     // private representation
 }
 
 impl Amount {
@@ -496,6 +496,7 @@ Gossamer's `pub(crate)`, and it is the only restricted form: `pub(crate)`,
 | `std::process::Command` | `process::run(program, args)` |
 | `std::process::exit(code)` | `process::exit(code)` |
 | `Path::join` | `path::join(base, part)` |
+| `Arc<Mutex<T>>` holding state | `sync::Shared<T>`; `update(\|mut v\| { ..; v })` changes it under the lock, and a panic inside leaves the old value instead of poisoning |
 | `std::sync::Mutex` | `sync::Mutex`; `let guard = m.lock()` unlocks at the end of its block |
 | `std::time::Duration::from_millis` | `time::Duration::from_millis` |
 | `reqwest::blocking::get(url)` | `http::get(url, [])` |

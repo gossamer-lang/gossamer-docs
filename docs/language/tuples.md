@@ -1,7 +1,6 @@
-# `lang::tuple`
+# Tuples
 
 Fixed-length group of values whose element types may differ.
-<!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->
 
 A tuple is written with parentheses and needs no import. Its type is the
 parenthesised list of its element types, so `(1, "two", 3.0)` has type
@@ -65,8 +64,8 @@ fn label((rank, name): (i64, String)) -> String {
 }
 
 match point {
-    (0, 0) => println("origin"),
-    (x, _) => println("x = {x}"),
+    (0, 0) => println("origin")
+    (x, _) => println("x = {x}")
 }
 ```
 

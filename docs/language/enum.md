@@ -28,8 +28,8 @@ enum Shape: Area {
 
     fn area(&self) -> f64 {
         match self {
-            Shape::Circle { r } => 3.0 * r * r,
-            Shape::Rect { w, h } => w * h,
+            Shape::Circle { r } => 3.0 * r * r
+            Shape::Rect { w, h } => w * h
         }
     }
 }
@@ -53,8 +53,8 @@ enum Job { Ready, Pending }
 
 fn describe(c: Conn) -> String {
     match c {
-        Conn::Ready => "ready",
-        Conn::Closed => "closed",
+        Conn::Ready => "ready"
+        Conn::Closed => "closed"
     }
 }
 
@@ -104,8 +104,8 @@ container-typed payloads).
 #[derive(Debug, Default, PartialEq)]
 enum Move {
     #[default]
-    Stay,
-    Step(i64),
+    Stay
+    Step(i64)
 }
 ```
 

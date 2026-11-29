@@ -6,6 +6,8 @@ Filesystem reading, writing, and traversal (Rust std::fs shape).
 
 | Item | Signature | Description |
 |---|---|---|
+| `TempDir` | `type TempDir` | A fresh folder that removes itself, and everything in it, when the last reference to it goes (Python's `TemporaryDirectory`): `TempDir::new(prefix)?` in the system temporary root, or inside a chosen folder with `TempDir::new(prefix, parent: Some(dir))?`; `path()`, `join(name)`, and `keep()`, which leaves the folder in place and answers its path. An early `return` or `?` removes it too. |
+| `TempFile` | `type TempFile` | A fresh file that removes itself when the last reference to it goes (Python's `NamedTemporaryFile`): `TempFile::new(prefix)?` in the system temporary root, or inside a chosen folder with `TempFile::new(prefix, parent: Some(dir))?`; `path()`, `file()` (the open `fs::File`), and `keep()`, which leaves the file in place and answers its path. |
 | `File` | `type File` | Streaming file handle. Reads and writes at the handle's own cursor (read, read_to_string, write, write_bytes, seek), positionally (read_at, read_at_into, write_at), and reports size (len, set_len). Durability is sync_all / sync_data; multi-process safety is the try_lock_* / unlock family. The file closes at `close()` or with its last handle. `std::term` and `os::fd` calls take the file itself, which keeps it open while they use it; `fd()` answers the OS descriptor (a handle on Windows) for a foreign call, and `File::from_raw(raw)` takes ownership of one a foreign call answered, as Go's `os.NewFile` does. |
 | `DirInfo` | `type DirInfo` | Directory entry yielded by read_dir and walk_dir; carries path, name, is_file, is_dir, is_symlink, size, and modified_ms (milliseconds since the Unix epoch). |
 | `Metadata` | `type Metadata` | What `metadata(path)` answers about a file: size, is_file, is_dir, is_symlink, readonly, and modified_unix_ms (milliseconds since the Unix epoch). |
@@ -13,7 +15,7 @@ Filesystem reading, writing, and traversal (Rust std::fs shape).
 | `open` | `fn open(path: String) -> Result<fs::File, io::Error>` | Opens a file for streaming reads. |
 | `create` | `fn create(path: String) -> Result<fs::File, io::Error>` | Creates or truncates a file and returns a streaming file handle. |
 | `temp_dir` | `fn temp_dir(prefix: String, parent: Option<String> = None) -> Result<String, io::Error>` | `temp_dir(prefix, parent: Option<String> = None) -> Result<String, io::Error>`: creates a fresh folder and answers its path; the caller removes it. Without `parent` it lands in the system temporary root as `gossamer-prefix-...`; with one it is made inside that folder as `prefix-...`, as Go's `os.MkdirTemp(dir, pattern)` does, so it can be renamed within that filesystem. `prefix` must be a single path component. |
-| `temp_file` | `fn temp_file(prefix: String) -> Result<(fs::File, String), io::Error>` | Creates a unique temporary file and returns its handle plus path. |
+| `temp_file` | `fn temp_file(prefix: String, parent: Option<String> = None) -> Result<(fs::File, String), io::Error>` | `temp_file(prefix, parent: Option<String> = None) -> Result<(fs::File, String), io::Error>`: creates a fresh file, open for reading and writing, and answers it with its path; the caller removes it. Without `parent` it lands in the system temporary root, with one inside that folder, named as `temp_dir` names its folders. |
 | `read` | `fn read(path: String) -> Result<Vec<u8>, io::Error>` | Reads an entire file into memory as bytes. |
 | `read_to_string` | `fn read_to_string(path: String) -> Result<String, io::Error>` | Reads an entire file into memory as UTF-8 text. |
 | `write` | `fn write(path: String, contents: Vec<u8>) -> Result<(), io::Error>` | Writes bytes to a file, creating or truncating it. |
@@ -42,5 +44,13 @@ Filesystem reading, writing, and traversal (Rust std::fs shape).
 | `SEEK_CUR` | `const SEEK_CUR` | File::seek whence: the offset is relative to the current position. |
 | `SEEK_END` | `const SEEK_END` | File::seek whence: the offset is relative to the end of the file. |
 | `canonicalize` | `fn canonicalize(path: String) -> Result<String, io::Error>` | Resolves a path to an absolute, symlink-free canonical form. |
+| `symlink` | `fn symlink(target: String, link: String) -> Result<(), io::Error>` | Creates `link`, a symbolic link to `target`; a relative target is read from the link's directory. On Windows, creating a link needs Developer Mode or privilege. |
+| `hard_link` | `fn hard_link(original: String, link: String) -> Result<(), io::Error>` | Creates `link`, a second name for the file `original` on the same filesystem. |
+| `read_link` | `fn read_link(path: String) -> Result<String, io::Error>` | The target a symbolic link names, as written. |
+| `copy_dir` | `fn copy_dir(src: String, dst: String) -> Result<i64, io::Error>` | Copies the directory `src` and everything below it to `dst`, which must not exist, answering the bytes copied. Links are copied as links and permissions are kept; `dst` inside `src` is refused. |
+| `move` | `fn move(src: String, dst: String) -> Result<(), io::Error>` | Moves a file, link, or directory: a rename on one filesystem, otherwise a copy followed by removing `src`. |
+| `chown` | `fn chown(path: String, uid: Option<i64> = None, gid: Option<i64> = None) -> Result<(), io::Error>` | `chown(path, uid: Option<i64> = None, gid: Option<i64> = None)` sets a file's owner and group on Unix, leaving an id given as `None` unchanged; other platforms answer `Err`. |
+| `disk_space` | `fn disk_space(path: String) -> Result<fs::DiskSpace, io::Error>` | The space of the filesystem holding a path, as a `DiskSpace`. |
+| `DiskSpace` | `type DiskSpace` | A filesystem's space in bytes: `total`, `free`, and `available` (free to an unprivileged caller). |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

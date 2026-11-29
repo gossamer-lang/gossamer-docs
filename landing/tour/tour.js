@@ -120,17 +120,17 @@ println(f"pi is about {pi:.2}, tau about {pi * 2.0:.2}")
       use ranges, guards, and tuple shapes. Here each <code>Shape</code>
       variant maps to its own area formula.</p>`,
     code: `enum Shape {
-    Circle(f64),
-    Rect { w: f64, h: f64 },
-    Line,
+    Circle(f64)
+    Rect { w: f64, h: f64 }
+    Line
 }
 
 // \`match\` is exhaustive and yields a value - every variant is handled.
 fn area(shape: Shape) -> f64 {
     match shape {
-        Shape::Circle(r) => 3.14159 * *r * *r,
-        Shape::Rect { w, h } => *w * *h,
-        Shape::Line => 0.0,
+        Shape::Circle(r) => 3.14159 * *r * *r
+        Shape::Rect { w, h } => *w * *h
+        Shape::Line => 0.0
     }
 }
 
@@ -306,7 +306,7 @@ fn total(xs: [i64]) -> i64 {
     code: `use std::collections::{BTreeMap, BTreeSet}
 
 // \`{}\` is a Map literal; \`#{}\` is a Set literal.
-let mut stock = {"apples": 12, "pears": 3}
+let mut stock = { "apples": 12, "pears": 3 }
 stock.insert("figs", 7)
 
 // \`inc\` is the counter idiom, \`get_or\` the fallback read.
@@ -320,8 +320,8 @@ for (name, count) in stock.iter() {
 }
 
 // Sets carry the algebra, not just membership.
-let planted = #{"apples", "pears", "plums"}
-let sold = #{"pears", "figs"}
+let planted = #{ "apples", "pears", "plums" }
+let sold = #{ "pears", "figs" }
 println(f"both      = {planted.intersection(sold).to_vec():?}")
 println(f"unsold    = {planted.difference(sold).to_vec():?}")
 println(f"every one = {planted.union(sold).to_vec():?}")
@@ -332,7 +332,7 @@ ordered.insert("zebra", 1)
 ordered.insert("ant", 2)
 println(f"sorted keys = {ordered.keys():?}")
 
-let tags: BTreeSet<String> = #{"gamma", "alpha", "beta"}
+let tags: BTreeSet<String> = #{ "gamma", "alpha", "beta" }
 println(f"sorted tags = {tags.to_vec():?}")
 `,
   },
@@ -425,9 +425,9 @@ println(f"no repeats = {scores.dedup():?}")
 // Structs and tuples compare structurally, field by field, with no
 // derive - so a sequence of them sorts as it reads.
 let mut board = #[
-    Player { name: "ada", score: 19 },
-    Player { name: "grace", score: 88 },
-    Player { name: "alan", score: 42 },
+    Player { name: "ada", score: 19 }
+    Player { name: "grace", score: 88 }
+    Player { name: "alan", score: 42 }
 ]
 board.sort_by_key(|p| 0 - p.score)
 for p in board {
@@ -568,16 +568,16 @@ println(f"sum = ({c.x}, {c.y})")
     code: `// A recursive enum needs no wrapping: a variant payload can be the enum
 // itself, and every node is heap-shared and reference-counted.
 enum Expr {
-    Num(i64),
-    Add(Expr, Expr),
-    Mul(Expr, Expr),
+    Num(i64)
+    Add(Expr, Expr)
+    Mul(Expr, Expr)
 }
 
 fn eval(e: Expr) -> i64 {
     match e {
-        Expr::Num(n) => *n,
-        Expr::Add(a, b) => eval(a) + eval(b),
-        Expr::Mul(a, b) => eval(a) * eval(b),
+        Expr::Num(n) => *n
+        Expr::Add(a, b) => eval(a) + eval(b)
+        Expr::Mul(a, b) => eval(a) * eval(b)
     }
 }
 
@@ -640,8 +640,8 @@ println(f"half = {half_of_first_even([1, 3, 5]):?}")
 // Fallible work returns \`Result<T, E>\`; \`?\` propagates the \`Err\`.
 fn parse_port(text: String) -> Result<i64, errors::Error> {
     let n: i64 = match text.to_i64() {
-        Some(n) => n,
-        None => return Err(errors::new(f"not a number: {text}")),
+        Some(n) => n
+        None => return Err(errors::new(f"not a number: {text}"))
     }
     if n <= 0 { return Err(errors::new(f"must be positive: {n}")) }
     Ok(n)
@@ -649,8 +649,8 @@ fn parse_port(text: String) -> Result<i64, errors::Error> {
 
 // Match the Ok value; handle the Err in-line.
 match parse_port("8080") {
-    Ok(n) => println(f"port = {n}"),
-    Err(e) => eprintln(f"error: {e.message()}"),
+    Ok(n) => println(f"port = {n}")
+    Err(e) => eprintln(f"error: {e.message()}")
 }
 
 // \`wrap\` adds context; printing shows the colon-joined cause chain.
@@ -719,8 +719,8 @@ spawn(|| produce(tx_lo, #[10, 20]))
 let mut total = 0
 for _ in 0..5 {
     select {
-        Some(v) = rx_hi.recv() => total += v,
-        Some(v) = rx_lo.recv() => total += v,
+        Some(v) = rx_hi.recv() => total += v
+        Some(v) = rx_lo.recv() => total += v
     }
 }
 println(f"merged total = {total}")
@@ -730,35 +730,45 @@ println(f"merged total = {total}")
     slug: "shared-state",
     title: "Shared state + WaitGroup",
     prose: `
-      <p>When sharing memory is simpler than passing messages, reach for
-      the <code>std::sync</code> primitives. A <code>WaitGroup</code>
-      tracks outstanding work: <code>add</code> before spawning,
-      <code>done</code> as each worker finishes, and <code>wait</code>
-      blocks until the count reaches zero - no sleeps.</p>
-      <p>The shared counter here is an <code>AtomicI64</code>, so
-      concurrent <code>fetch_add</code>s compose without an explicit
-      lock. Sync handles are shared by value: a copy refers to the same
+      <p>When sharing memory is simpler than passing messages, keep the
+      state the goroutines change together in one
+      <code>sync::Shared</code>, of any type. <code>update</code> runs its
+      closure on a copy under the lock and stores what the closure answers
+      only when it returns: a worker that panics halfway through leaves the
+      value as it was, and the lock free for the next one.</p>
+      <p>A <code>WaitGroup</code> tracks outstanding work: <code>add</code>
+      before spawning, <code>done</code> as each worker finishes, and
+      <code>wait</code> blocks until the count reaches zero - no sleeps.
+      Sync handles are shared by value: a copy refers to the same
       underlying state.</p>`,
-    code: `use std::sync
+    code: `use std::sync::{Shared, WaitGroup}
 
-// Each worker runs to completion: it folds its share into the shared
-// atomic counter, then signals the WaitGroup. Sync handles are shared
-// by value - a copy refers to the same underlying state.
-fn worker(total: sync::AtomicI64, wg: sync::WaitGroup, i: i64) {
-    sync::AtomicI64::fetch_add(total, i * i)
+// State the workers change together lives in one \`Shared\`: each update
+// runs on a copy under the lock and is stored when its closure returns.
+struct Tally {
+    count: i64
+    sum: i64
+}
+
+fn worker(tally: Shared<Tally>, wg: WaitGroup, i: i64) {
+    let _ = tally.update(|mut t| {
+        t.count += 1
+        t.sum += i * i
+        t
+    })
     wg.done()
 }
 
-let total = sync::AtomicI64::new(0)
-let wg = sync::WaitGroup::new()
-
+let tally = Shared::new(Tally { count: 0, sum: 0 })
+let wg = WaitGroup::new()
 for i in 1..=4 {
     wg.add(1)
-    spawn(|| worker(total, wg, i))
+    spawn(|| worker(tally, wg, i))
 }
 wg.wait()      // block until every worker has called \`done\`
 
-println(f"sum of squares 1..=4 = {(sync::AtomicI64::load(total))}")
+let t = tally.get()
+println(f"{t.count} workers, sum of squares 1..=4 = {t.sum}")
 `,
   },
   {
@@ -885,9 +895,9 @@ println(f"on time   = {landing <= expected}")
 
 // A schedule is just a sequence of instants - sort and render it.
 let mut stops = #[
-    time::parse_rfc3339("2026-08-06T18:00:00Z").unwrap_or(0),
-    launch,
-    landing,
+    time::parse_rfc3339("2026-08-06T18:00:00Z").unwrap_or(0)
+    launch
+    landing
 ]
 stops.sort()
 for at in stops {
@@ -896,8 +906,8 @@ for at in stops {
 
 // Bad input is a \`Result\`, never a silent zero.
 match time::parse_rfc3339("not a timestamp") {
-    Ok(ms) => println(f"parsed {ms}"),
-    Err(e) => println(f"rejected: {e}"),
+    Ok(ms) => println(f"parsed {ms}")
+    Err(e) => println(f"rejected: {e}")
 }
 `,
   },
@@ -1100,8 +1110,8 @@ for line in feed.lines() {
 // A failed request is a \`Result\`, so the error path is written once.
 let bad = from_json::<Repo>("{\\"name\\":42}")
 match bad {
-    Ok(r) => println(f"decoded {r.name}"),
-    Err(e) => println(f"decode failed: {e}"),
+    Ok(r) => println(f"decoded {r.name}")
+    Err(e) => println(f"decode failed: {e}")
 }
 `,
   },

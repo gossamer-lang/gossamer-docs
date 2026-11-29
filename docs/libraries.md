@@ -335,6 +335,7 @@ mod bindings {
 <!-- fragment -->
 ```gossamer
 use native
+
 fn main() { println("{}", native::shout("hello")) }
 ```
 

@@ -189,11 +189,11 @@
         <div class="tabpanel" role="tabpanel" id="panel-pipes" aria-labelledby="tab-pipes">
 <pre><code class="language-gossamer">fn double(x: i64) -&gt; i64 { x * 2 }
 fn add(a: i64, b: i64) -&gt; i64 { a + b }
-fn clamp(lo: i64, hi: i64, x: i64) -&gt; i64 {
+fn bound(lo: i64, hi: i64, x: i64) -&gt; i64 {
     if x &lt; lo { lo } else if x &gt; hi { hi } else { x }
 }
 
-let n = 3 |&gt; double |&gt; |v| add(10, v) |&gt; |v| clamp(0, 100, v)
+let n = 3 |&gt; double |&gt; |v| add(10, v) |&gt; |v| bound(0, 100, v)
 println(f"answer: {n}")
 </code></pre>
         </div>
@@ -211,11 +211,12 @@ let _ = router::add(routes, "POST", "/users")
 let requests = #[("GET", "/"), ("GET", "/users/42"), ("POST", "/users"), ("DELETE", "/users/42")]
 for (method, path) in requests {
     let status = match router::lookup(routes, method, path) {
-        Some(_) =&gt; "200 ok",
-        None    =&gt; "404 not found",
+        Some(_) =&gt; "200 ok"
+        None =&gt; "404 not found"
     }
     println(f"{method} {path} -&gt; {status}")
-}</code></pre>
+}
+</code></pre>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="panel-go" aria-labelledby="tab-go" hidden>
@@ -227,24 +228,25 @@ fn main() {
     // spawn runs fib on a goroutine; join collects its result.
     let h = spawn(|| fib(30))
     match h.join() {
-        Ok(v)  =&gt; println(f"fib(30) on a goroutine = {v}"),
-        Err(e) =&gt; eprintln(f"worker failed: {e}"),
+        Ok(v) =&gt; println(f"fib(30) on a goroutine = {v}")
+        Err(e) =&gt; eprintln(f"worker failed: {e}")
     }
-}</code></pre>
+}
+</code></pre>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="panel-adt" aria-labelledby="tab-adt" hidden>
 <pre><code class="language-gossamer">enum Shape {
-    Circle(f64),
-    Rect { w: f64, h: f64 },
-    Triangle(f64, f64),
+    Circle(f64)
+    Rect { w: f64, h: f64 }
+    Triangle(f64, f64)
 }
 
 fn area(s: Shape) -&gt; f64 {
     match s {
-        Shape::Circle(r)       =&gt; 3.14159 * r * r,
-        Shape::Rect { w, h }   =&gt; w * h,
-        Shape::Triangle(b, h)  =&gt; 0.5 * b * h,
+        Shape::Circle(r) =&gt; 3.14159 * r * r
+        Shape::Rect { w, h } =&gt; w * h
+        Shape::Triangle(b, h) =&gt; 0.5 * b * h
     }
 }
 
@@ -252,7 +254,8 @@ fn area(s: Shape) -&gt; f64 {
 let shapes = #[Shape::Circle(3.0), Shape::Rect { w: 4.0, h: 5.0 }, Shape::Triangle(6.0, 2.0)]
 for s in shapes {
     println(f"area = {area(s):.2}")
-}</code></pre>
+}
+</code></pre>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="panel-collections" aria-labelledby="tab-collections" hidden>

@@ -96,8 +96,8 @@ let better = max(score_a, score_b)
 ```gossamer
 let h = spawn(|| heavy_compute())
 match h.join() {
-    Ok(v) => println("{v}"),
-    Err(e) => eprintln("worker panicked: {e}"),
+    Ok(v) => println("{v}")
+    Err(e) => eprintln("worker panicked: {e}")
 }
 ```
 

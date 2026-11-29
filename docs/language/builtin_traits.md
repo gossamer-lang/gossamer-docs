@@ -12,6 +12,7 @@ Traits the language knows by name: an `impl` header or a generic bound may name 
 | [`Ord`](#ord) | overridable | `{ fn cmp(&self, other: Self) -> i64 }` |
 | [`Clone`](#clone) | overridable | `{ fn clone(&self) -> Self }` |
 | [`Default`](#default) | overridable | `{ fn default() -> Self }` |
+| [`Drop`](#drop) | overridable | `{ fn drop(&mut self) }` |
 | [`Iterator`](#iterator) | overridable | `{ fn next(&mut self) -> Option<T> }` |
 | [`From`](#from) | overridable | `{ fn from(value: T) -> Self }` |
 | [`TryFrom`](#tryfrom) | overridable | `{ fn try_from(value: T) -> Result<Self, E> }` |
@@ -35,7 +36,6 @@ Traits the language knows by name: an `impl` header or a generic bound may name 
 | [`Sized`](#sized) | automatic | nothing - the language supplies it |
 | [`Send`](#send) | automatic | nothing - the language supplies it |
 | [`Sync`](#sync) | automatic | nothing - the language supplies it |
-| [`Drop`](#drop) | automatic | nothing - the language supplies it |
 | [`Into`](#into) | automatic | nothing - the language supplies it |
 | [`TryInto`](#tryinto) | automatic | nothing - the language supplies it |
 | [`IntoIterator`](#intoiterator) | automatic | nothing - the language supplies it |
@@ -185,6 +185,20 @@ impl Default for Point { fn default() -> Point { Point { x: 0, y: 0 } } }
 ```
 
 A bound naming `Default` licenses `default` on a type parameter.
+
+### `Drop`
+
+Cleanup that runs exactly once, when the last reference to a value goes. A type with `impl Drop` is a shared handle: `let b = a` shares one value, and a write through either name is seen through both.
+
+<!-- fragment -->
+```gossamer
+impl Drop for Type { fn drop(&mut self) }
+```
+
+<!-- fragment -->
+```gossamer
+impl Drop for Lock { fn drop(&mut self) { let _ = fs::remove_file(self.path) } }
+```
 
 ### `Iterator`
 
@@ -474,7 +488,7 @@ Instead: Remove the block; to key on part of a value, build the key yourself and
 
 <!-- fragment -->
 ```gossamer
-let m = {Point { x: 1, y: 2 }: "origin-ish"}
+let m = { Point { x: 1, y: 2 }: "origin-ish" }
 ```
 
 A bound naming `Hash` licenses `hash` on a type parameter.
@@ -487,7 +501,7 @@ Instead: Remove the block.
 
 <!-- fragment -->
 ```gossamer
-let s = #{Point { x: 1, y: 2 }}
+let s = #{ Point { x: 1, y: 2 } }
 ```
 
 A bound naming `Hashable` licenses `hash` on a type parameter.
@@ -535,19 +549,6 @@ Instead: Remove the block.
 ```gossamer
 let guard = sync::Mutex::new()
 ```
-
-### `Drop`
-
-Values are released deterministically by reference counting, with no destructor hook to run at the release.
-
-Instead: Write `defer expr`, which runs when control leaves the enclosing block by any edge the compiler sees.
-
-<!-- fragment -->
-```gossamer
-defer file.close()
-```
-
-A bound naming `Drop` licenses `drop` on a type parameter.
 
 ### `Into`
 

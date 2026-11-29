@@ -2,7 +2,7 @@
 
 Status: experimental
 
-HTML text escaping and unescaping.
+HTML escaping, and parsing into a document tree, CSS selection, and tokens.
 
 ## Items
 

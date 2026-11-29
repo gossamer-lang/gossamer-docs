@@ -379,8 +379,8 @@ its ancestors' private items, never the reverse.
 ```gossamer
 // src/money/mod.gos
 pub struct Amount {
-    pub currency: String,
-    cents: i64,                     // private representation
+    pub currency: String
+    cents: i64                     // private representation
 }
 
 impl Amount {

@@ -105,7 +105,7 @@ use std::{iter, strings}
 fn main() {
     println("{:?}", "a,b,c" |> |v| strings::split(v, ","))
     println("{:?}", #[1, 2] |> |value| iter::map(value, |v| v * 2))
-    println("{}", 3 |> |v| clamp(0, 10, v))
+    println("{}", 3 |> |v| clamp(v, 0, 10))
 }
 ```
 

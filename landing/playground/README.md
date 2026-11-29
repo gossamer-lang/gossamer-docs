@@ -15,7 +15,7 @@ WebAssembly VM by changing a single option.
 | `gossamer-lang.js` | CodeMirror 6 `StreamLanguage` tokenizer + highlight style. |
 | `runtime-stub.js` | Drop-in stub implementing the runtime contract. |
 | `index.html` | Standalone demo / test page with three mounted examples. |
-| `gossamer_playground.js` | (Not yet present.) The real wasm runtime, same exports. |
+| `gossamer_playground.js` | The real wasm runtime, same exports; the publish workflow builds it from Gossamer `main` (`./run-site.sh --wasm` builds it locally). |
 
 ## Quick start
 

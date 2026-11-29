@@ -8,6 +8,9 @@ String operations.
 
 | Item | Signature | Description |
 |---|---|---|
+| `shell_split` | `fn shell_split(text: String) -> Result<Vec<String>, errors::Error>` | `shell_split(text) -> Result<Vec<String>, errors::Error>`: splits `text` into words as a POSIX shell does (Python's `shlex.split`): single and double quotes and backslashes; an unclosed quote is an error. |
+| `shell_quote` | `fn shell_quote(word: String) -> String` | `shell_quote(word) -> String`: `word` quoted so a POSIX shell reads it back as one word (Python's `shlex.quote`). |
+| `shell_join` | `fn shell_join(words: [String]) -> String` | `shell_join(words) -> String`: the words quoted and joined with spaces, a command line a shell splits back into `words`. |
 | `split` | `fn split(text: String, sep: String | char) -> Vec<String>` | Splits a string by a delimiter. |
 | `splitn` | `fn splitn(text: String, n: i64, sep: String | char) -> Vec<String>` | Splits a string into at most `n` parts. |
 | `trim` | `fn trim(text: String) -> String` | Removes leading and trailing whitespace. |
@@ -53,6 +56,8 @@ String operations.
 | `trim_matches` | `fn trim_matches(text: String, cutset: String | char) -> String` | Removes characters in the given set from both ends. |
 | `to_title` | `fn to_title(text: String) -> String` | Title-cases the first letter of each word. |
 | `to_i64` | `fn to_i64(text: String) -> Option<i64>` | Strict full-string parse to Option<i64>. |
+| `to_i128` | `fn to_i128(text: String) -> Option<i128>` | Strict full-string parse to Option<i128>. |
+| `to_u128` | `fn to_u128(text: String) -> Option<u128>` | Strict full-string parse to Option<u128>. |
 | `to_f64` | `fn to_f64(text: String) -> Option<f64>` | Strict full-string parse to Option<f64>. |
 | `to_bool` | `fn to_bool(text: String) -> Option<bool>` | Parses exactly `true` / `false` to Option<bool>. |
 

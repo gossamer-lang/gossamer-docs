@@ -8,12 +8,14 @@ Synchronisation primitives beyond channels.
 
 | Item | Signature | Description |
 |---|---|---|
+| `Semaphore` | `type Semaphore` | A weighted counting semaphore: `Semaphore::new(n)`; `acquire(weight = 1)` waits for that many permits and answers a `Permit`, `try_acquire(weight = 1)` answers `None` at once when they are not free, `size()`. The permits go back when the last reference to the `Permit` goes, so an early `return` or `?` cannot leak one. |
+| `Permit` | `type Permit` | Permits a `Semaphore` handed out, given back when the last reference goes: `weight()`. |
 | `Channel` | `type Channel` | Bidirectional channel handle. |
 | `Sender` | `type Sender` | The sending end of a channel: `send(v)`, `close()`. |
 | `Receiver` | `type Receiver` | The receiving end of a channel: `recv() -> Option<T>` waits for a value, `None` once it is closed and drained; `try_recv() -> Option<T>` answers at once, `None` when nothing is queued. |
 | `Mutex` | `type Mutex` | Mutual-exclusion lock: `lock()` / `unlock()` around the code it guards. |
 | `RwLock` | `type RwLock` | Reader-writer lock guarding an `i64`: `read`, `write`, `with_read` (calls back with the value read under the shared lock, released first), `with_write` (calls back holding the exclusive lock and stores the answer). |
-| `Shared` | `type Shared` | An integer several goroutines reach, every read and write taken under one lock; it guards one integer word, and any other type is `GT0077`. Build with `Shared::new(n)`; read with `get` or `with`, write with `set`, and read-modify-write with `update`, which holds the lock across the callback. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`). |
+| `Shared` | `type Shared` | A value of any type several goroutines reach, every read and write taken under one lock: the place for state that must change together. Build with `Shared::new(v)`; read a copy with `get` or read under the lock with `with`, replace with `set`, and read-modify-write with `update(|mut v| { ..; v })`, which runs the callback on a copy under the lock and stores what it answers only when it returns, so a panic inside leaves the old value and the lock free. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`). |
 | `Once` | `type Once` | One-shot initialisation latch: `call(f)` runs `f` the first time and answers whether this call ran it. |
 | `WaitGroup` | `type WaitGroup` | Counts goroutines and waits for them to finish: `add(n)`, `done()`, `wait()`, and `wait_ctx(ctx)`, which answers whether the group finished before `ctx` ended. |
 | `Barrier` | `type Barrier` | Synchronisation barrier across goroutines: `wait()` returns once every party has arrived. |

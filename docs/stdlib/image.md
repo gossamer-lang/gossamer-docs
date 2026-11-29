@@ -2,24 +2,16 @@
 
 Status: experimental
 
-Opaque RGBA8 image handles with PNG and JPEG codecs.
+RGBA8 images as values, with PNG, JPEG, and GIF decoding, PNG and JPEG encoding, and Lanczos-3 resizing, all under one pixel limit.
 
 ## Items
 
 | Item | Signature | Description |
 |---|---|---|
-| `new` | `fn new(width: i64, height: i64) -> i64` | Allocates a transparent image handle. |
-| `filled` | `fn filled(width: i64, height: i64, rgba: i64) -> i64` | Allocates an image handle filled with a packed 0xRRGGBBAA colour. |
-| `decode_base64` | `fn decode_base64(encoded: String) -> i64` | Decodes a base64 PNG or JPEG; returns zero for malformed input. |
-| `width` | `fn width(image: i64) -> i64` | Returns an image width in pixels. |
-| `height` | `fn height(image: i64) -> i64` | Returns an image height in pixels. |
-| `pixel` | `fn pixel(image: i64, x: i64, y: i64) -> i64` | Returns packed 0xRRGGBBAA, or -1 outside the image. |
-| `set_pixel` | `fn set_pixel(image: i64, x: i64, y: i64, rgba: i64) -> bool` | Sets a packed 0xRRGGBBAA pixel and reports whether it was in bounds. |
-| `from_rgba_bytes` | `fn from_rgba_bytes(width: i64, height: i64, bytes: [u8]) -> i64` | Builds an image from width * height RGBA8 pixels, row by row; returns zero when the byte count does not match. |
-| `release` | `fn release(image: i64) -> bool` | Releases an opaque image and its pixels. Returns false for an invalid or already released handle. |
-| `to_rgba_bytes` | `fn to_rgba_bytes(image: i64) -> Vec<u8>` | Returns the pixels as RGBA8 bytes, row by row; empty for an invalid handle. |
-| `encode_png_base64` | `fn encode_png_base64(image: i64) -> String` | Encodes an image as lossless base64 PNG. |
-| `encode_jpeg_base64` | `fn encode_jpeg_base64(image: i64, quality: i64) -> String` | Encodes an image as base64 JPEG at quality 1 through 100. |
+| `Image` | `type Image` | An image: its size and RGBA8 pixels, row by row, copied and shared like any value. `Image::new(width, height)?` (transparent), `Image::filled(width, height, color)?`, and `Image::from_rgba(width, height, pixels)?` build one; `width()`, `height()`, `pixels()`, `pixel(x, y)` (an `Option<Rgba>`), `set_pixel(x, y, color)` (panics outside the image), `resize(width, height)?` (Lanczos-3 on premultiplied alpha), `encode_png()?`, and `encode_jpeg(quality: 90)?` (1 through 100; alpha drawn over black) work on it. |
+| `Rgba` | `type Rgba` | One pixel's colour: `Rgba { r, g, b, a }`, each a `u8`. |
+| `decode` | `fn decode(bytes: Vec<u8>) -> Result<image::Image, errors::Error>` | `decode(bytes) -> Result<Image, errors::Error>`: a PNG, JPEG, or GIF (a GIF's first frame, on its logical screen). The error names what failed: bytes of no known format, the codec's message, or a size past the pixel limit, checked before the pixels are allocated. |
+| `set_max_pixels` | `fn set_max_pixels(limit: i64) -> Result<(), errors::Error>` | `set_max_pixels(limit) -> Result<(), errors::Error>`: the most pixels a decoded or built image may hold, 178 956 970 unless set (Pillow's threshold), so a small file claiming a huge image is refused instead of filling memory. |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->
 

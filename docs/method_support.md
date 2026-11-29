@@ -400,7 +400,17 @@ share these methods:
 
 ## Concurrency primitives
 
-`sync::Mutex::new()`:
+`sync::Shared::new(v: T)`, for state goroutines share that must change
+together, of any type `T`:
+
+| Method | Returns | Notes |
+|---|---|---|
+| `s.get()` | `T` | A copy of the value, read under the lock. |
+| `s.set(v)` | `()` | Replaces the value under the lock. |
+| `s.update(f)` | `T` | `f: Fn(T) -> T` runs on a copy under the lock; what it answers is stored and answered. A panic in `f` stores nothing and frees the lock, so the value stays the one the update began with. |
+| `s.with(f)` | `R` | `f: Fn(T) -> R` reads the value under the lock; the value is unchanged. |
+
+`sync::Mutex::new()`, a lock around code rather than a value:
 
 | Method | Returns | Notes |
 |---|---|---|

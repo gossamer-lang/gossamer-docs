@@ -1104,6 +1104,177 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-ecdh-SharedSecret",
+      "name": "std::crypto::ecdh::SharedSecret",
+      "kind": "type",
+      "signature": null,
+      "description": "A secret a key agreement or an encapsulation produced: `hkdf_sha256(salt, info, length)?` and `hkdf_sha384(salt, info, length)?` derive keys from it, and `raw_bytes()` answers the bytes for a protocol that needs them. Printing one shows no bytes.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdh",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdh-p256",
+      "name": "std::crypto::ecdh::p256",
+      "kind": "function",
+      "signature": "fn p256(secret: Vec<u8>, peer_public: Vec<u8>) -> Result<ecdh::SharedSecret, errors::Error>",
+      "description": "`p256(secret, peer_public) -> Result<SharedSecret, errors::Error>`: the P-256 shared secret with a peer. A peer key that is not a point on the curve is an `Err`. Derive keys from it with `hkdf_sha256` / `hkdf_sha384`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdh",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdh-p256-keypair",
+      "name": "std::crypto::ecdh::p256_keypair",
+      "kind": "function",
+      "signature": "fn p256_keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>",
+      "description": "`p256_keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>`: a fresh P-256 keypair `(secret, public)`. The secret is the scalar and the public key its uncompressed SEC1 point, the form a peer sends. Keep it for a static key or use it once for an ephemeral one.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdh",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdh-p384",
+      "name": "std::crypto::ecdh::p384",
+      "kind": "function",
+      "signature": "fn p384(secret: Vec<u8>, peer_public: Vec<u8>) -> Result<ecdh::SharedSecret, errors::Error>",
+      "description": "`p384(secret, peer_public) -> Result<SharedSecret, errors::Error>`: the P-384 shared secret with a peer. A peer key that is not a point on the curve is an `Err`. Derive keys from it with `hkdf_sha256` / `hkdf_sha384`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdh",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdh-p384-keypair",
+      "name": "std::crypto::ecdh::p384_keypair",
+      "kind": "function",
+      "signature": "fn p384_keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>",
+      "description": "`p384_keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>`: a fresh P-384 keypair `(secret, public)`. The secret is the scalar and the public key its uncompressed SEC1 point, the form a peer sends. Keep it for a static key or use it once for an ephemeral one.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdh",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdh-x25519",
+      "name": "std::crypto::ecdh::x25519",
+      "kind": "function",
+      "signature": "fn x25519(secret: Vec<u8>, peer_public: Vec<u8>) -> Result<ecdh::SharedSecret, errors::Error>",
+      "description": "`x25519(secret, peer_public) -> Result<SharedSecret, errors::Error>`: the X25519 shared secret with a peer. An all-zero result (a small-order peer key) is an `Err`. Derive keys from it with `hkdf_sha256` / `hkdf_sha384`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdh",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdh-x25519-keypair",
+      "name": "std::crypto::ecdh::x25519_keypair",
+      "kind": "function",
+      "signature": "fn x25519_keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>",
+      "description": "`x25519_keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>`: a fresh X25519 keypair `(secret, public)`. Both are 32 bytes. Keep it for a static key or use it once for an ephemeral one.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdh",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-der-to-fixed",
+      "name": "std::crypto::ecdsa::der_to_fixed",
+      "kind": "function",
+      "signature": "fn der_to_fixed(signature: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "`der_to_fixed(signature) -> Result<Vec<u8>, errors::Error>`: a DER P-256 signature as `r || s`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-fixed-to-der",
+      "name": "std::crypto::ecdsa::fixed_to_der",
+      "kind": "function",
+      "signature": "fn fixed_to_der(signature: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "`fixed_to_der(signature) -> Result<Vec<u8>, errors::Error>`: an `r || s` P-256 signature as DER.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-crypto-ecdsa-keypair-pem",
       "name": "std::crypto::ecdsa::keypair_pem",
       "kind": "function",
@@ -1123,11 +1294,182 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-ecdsa-p384-der-to-fixed",
+      "name": "std::crypto::ecdsa::p384_der_to_fixed",
+      "kind": "function",
+      "signature": "fn p384_der_to_fixed(signature: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "`p384_der_to_fixed(signature) -> Result<Vec<u8>, errors::Error>`: a DER P-384 signature as `r || s`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-p384-fixed-to-der",
+      "name": "std::crypto::ecdsa::p384_fixed_to_der",
+      "kind": "function",
+      "signature": "fn p384_fixed_to_der(signature: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "`p384_fixed_to_der(signature) -> Result<Vec<u8>, errors::Error>`: an `r || s` P-384 signature as DER.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-p384-keypair-pem",
+      "name": "std::crypto::ecdsa::p384_keypair_pem",
+      "kind": "function",
+      "signature": "fn p384_keypair_pem() -> Result<(String, String), errors::Error>",
+      "description": "`p384_keypair_pem() -> Result<(String, String), errors::Error>`: a fresh P-384 keypair `(secret PKCS#8 PEM, public SPKI PEM)`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-p384-sign-fixed-pem",
+      "name": "std::crypto::ecdsa::p384_sign_fixed_pem",
+      "kind": "function",
+      "signature": "fn p384_sign_fixed_pem(secret_pem: String, message: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "`p384_sign_fixed_pem(secret_pem, message) -> Result<Vec<u8>, errors::Error>`: a P-384 signature in the fixed `r || s` form JWT (ES384) and WebAuthn use.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-p384-sign-pem",
+      "name": "std::crypto::ecdsa::p384_sign_pem",
+      "kind": "function",
+      "signature": "fn p384_sign_pem(secret_pem: String, message: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "`p384_sign_pem(secret_pem, message) -> Result<Vec<u8>, errors::Error>`: a DER ECDSA P-384 / SHA-384 signature with RFC 6979 deterministic nonces.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-p384-verify-fixed-pem",
+      "name": "std::crypto::ecdsa::p384_verify_fixed_pem",
+      "kind": "function",
+      "signature": "fn p384_verify_fixed_pem(public_pem: String, message: Vec<u8>, signature: Vec<u8>) -> Result<(), errors::Error>",
+      "description": "`p384_verify_fixed_pem(public_pem, message, signature) -> Result<(), errors::Error>`: `Ok` when the fixed-form P-384 signature verifies.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-p384-verify-pem",
+      "name": "std::crypto::ecdsa::p384_verify_pem",
+      "kind": "function",
+      "signature": "fn p384_verify_pem(public_pem: String, message: Vec<u8>, signature: Vec<u8>) -> Result<(), errors::Error>",
+      "description": "`p384_verify_pem(public_pem, message, signature) -> Result<(), errors::Error>`: `Ok` when the DER signature verifies.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-sign-fixed-pem",
+      "name": "std::crypto::ecdsa::sign_fixed_pem",
+      "kind": "function",
+      "signature": "fn sign_fixed_pem(secret_pem: String, message: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "`sign_fixed_pem(secret_pem, message) -> Result<Vec<u8>, errors::Error>`: a P-256 signature in the fixed `r || s` form JWT (ES256) and WebAuthn use.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-crypto-ecdsa-sign-pem",
       "name": "std::crypto::ecdsa::sign_pem",
       "kind": "function",
       "signature": "fn sign_pem(secret_pem: String, message: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "Signs a message with a PKCS#8-PEM-encoded P-256 secret key.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoecdsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-ecdsa-verify-fixed-pem",
+      "name": "std::crypto::ecdsa::verify_fixed_pem",
+      "kind": "function",
+      "signature": "fn verify_fixed_pem(public_pem: String, message: Vec<u8>, signature: Vec<u8>) -> Result<(), errors::Error>",
+      "description": "`verify_fixed_pem(public_pem, message, signature) -> Result<(), errors::Error>`: `Ok` when the fixed-form P-256 signature verifies.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -1256,6 +1598,291 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-hmac-sha384-hex",
+      "name": "std::crypto::hmac::sha384_hex",
+      "kind": "function",
+      "signature": "fn sha384_hex(key: Vec<u8>, message: Vec<u8>) -> String",
+      "description": "`sha384_hex(key, message) -> String`: the HMAC-SHA-384 as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-sha384-mac",
+      "name": "std::crypto::hmac::sha384_mac",
+      "kind": "function",
+      "signature": "fn sha384_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
+      "description": "`sha384_mac(key, message) -> Vec<u8>`: the 48-byte HMAC-SHA-384 of a message. Check a tag with `verify_sha384`, which compares in constant time, not with `==`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-sha3-256-hex",
+      "name": "std::crypto::hmac::sha3_256_hex",
+      "kind": "function",
+      "signature": "fn sha3_256_hex(key: Vec<u8>, message: Vec<u8>) -> String",
+      "description": "`sha3_256_hex(key, message) -> String`: the HMAC-SHA3-256 as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-sha3-256-mac",
+      "name": "std::crypto::hmac::sha3_256_mac",
+      "kind": "function",
+      "signature": "fn sha3_256_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
+      "description": "`sha3_256_mac(key, message) -> Vec<u8>`: the 32-byte HMAC-SHA3-256 of a message. Check a tag with `verify_sha3_256`, which compares in constant time, not with `==`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-sha3-512-hex",
+      "name": "std::crypto::hmac::sha3_512_hex",
+      "kind": "function",
+      "signature": "fn sha3_512_hex(key: Vec<u8>, message: Vec<u8>) -> String",
+      "description": "`sha3_512_hex(key, message) -> String`: the HMAC-SHA3-512 as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-sha3-512-mac",
+      "name": "std::crypto::hmac::sha3_512_mac",
+      "kind": "function",
+      "signature": "fn sha3_512_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
+      "description": "`sha3_512_mac(key, message) -> Vec<u8>`: the 64-byte HMAC-SHA3-512 of a message. Check a tag with `verify_sha3_512`, which compares in constant time, not with `==`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-sha512-hex",
+      "name": "std::crypto::hmac::sha512_hex",
+      "kind": "function",
+      "signature": "fn sha512_hex(key: Vec<u8>, message: Vec<u8>) -> String",
+      "description": "`sha512_hex(key, message) -> String`: the HMAC-SHA-512 as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-sha512-mac",
+      "name": "std::crypto::hmac::sha512_mac",
+      "kind": "function",
+      "signature": "fn sha512_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
+      "description": "`sha512_mac(key, message) -> Vec<u8>`: the 64-byte HMAC-SHA-512 of a message. Check a tag with `verify_sha512`, which compares in constant time, not with `==`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-verify-sha256",
+      "name": "std::crypto::hmac::verify_sha256",
+      "kind": "function",
+      "signature": "fn verify_sha256(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
+      "description": "`verify_sha256(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-verify-sha384",
+      "name": "std::crypto::hmac::verify_sha384",
+      "kind": "function",
+      "signature": "fn verify_sha384(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
+      "description": "`verify_sha384(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-verify-sha3-256",
+      "name": "std::crypto::hmac::verify_sha3_256",
+      "kind": "function",
+      "signature": "fn verify_sha3_256(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
+      "description": "`verify_sha3_256(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-verify-sha3-512",
+      "name": "std::crypto::hmac::verify_sha3_512",
+      "kind": "function",
+      "signature": "fn verify_sha3_512(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
+      "description": "`verify_sha3_512(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-hmac-verify-sha512",
+      "name": "std::crypto::hmac::verify_sha512",
+      "kind": "function",
+      "signature": "fn verify_sha512(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
+      "description": "`verify_sha512(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptohmac",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-insecure-hmac-sha1",
+      "name": "std::crypto::insecure::hmac_sha1",
+      "kind": "function",
+      "signature": "fn hmac_sha1(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
+      "description": "`hmac_sha1(key, message) -> Vec<u8>`: HMAC-SHA1, for TOTP (RFC 6238) and older APIs that require it. Check a tag with `verify_hmac_sha1`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoinsecure",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-insecure-hmac-sha1-hex",
+      "name": "std::crypto::insecure::hmac_sha1_hex",
+      "kind": "function",
+      "signature": "fn hmac_sha1_hex(key: Vec<u8>, message: Vec<u8>) -> String",
+      "description": "`hmac_sha1_hex(key, message) -> String`: HMAC-SHA1 as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoinsecure",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-crypto-insecure-md5",
       "name": "std::crypto::insecure::md5",
       "kind": "function",
@@ -1332,6 +1959,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-insecure-verify-hmac-sha1",
+      "name": "std::crypto::insecure::verify_hmac_sha1",
+      "kind": "function",
+      "signature": "fn verify_hmac_sha1(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
+      "description": "`verify_hmac_sha1(key, message, tag) -> bool`: whether `tag` is the HMAC-SHA1 of the message, compared in constant time.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoinsecure",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-crypto-kdf-argon2id-hash",
       "name": "std::crypto::kdf::argon2id_hash",
       "kind": "function",
@@ -1356,6 +2002,63 @@
       "kind": "function",
       "signature": "fn argon2id_verify(password: Vec<u8>, phc: String) -> Result<bool, errors::Error>",
       "description": "Verifies a password against an Argon2id PHC string.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptokdf",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-kdf-hkdf-sha256",
+      "name": "std::crypto::kdf::hkdf_sha256",
+      "kind": "function",
+      "signature": "fn hkdf_sha256(ikm: Vec<u8>, salt: Vec<u8>, info: Vec<u8>, length: i64) -> Result<Vec<u8>, errors::Error>",
+      "description": "HKDF-SHA256 (RFC 5869): `length` bytes derived from input key material, a salt, and context info; at most 8160 bytes.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptokdf",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-kdf-hkdf-sha384",
+      "name": "std::crypto::kdf::hkdf_sha384",
+      "kind": "function",
+      "signature": "fn hkdf_sha384(ikm: Vec<u8>, salt: Vec<u8>, info: Vec<u8>, length: i64) -> Result<Vec<u8>, errors::Error>",
+      "description": "`hkdf_sha384(ikm, salt, info, length) -> Result<Vec<u8>, errors::Error>`: `length` bytes of key material derived with HKDF-SHA384 (RFC 5869).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptokdf",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-kdf-hkdf-sha512",
+      "name": "std::crypto::kdf::hkdf_sha512",
+      "kind": "function",
+      "signature": "fn hkdf_sha512(ikm: Vec<u8>, salt: Vec<u8>, info: Vec<u8>, length: i64) -> Result<Vec<u8>, errors::Error>",
+      "description": "HKDF-SHA512 (RFC 5869); at most 16320 bytes.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -1404,6 +2107,139 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdcryptokdf",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-mlkem-SharedSecret",
+      "name": "std::crypto::mlkem::SharedSecret",
+      "kind": "type",
+      "signature": null,
+      "description": "A secret a key agreement or an encapsulation produced: `hkdf_sha256(salt, info, length)?` and `hkdf_sha384(salt, info, length)?` derive keys from it, and `raw_bytes()` answers the bytes for a protocol that needs them. Printing one shows no bytes.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptomlkem",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-mlkem-decapsulate-1024",
+      "name": "std::crypto::mlkem::decapsulate_1024",
+      "kind": "function",
+      "signature": "fn decapsulate_1024(decapsulation_key: Vec<u8>, ciphertext: Vec<u8>) -> Result<mlkem::SharedSecret, errors::Error>",
+      "description": "`decapsulate_1024(decapsulation_key, ciphertext) -> Result<SharedSecret, errors::Error>`: the secret the ciphertext carries. A tampered ciphertext answers an unrelated secret, not an error (FIPS 203 implicit rejection).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptomlkem",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-mlkem-decapsulate-768",
+      "name": "std::crypto::mlkem::decapsulate_768",
+      "kind": "function",
+      "signature": "fn decapsulate_768(decapsulation_key: Vec<u8>, ciphertext: Vec<u8>) -> Result<mlkem::SharedSecret, errors::Error>",
+      "description": "`decapsulate_768(decapsulation_key, ciphertext) -> Result<SharedSecret, errors::Error>`: the secret the ciphertext carries. A tampered ciphertext answers an unrelated secret, not an error (FIPS 203 implicit rejection).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptomlkem",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-mlkem-encapsulate-1024",
+      "name": "std::crypto::mlkem::encapsulate_1024",
+      "kind": "function",
+      "signature": "fn encapsulate_1024(encapsulation_key: Vec<u8>) -> Result<(Vec<u8>, mlkem::SharedSecret), errors::Error>",
+      "description": "`encapsulate_1024(encapsulation_key) -> Result<(Vec<u8>, SharedSecret), errors::Error>`: a shared secret for the key's holder and the ciphertext that carries it. Combine it with an X25519 secret through HKDF for a hybrid exchange.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptomlkem",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-mlkem-encapsulate-768",
+      "name": "std::crypto::mlkem::encapsulate_768",
+      "kind": "function",
+      "signature": "fn encapsulate_768(encapsulation_key: Vec<u8>) -> Result<(Vec<u8>, mlkem::SharedSecret), errors::Error>",
+      "description": "`encapsulate_768(encapsulation_key) -> Result<(Vec<u8>, SharedSecret), errors::Error>`: a shared secret for the key's holder and the ciphertext that carries it. Combine it with an X25519 secret through HKDF for a hybrid exchange.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptomlkem",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-mlkem-keypair-1024",
+      "name": "std::crypto::mlkem::keypair_1024",
+      "kind": "function",
+      "signature": "fn keypair_1024() -> Result<(Vec<u8>, Vec<u8>), errors::Error>",
+      "description": "`keypair_1024() -> Result<(Vec<u8>, Vec<u8>), errors::Error>`: a fresh ML-KEM-1024 keypair `(decapsulation key, encapsulation key)`; the decapsulation key is its 64-byte seed.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptomlkem",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-mlkem-keypair-768",
+      "name": "std::crypto::mlkem::keypair_768",
+      "kind": "function",
+      "signature": "fn keypair_768() -> Result<(Vec<u8>, Vec<u8>), errors::Error>",
+      "description": "`keypair_768() -> Result<(Vec<u8>, Vec<u8>), errors::Error>`: a fresh ML-KEM-768 keypair `(decapsulation key, encapsulation key)`; the decapsulation key is its 64-byte seed.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptomlkem",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -1484,6 +2320,158 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-rsa-decrypt-oaep-sha256",
+      "name": "std::crypto::rsa::decrypt_oaep_sha256",
+      "kind": "function",
+      "signature": "fn decrypt_oaep_sha256(secret_pem: String, ciphertext: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "Decrypts an RSAES-OAEP SHA-256 ciphertext under a PKCS#8 or PKCS#1 PEM private key, blinded so its timing does not depend on the key.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-rsa-encrypt-oaep-sha256",
+      "name": "std::crypto::rsa::encrypt_oaep_sha256",
+      "kind": "function",
+      "signature": "fn encrypt_oaep_sha256(public_pem: String, plaintext: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "Encrypts with RSAES-OAEP (SHA-256 and MGF1-SHA-256, empty label) under a `PUBLIC KEY` or `RSA PUBLIC KEY` PEM; the plaintext may be at most the modulus length less 66 bytes.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-rsa-generate",
+      "name": "std::crypto::rsa::generate",
+      "kind": "function",
+      "signature": "fn generate(bits: i64 = 3072) -> Result<(String, String), errors::Error>",
+      "description": "`generate(bits: i64 = 3072) -> Result<(String, String), errors::Error>`: a fresh RSA keypair `(secret PKCS#8 PEM, public SPKI PEM)` with e = 65537. `bits` is 2048, 3072, or 4096. Sign with PSS (`sign_pss_sha256`) unless a peer needs PKCS#1 v1.5.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-rsa-public-key-pem",
+      "name": "std::crypto::rsa::public_key_pem",
+      "kind": "function",
+      "signature": "fn public_key_pem(secret_pem: String) -> Result<String, errors::Error>",
+      "description": "The `PUBLIC KEY` (SubjectPublicKeyInfo) PEM of an RSA private key.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-rsa-sign-pkcs1-sha256",
+      "name": "std::crypto::rsa::sign_pkcs1_sha256",
+      "kind": "function",
+      "signature": "fn sign_pkcs1_sha256(secret_pem: String, message: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "Signs with RSASSA-PKCS1-v1_5 and SHA-256 (`RS256`) under a PKCS#8 or PKCS#1 PEM private key.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-rsa-sign-pss-sha256",
+      "name": "std::crypto::rsa::sign_pss_sha256",
+      "kind": "function",
+      "signature": "fn sign_pss_sha256(secret_pem: String, message: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
+      "description": "Signs with RSASSA-PSS, SHA-256, and MGF1-SHA-256 (`PS256`).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-rsa-verify-pkcs1-sha256",
+      "name": "std::crypto::rsa::verify_pkcs1_sha256",
+      "kind": "function",
+      "signature": "fn verify_pkcs1_sha256(public_pem: String, message: Vec<u8>, signature: Vec<u8>) -> Result<(), errors::Error>",
+      "description": "Verifies an RSASSA-PKCS1-v1_5 SHA-256 signature under a `PUBLIC KEY` or `RSA PUBLIC KEY` PEM (2048 to 8192 bits).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-rsa-verify-pss-sha256",
+      "name": "std::crypto::rsa::verify_pss_sha256",
+      "kind": "function",
+      "signature": "fn verify_pss_sha256(public_pem: String, message: Vec<u8>, signature: Vec<u8>) -> Result<(), errors::Error>",
+      "description": "Verifies an RSASSA-PSS SHA-256 signature (2048 to 8192 bits).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptorsa",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-crypto-sha256-digest",
       "name": "std::crypto::sha256::digest",
       "kind": "function",
@@ -1518,6 +2506,120 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdcryptosha256",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-sha384-digest",
+      "name": "std::crypto::sha384::digest",
+      "kind": "function",
+      "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
+      "description": "Returns the 48-byte SHA-384 digest of an input.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptosha384",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-sha384-hex",
+      "name": "std::crypto::sha384::hex",
+      "kind": "function",
+      "signature": "fn hex(data: Vec<u8>) -> String",
+      "description": "Returns the SHA-384 digest as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptosha384",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-sha3-256-digest",
+      "name": "std::crypto::sha3_256::digest",
+      "kind": "function",
+      "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
+      "description": "Returns the 32-byte SHA3-256 digest of an input.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptosha3_256",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-sha3-256-hex",
+      "name": "std::crypto::sha3_256::hex",
+      "kind": "function",
+      "signature": "fn hex(data: Vec<u8>) -> String",
+      "description": "Returns the SHA3-256 digest as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptosha3_256",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-sha3-512-digest",
+      "name": "std::crypto::sha3_512::digest",
+      "kind": "function",
+      "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
+      "description": "Returns the 64-byte SHA3-512 digest of an input.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptosha3_512",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-sha3-512-hex",
+      "name": "std::crypto::sha3_512::hex",
+      "kind": "function",
+      "signature": "fn hex(data: Vec<u8>) -> String",
+      "description": "Returns the SHA3-512 digest as lowercase hex.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptosha3_512",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -1598,11 +2700,220 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-x509-Extension",
+      "name": "std::crypto::x509::Extension",
+      "kind": "type",
+      "signature": null,
+      "description": "A certificate extension: `oid` (dotted decimal), `critical`, and `value`, its DER bytes. `x509::extensions(cert_pem)` reads them in certificate order; `self_signed` and `issue` take `extensions:` to write custom ones, each checked: a well-formed OID, a value of exactly one DER element, and no OID twice in a certificate (one the generator writes, such as the subject alternative names, included).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-csr",
+      "name": "std::crypto::x509::csr",
+      "kind": "function",
+      "signature": "fn csr(common_name: String, dns_names: Vec<String>) -> Result<(String, String), errors::Error>",
+      "description": "A certificate signing request and its fresh P-256 key, as `(csr_pem, key_pem)`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-decrypt-private-key",
+      "name": "std::crypto::x509::decrypt_private_key",
+      "kind": "function",
+      "signature": "fn decrypt_private_key(pem: String, password: String) -> Result<String, errors::Error>",
+      "description": "`decrypt_private_key(pem, password) -> Result<String, errors::Error>`: the PKCS#8 PEM inside an `ENCRYPTED PRIVATE KEY`. Only PBES2 opens (PBKDF2-HMAC-SHA256 or scrypt, with AES-128-CBC or AES-256-CBC); a PBES1 key (DES, RC2, MD5) is refused with an error naming its scheme.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-extensions",
+      "name": "std::crypto::x509::extensions",
+      "kind": "function",
+      "signature": "fn extensions(cert_pem: String) -> Result<Vec<x509::Extension>, errors::Error>",
+      "description": "`extensions(cert_pem) -> Result<Vec<Extension>, errors::Error>`: the certificate's extensions, standard and custom, in order.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-issue",
+      "name": "std::crypto::x509::issue",
+      "kind": "function",
+      "signature": "fn issue(ca_cert_pem: String, ca_key_pem: String, common_name: String, dns_names: Vec<String>, days: i64 = 365, is_ca: bool = false, client: bool = false, extensions: Vec<x509::Extension> = #[]) -> Result<(String, String), errors::Error>",
+      "description": "A certificate a CA signs, with its fresh P-256 key, as `(cert_pem, key_pem)`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-crypto-x509-parse-pem",
       "name": "std::crypto::x509::parse_pem",
       "kind": "function",
       "signature": "fn parse_pem(pem: String) -> Result<x509::Certificate, errors::Error>",
       "description": "Parses one PEM-encoded certificate.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-private-key-der",
+      "name": "std::crypto::x509::private_key_der",
+      "kind": "function",
+      "signature": "fn private_key_der(pem: String) -> Result<Vec<u8>, errors::Error>",
+      "description": "`private_key_der(pem) -> Result<Vec<u8>, errors::Error>`: the same key as PKCS#8 DER.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-private-key-pkcs8",
+      "name": "std::crypto::x509::private_key_pkcs8",
+      "kind": "function",
+      "signature": "fn private_key_pkcs8(pem: String) -> Result<String, errors::Error>",
+      "description": "`private_key_pkcs8(pem) -> Result<String, errors::Error>`: the key as a PKCS#8 `PRIVATE KEY` PEM, read from PKCS#8 or from the legacy forms OpenSSL writes: PKCS#1 `RSA PRIVATE KEY` and SEC1 `EC PRIVATE KEY` (P-256, P-384).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-public-key-der",
+      "name": "std::crypto::x509::public_key_der",
+      "kind": "function",
+      "signature": "fn public_key_der(pem: String) -> Result<Vec<u8>, errors::Error>",
+      "description": "`public_key_der(pem) -> Result<Vec<u8>, errors::Error>`: the same key as SPKI DER.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-public-key-spki",
+      "name": "std::crypto::x509::public_key_spki",
+      "kind": "function",
+      "signature": "fn public_key_spki(pem: String) -> Result<String, errors::Error>",
+      "description": "`public_key_spki(pem) -> Result<String, errors::Error>`: the key as an SPKI `PUBLIC KEY` PEM, read from SPKI, PKCS#1 `RSA PUBLIC KEY`, or a `CERTIFICATE`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-self-signed",
+      "name": "std::crypto::x509::self_signed",
+      "kind": "function",
+      "signature": "fn self_signed(common_name: String, dns_names: Vec<String>, days: i64 = 365, is_ca: bool = false, client: bool = false, extensions: Vec<x509::Extension> = #[]) -> Result<(String, String), errors::Error>",
+      "description": "A self-signed certificate and its fresh P-256 key as `(cert_pem, key_pem)`: a CA with `is_ca: true`, else a TLS server (or with `client: true`, client) certificate for `dns_names`, valid for `days`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-x509-sign-csr",
+      "name": "std::crypto::x509::sign_csr",
+      "kind": "function",
+      "signature": "fn sign_csr(csr_pem: String, ca_cert_pem: String, ca_key_pem: String, days: i64 = 365, client: bool = false) -> Result<String, errors::Error>",
+      "description": "The certificate a CA signs for a signing request, after checking the request's signature; it keeps the request's names and key.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -2814,11 +4125,49 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-encoding-json-Decoder",
+      "name": "std::encoding::json::Decoder",
+      "kind": "type",
+      "signature": null,
+      "description": "Reads the JSON values of an `fs::File` one at a time, separated by whitespace (NDJSON included), holding only the value being read: `Decoder::new(file)`, then `next()` (a `json::Value`, `Ok(None)` at the end) or `next_text()` (the value's text, for `json::decode::<T>`), and `offset()` (the byte where the last value began). A value cut off by the end of the file is an `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdencodingjson",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-encoding-json-Deserialize",
       "name": "std::encoding::json::Deserialize",
       "kind": "trait",
       "signature": null,
       "description": "Trait for parsing a value from JSON.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdencodingjson",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-encoding-json-DuplicateKeys",
+      "name": "std::encoding::json::DuplicateKeys",
+      "kind": "type",
+      "signature": null,
+      "description": "What a key an object repeats reads as, for `json::parse`, `json::decode::<T>`, `yaml::parse`, and `yaml::decode::<T>` (`duplicate_keys:`): `Error`, the default, refuses the document naming the key; `UseFirst` keeps its first value; `UseLast` its last. JSON leaves a repeated key's meaning open (RFC 8259), and readers that disagree read one document two ways.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -2876,6 +4225,25 @@
       "kind": "type",
       "signature": null,
       "description": "Dynamically typed JSON value.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdencodingjson",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-encoding-json---parse-with",
+      "name": "std::encoding::json::__parse_with",
+      "kind": "function",
+      "signature": "fn __parse_with(source: String, duplicate_keys: i64) -> Result<json::Value, errors::Error>",
+      "description": "Internal: `json::parse(text, duplicate_keys: d)`, the policy as its index.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3217,7 +4585,7 @@
       "name": "std::encoding::json::parse",
       "kind": "function",
       "signature": "fn parse(source: String) -> Result<json::Value, errors::Error>",
-      "description": "Parses JSON text into a dynamic Value.",
+      "description": "Parses JSON text into a dynamic Value. A key an object repeats is an error naming it unless `duplicate_keys: DuplicateKeys::UseFirst` or `UseLast` says which value stands; `json::decode::<T>` takes the same argument.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3650,11 +5018,49 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-encoding-yaml-DuplicateKeys",
+      "name": "std::encoding::yaml::DuplicateKeys",
+      "kind": "type",
+      "signature": null,
+      "description": "`json::DuplicateKeys` under this module's name: `Error` (the default), `UseFirst`, or `UseLast`, for a key a mapping repeats.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdencodingyaml",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-encoding-yaml-Value",
       "name": "std::encoding::yaml::Value",
       "kind": "type",
       "signature": null,
       "description": "Dynamically typed YAML value.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdencodingyaml",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-encoding-yaml---parse-with",
+      "name": "std::encoding::yaml::__parse_with",
+      "kind": "function",
+      "signature": "fn __parse_with(source: String, duplicate_keys: i64) -> Result<json::Value, errors::Error>",
+      "description": "Internal: `yaml::parse(text, duplicate_keys: d)`, the policy as its index.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3768,7 +5174,7 @@
       "name": "std::encoding::yaml::parse",
       "kind": "function",
       "signature": "fn parse(source: String) -> Result<json::Value, errors::Error>",
-      "description": "Parses a YAML document into a Value.",
+      "description": "Parses a YAML document into a Value. A key a mapping repeats is an error naming it (YAML 1.2 requires unique keys) unless `duplicate_keys: DuplicateKeys::UseFirst` or `UseLast` says which value stands; `yaml::decode::<T>` takes the same argument.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -5417,6 +6823,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-fs-DiskSpace",
+      "name": "std::fs::DiskSpace",
+      "kind": "type",
+      "signature": null,
+      "description": "A filesystem's space in bytes: `total`, `free`, and `available` (free to an unprivileged caller).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-fs-File",
       "name": "std::fs::File",
       "kind": "type",
@@ -5531,6 +6956,44 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-fs-TempDir",
+      "name": "std::fs::TempDir",
+      "kind": "type",
+      "signature": null,
+      "description": "A fresh folder that removes itself, and everything in it, when the last reference to it goes (Python's `TemporaryDirectory`): `TempDir::new(prefix)?` in the system temporary root, or inside a chosen folder with `TempDir::new(prefix, parent: Some(dir))?`; `path()`, `join(name)`, and `keep()`, which leaves the folder in place and answers its path. An early `return` or `?` removes it too.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-fs-TempFile",
+      "name": "std::fs::TempFile",
+      "kind": "type",
+      "signature": null,
+      "description": "A fresh file that removes itself when the last reference to it goes (Python's `NamedTemporaryFile`): `TempFile::new(prefix)?` in the system temporary root, or inside a chosen folder with `TempFile::new(prefix, parent: Some(dir))?`; `path()`, `file()` (the open `fs::File`), and `keep()`, which leaves the file in place and answers its path.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-fs-canonicalize",
       "name": "std::fs::canonicalize",
       "kind": "function",
@@ -5550,11 +7013,49 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-fs-chown",
+      "name": "std::fs::chown",
+      "kind": "function",
+      "signature": "fn chown(path: String, uid: Option<i64> = None, gid: Option<i64> = None) -> Result<(), io::Error>",
+      "description": "`chown(path, uid: Option<i64> = None, gid: Option<i64> = None)` sets a file's owner and group on Unix, leaving an id given as `None` unchanged; other platforms answer `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-fs-copy",
       "name": "std::fs::copy",
       "kind": "function",
       "signature": "fn copy(src: String, dst: String) -> Result<i64, io::Error>",
       "description": "Copies a file, creating parent dirs as needed.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-fs-copy-dir",
+      "name": "std::fs::copy_dir",
+      "kind": "function",
+      "signature": "fn copy_dir(src: String, dst: String) -> Result<i64, io::Error>",
+      "description": "Copies the directory `src` and everything below it to `dst`, which must not exist, answering the bytes copied. Links are copied as links and permissions are kept; `dst` inside `src` is refused.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -5664,6 +7165,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-fs-disk-space",
+      "name": "std::fs::disk_space",
+      "kind": "function",
+      "signature": "fn disk_space(path: String) -> Result<fs::DiskSpace, io::Error>",
+      "description": "The space of the filesystem holding a path, as a `DiskSpace`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-fs-exists",
       "name": "std::fs::exists",
       "kind": "function",
@@ -5688,6 +7208,25 @@
       "kind": "function",
       "signature": "fn file_size(path: String) -> i64",
       "description": "Returns the file's size in bytes; 0 on error.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-fs-hard-link",
+      "name": "std::fs::hard_link",
+      "kind": "function",
+      "signature": "fn hard_link(original: String, link: String) -> Result<(), io::Error>",
+      "description": "Creates `link`, a second name for the file `original` on the same filesystem.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -5778,6 +7317,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-fs-move",
+      "name": "std::fs::move",
+      "kind": "function",
+      "signature": "fn move(src: String, dst: String) -> Result<(), io::Error>",
+      "description": "Moves a file, link, or directory: a rename on one filesystem, otherwise a copy followed by removing `src`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-fs-open",
       "name": "std::fs::open",
       "kind": "function",
@@ -5840,6 +7398,25 @@
       "kind": "function",
       "signature": "fn read_dir(path: String) -> Result<Vec<fs::DirInfo>, io::Error>",
       "description": "Returns immediate children as DirInfo values. Inspect their metadata fields directly; each path can be passed back to filesystem APIs.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-fs-read-link",
+      "name": "std::fs::read_link",
+      "kind": "function",
+      "signature": "fn read_link(path: String) -> Result<String, io::Error>",
+      "description": "The target a symbolic link names, as written.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -5968,6 +7545,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-fs-symlink",
+      "name": "std::fs::symlink",
+      "kind": "function",
+      "signature": "fn symlink(target: String, link: String) -> Result<(), io::Error>",
+      "description": "Creates `link`, a symbolic link to `target`; a relative target is read from the link's directory. On Windows, creating a link needs Developer Mode or privilege.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdfs",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-fs-sync-dir",
       "name": "std::fs::sync_dir",
       "kind": "function",
@@ -6009,8 +7605,8 @@
       "id": "std-fs-temp-file",
       "name": "std::fs::temp_file",
       "kind": "function",
-      "signature": "fn temp_file(prefix: String) -> Result<(fs::File, String), io::Error>",
-      "description": "Creates a unique temporary file and returns its handle plus path.",
+      "signature": "fn temp_file(prefix: String, parent: Option<String> = None) -> Result<(fs::File, String), io::Error>",
+      "description": "`temp_file(prefix, parent: Option<String> = None) -> Result<(fs::File, String), io::Error>`: creates a fresh file, open for reading and writing, and answers it with its path; the caller removes it. Without `parent` it lands in the system temporary root, with one inside that folder, named as `temp_dir` names its folders.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -6367,11 +7963,49 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-html-template-render-json",
-      "name": "std::html::template::render_json",
+      "id": "std-html-template-MissingKey",
+      "name": "std::html::template::MissingKey",
+      "kind": "type",
+      "signature": null,
+      "description": "What a field or key the data does not hold renders as: `MissingKey::Error` (the default) answers an `Err` naming its path, `MissingKey::Empty` renders nothing there, as Go's default does. A field that holds `null` (an `Option` that is `None`) renders empty under both.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdhtmltemplate",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-html-template-Template",
+      "name": "std::html::template::Template",
+      "kind": "type",
+      "signature": null,
+      "description": "A parsed template, rendered any number of times from any goroutine: `Template::parse(source, missing_key: MissingKey = MissingKey::Error)?` (a syntax error names its line and column), then `t.render(data)?`, where `data` is any value with a JSON form (a struct, a map, a `json::Value`), each value escaped by the HTML context it lands in.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdhtmltemplate",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-html-template-render",
+      "name": "std::html::template::render",
       "kind": "function",
-      "signature": "fn render_json(template: String, json_text: String) -> Result<String, errors::Error>",
-      "description": "render_json(source, json_text) -> Result<String, Error>: renders a context-aware HTML template against a data context given as JSON text. Stateless and wired bit-identically across every tier.",
+      "signature": "fn render<T>(source: String, data: T) -> Result<String, errors::Error>",
+      "description": "`render(source, data) -> Result<String, errors::Error>`: parses `source` and renders it once against `data`, a missing field being an `Err`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -6728,6 +8362,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-http---serve-tls-live",
+      "name": "std::http::__serve_tls_live",
+      "kind": "function",
+      "signature": "fn __serve_tls_live(addr: String, config_id: i64, handler: http::Handler) -> Result<(), errors::Error>",
+      "description": "Internal: `serve_tls_config(addr, config, handler)` with the configuration's registry id.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdhttp",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-http-chunked-Reader",
       "name": "std::http::chunked::Reader",
       "kind": "type",
@@ -6895,158 +8548,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdhttpcookie",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-Config",
-      "name": "std::http::csrf::Config",
-      "kind": "type",
-      "signature": null,
-      "description": "Signing key, cookie / header names, and origin allowlist.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-RouteAuth",
-      "name": "std::http::csrf::RouteAuth",
-      "kind": "type",
-      "signature": null,
-      "description": "Per-route policy: Required, Optional, or Skipped.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-attach-cookie",
-      "name": "std::http::csrf::attach_cookie",
-      "kind": "function",
-      "signature": "fn attach_cookie(request: http::Request, secret: String) -> Result<http::Request, errors::Error>",
-      "description": "Set the CSRF cookie on a Response.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-check",
-      "name": "std::http::csrf::check",
-      "kind": "function",
-      "signature": "fn check(request: http::Request, secret: String) -> Result<http::Request, errors::Error>",
-      "description": "Combined origin + token gate; returns Err on failure.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-extract-token",
-      "name": "std::http::csrf::extract_token",
-      "kind": "function",
-      "signature": "fn extract_token(request: http::Request, secret: String) -> Result<http::Request, errors::Error>",
-      "description": "Pull a token from the configured header or form field.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-issue-token",
-      "name": "std::http::csrf::issue_token",
-      "kind": "function",
-      "signature": "fn issue_token(secret: Vec<u8>) -> Result<String, errors::Error>",
-      "description": "Mint a fresh CSRF token bound to the configured signing key.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-origin-allowed",
-      "name": "std::http::csrf::origin_allowed",
-      "kind": "function",
-      "signature": "fn origin_allowed(request: http::Request, secret: String) -> Result<http::Request, errors::Error>",
-      "description": "Origin / Referer allowlist check for unsafe methods.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-csrf-verify-token",
-      "name": "std::http::csrf::verify_token",
-      "kind": "function",
-      "signature": "fn verify_token(cookie_token: String, supplied_token: String, secret: Vec<u8>) -> Result<(), errors::Error>",
-      "description": "Constant-time verify of a presented token against the cookie value.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcsrf",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -8191,11 +9692,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-session-sign",
-      "name": "std::http::session::sign",
+      "id": "std-http-serve-tls-config",
+      "name": "std::http::serve_tls_config",
       "kind": "function",
-      "signature": "fn sign(value: String, secret: Vec<u8>) -> String",
-      "description": "Sign session data into a tamper-evident cookie value.",
+      "signature": "fn serve_tls_config(addr: String, config: tls::ServerConfig, handler: http::Handler) -> Result<(), errors::Error>",
+      "description": "TLS-terminating server over a live `tls::ServerConfig`: `serve_tls_config(addr, config, handler) -> Result<(), Error>`. Client-certificate authentication, SNI certificates, and certificate reloads apply as the configuration says, each new connection reading its current state.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8205,45 +9706,7 @@
       "platform_support": "not_audited",
       "limits": [],
       "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpsession",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-session-verify",
-      "name": "std::http::session::verify",
-      "kind": "function",
-      "signature": "fn verify(value: String, secret: Vec<u8>) -> Result<String, errors::Error>",
-      "description": "Verify and decode a signed session cookie value.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpsession",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-session-with-session",
-      "name": "std::http::session::with_session",
-      "kind": "function",
-      "signature": "fn with_session(request: http::Request, secret: String) -> Result<http::Request, errors::Error>",
-      "description": "Run a closure with the session bound; persist any mutations.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpsession",
+      "doc_anchor": "stdlib.md#stdhttp",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -8666,82 +10129,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-h3-Client",
-      "name": "std::http_h3::Client",
-      "kind": "type",
-      "signature": null,
-      "description": "HTTP/3 client. `new` validates against the Mozilla root store; `insecure` skips verification (dev only). Methods: `get`, `post`, `put`, `delete`, `head`, `request`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp_h3",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-h3-H3Error",
-      "name": "std::http_h3::H3Error",
-      "kind": "type",
-      "signature": null,
-      "description": "Transport / protocol error variants surfaced from quinn + h3.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp_h3",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-h3-Handler",
-      "name": "std::http_h3::Handler",
-      "kind": "trait",
-      "signature": null,
-      "description": "Per-request handler. `fn serve(&self, request: Request) -> Response`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp_h3",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-h3-serve",
-      "name": "std::http_h3::serve",
-      "kind": "function",
-      "signature": "fn serve(addr: String, cert_path: String, key_path: String, handler: http_h3::Handler) -> Result<(), errors::Error>",
-      "description": "Run an HTTP/3 server bound to `addr` with TLS certificate + key paths and the supplied handler.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp_h3",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-httptest-record",
       "name": "std::httptest::record",
       "kind": "function",
@@ -8780,11 +10167,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-image-decode-base64",
-      "name": "std::image::decode_base64",
-      "kind": "function",
-      "signature": "fn decode_base64(encoded: String) -> i64",
-      "description": "Decodes a base64 PNG or JPEG; returns zero for malformed input.",
+      "id": "std-image-Image",
+      "name": "std::image::Image",
+      "kind": "type",
+      "signature": null,
+      "description": "An image: its size and RGBA8 pixels, row by row, copied and shared like any value. `Image::new(width, height)?` (transparent), `Image::filled(width, height, color)?`, and `Image::from_rgba(width, height, pixels)?` build one; `width()`, `height()`, `pixels()`, `pixel(x, y)` (an `Option<Rgba>`), `set_pixel(x, y, color)` (panics outside the image), `resize(width, height)?` (Lanczos-3 on premultiplied alpha), `encode_png()?`, and `encode_jpeg(quality: 90)?` (1 through 100; alpha drawn over black) work on it.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8799,11 +10186,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-image-encode-jpeg-base64",
-      "name": "std::image::encode_jpeg_base64",
-      "kind": "function",
-      "signature": "fn encode_jpeg_base64(image: i64, quality: i64) -> String",
-      "description": "Encodes an image as base64 JPEG at quality 1 through 100.",
+      "id": "std-image-Rgba",
+      "name": "std::image::Rgba",
+      "kind": "type",
+      "signature": null,
+      "description": "One pixel's colour: `Rgba { r, g, b, a }`, each a `u8`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8818,11 +10205,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-image-encode-png-base64",
-      "name": "std::image::encode_png_base64",
+      "id": "std-image-decode",
+      "name": "std::image::decode",
       "kind": "function",
-      "signature": "fn encode_png_base64(image: i64) -> String",
-      "description": "Encodes an image as lossless base64 PNG.",
+      "signature": "fn decode(bytes: Vec<u8>) -> Result<image::Image, errors::Error>",
+      "description": "`decode(bytes) -> Result<Image, errors::Error>`: a PNG, JPEG, or GIF (a GIF's first frame, on its logical screen). The error names what failed: bytes of no known format, the codec's message, or a size past the pixel limit, checked before the pixels are allocated.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8837,163 +10224,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-image-filled",
-      "name": "std::image::filled",
+      "id": "std-image-set-max-pixels",
+      "name": "std::image::set_max_pixels",
       "kind": "function",
-      "signature": "fn filled(width: i64, height: i64, rgba: i64) -> i64",
-      "description": "Allocates an image handle filled with a packed 0xRRGGBBAA colour.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-from-rgba-bytes",
-      "name": "std::image::from_rgba_bytes",
-      "kind": "function",
-      "signature": "fn from_rgba_bytes(width: i64, height: i64, bytes: [u8]) -> i64",
-      "description": "Builds an image from width * height RGBA8 pixels, row by row; returns zero when the byte count does not match.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-height",
-      "name": "std::image::height",
-      "kind": "function",
-      "signature": "fn height(image: i64) -> i64",
-      "description": "Returns an image height in pixels.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-new",
-      "name": "std::image::new",
-      "kind": "function",
-      "signature": "fn new(width: i64, height: i64) -> i64",
-      "description": "Allocates a transparent image handle.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-pixel",
-      "name": "std::image::pixel",
-      "kind": "function",
-      "signature": "fn pixel(image: i64, x: i64, y: i64) -> i64",
-      "description": "Returns packed 0xRRGGBBAA, or -1 outside the image.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-release",
-      "name": "std::image::release",
-      "kind": "function",
-      "signature": "fn release(image: i64) -> bool",
-      "description": "Releases an opaque image and its pixels. Returns false for an invalid or already released handle.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-set-pixel",
-      "name": "std::image::set_pixel",
-      "kind": "function",
-      "signature": "fn set_pixel(image: i64, x: i64, y: i64, rgba: i64) -> bool",
-      "description": "Sets a packed 0xRRGGBBAA pixel and reports whether it was in bounds.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-to-rgba-bytes",
-      "name": "std::image::to_rgba_bytes",
-      "kind": "function",
-      "signature": "fn to_rgba_bytes(image: i64) -> Vec<u8>",
-      "description": "Returns the pixels as RGBA8 bytes, row by row; empty for an invalid handle.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdimage",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-image-width",
-      "name": "std::image::width",
-      "kind": "function",
-      "signature": "fn width(image: i64) -> i64",
-      "description": "Returns an image width in pixels.",
+      "signature": "fn set_max_pixels(limit: i64) -> Result<(), errors::Error>",
+      "description": "`set_max_pixels(limit) -> Result<(), errors::Error>`: the most pixels a decoded or built image may hold, 178 956 970 unless set (Pillow's threshold), so a small file claiming a huge image is refused instead of filling memory.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -9127,6 +10362,25 @@
       "kind": "trait",
       "signature": null,
       "description": "Pull-style byte source.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdio",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-io-Stream",
+      "name": "std::io::Stream",
+      "kind": "type",
+      "signature": null,
+      "description": "A process standard stream, from `stdin()`, `stdout()`, or `stderr()`: `write`, `write_str`, `write_byte`, `write_byte_array`, `flush`, `read_line`, and `read_to_string`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -10376,158 +11630,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-jwt-header",
-      "name": "std::jwt::header",
-      "kind": "function",
-      "signature": "fn header(token: String) -> Result<String, errors::Error>",
-      "description": "`header(token) -> Result<String, errors::Error>` - the JOSE header as JSON, read WITHOUT verifying the signature. Read `kid` to choose a key from a key set; nothing in it is trustworthy until `verify` succeeds.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-jwt-sign-eddsa",
-      "name": "std::jwt::sign_eddsa",
-      "kind": "function",
-      "signature": "fn sign_eddsa(claims_json: String, signing_key_pem: String) -> Result<String, errors::Error>",
-      "description": "Sign with Ed25519 from a PEM-encoded private key.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-jwt-sign-es256",
-      "name": "std::jwt::sign_es256",
-      "kind": "function",
-      "signature": "fn sign_es256(claims_json: String, signing_key_pem: String) -> Result<String, errors::Error>",
-      "description": "Sign with ECDSA P-256 from a PEM-encoded private key.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-jwt-sign-hs",
-      "name": "std::jwt::sign_hs",
-      "kind": "function",
-      "signature": "fn sign_hs(alg: String, claims_json: String, key: Vec<u8>) -> Result<String, errors::Error>",
-      "description": "Sign claims with HMAC-SHA family using a shared key.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-jwt-verify",
-      "name": "std::jwt::verify",
-      "kind": "function",
-      "signature": "fn verify(token: String, alg: String, key: String, leeway_secs: i64, issuer: String, audience: String) -> Result<String, errors::Error>",
-      "description": "`verify(token, alg, key, leeway_secs, issuer, audience) -> Result<String, errors::Error>` - the verifier a service protecting an endpoint uses. One entry point for every algorithm, RS* included; `key` is the shared secret for HS* and the PEM public key for the rest. `issuer` and `audience` are enforced when non-empty - leaving them empty accepts a token minted for another service by anyone sharing the key.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-jwt-verify-eddsa",
-      "name": "std::jwt::verify_eddsa",
-      "kind": "function",
-      "signature": "fn verify_eddsa(token: String, verifying_key_pem: String, leeway_secs: i64) -> Result<String, errors::Error>",
-      "description": "Verify an EdDSA token against a PEM-encoded public key. Prefer `verify`, which also enforces the issuer and the audience.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-jwt-verify-es256",
-      "name": "std::jwt::verify_es256",
-      "kind": "function",
-      "signature": "fn verify_es256(token: String, verifying_key_pem: String, leeway_secs: i64) -> Result<String, errors::Error>",
-      "description": "Verify an ES256 token against a PEM-encoded public key. Prefer `verify`, which also enforces the issuer and the audience.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-jwt-verify-hs",
-      "name": "std::jwt::verify_hs",
-      "kind": "function",
-      "signature": "fn verify_hs(token: String, alg: String, key: Vec<u8>, leeway_secs: i64) -> Result<String, errors::Error>",
-      "description": "Verify an HS* token against a shared key with a clock-skew allowance. Prefer `verify`, which also enforces the issuer and the audience.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdjwt",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-lifecycle-await-shutdown",
       "name": "std::lifecycle::await_shutdown",
       "kind": "function",
@@ -10657,6 +11759,25 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdlifecycle",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-Complex",
+      "name": "std::math::Complex",
+      "kind": "type",
+      "signature": null,
+      "description": "A complex number of two `f64` parts: `Complex::new(re, im)`, `from_polar(r, theta)`, `+ - * /` and unary `-`, `==`, `abs` (the modulus), `arg`, `conj`, `exp`, `ln`, `sqrt`, `powf`. Prints as `1+2i`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -10894,6 +12015,25 @@
       "kind": "const",
       "signature": null,
       "description": "Archimedes' constant π.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-Rational",
+      "name": "std::math::Rational",
+      "kind": "type",
+      "signature": null,
+      "description": "Exact rational number: `Rational::new(numerator, denominator)` over `big::Int`s, `from_i64`, `from_int`, `from_decimal`, `from_f64(x)` (the float's exact value; an `Err` for NaN and the infinities), and `Rational::parse(text)`, which reads `\"3/4\"`, `\"-3/4\"`, and decimal text such as `\"1.25\"` (a `Result`). `+ - * /` and unary `-`, comparison and ordering, `numerator()` and `denominator()` (lowest terms, the denominator positive; both grow without bound under arithmetic), `abs`, `recip`, `is_zero`, `is_integer`, and `to_f64`, the nearest float with ties to even. A zero denominator, from `new`, `/`, or `recip`, panics as integer division by zero does. Prints as `n/d`, or `n` when the denominator is 1.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -11953,6 +13093,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-math-comb",
+      "name": "std::math::comb",
+      "kind": "function",
+      "signature": "fn comb(n: i64, k: i64) -> i64",
+      "description": "`comb(n, k) -> i64`: the number of ways to choose k of n without order.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-math-copysign",
       "name": "std::math::copysign",
       "kind": "function",
@@ -12010,6 +13169,44 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-math-erf",
+      "name": "std::math::erf",
+      "kind": "function",
+      "signature": "fn erf(x: f64) -> f64",
+      "description": "`erf(x) -> f64`: the error function.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-erfc",
+      "name": "std::math::erfc",
+      "kind": "function",
+      "signature": "fn erfc(x: f64) -> f64",
+      "description": "`erfc(x) -> f64`: the complementary error function, `1 - erf(x)` without its cancellation.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-math-exp",
       "name": "std::math::exp",
       "kind": "function",
@@ -12048,11 +13245,49 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-math-factorial",
+      "name": "std::math::factorial",
+      "kind": "function",
+      "signature": "fn factorial(n: i64) -> i64",
+      "description": "`factorial(n) -> i64`: n!, panicking past `i64::MAX`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-math-floor",
       "name": "std::math::floor",
       "kind": "function",
       "signature": "fn floor(x: f64) -> f64",
       "description": "Largest integer ≤ x.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-gamma",
+      "name": "std::math::gamma",
+      "kind": "function",
+      "signature": "fn gamma(x: f64) -> f64",
+      "description": "`gamma(x) -> f64`: the gamma function; exact for whole numbers up to 21, NaN at zero and the negative integers.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -12110,6 +13345,25 @@
       "kind": "function",
       "signature": "fn is_nan(x: f64) -> bool",
       "description": "Reports whether x is NaN.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-lgamma",
+      "name": "std::math::lgamma",
+      "kind": "function",
+      "signature": "fn lgamma(x: f64) -> f64",
+      "description": "`lgamma(x) -> f64`: the natural logarithm of the absolute value of the gamma function.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -12219,11 +13473,68 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-math-mean",
+      "name": "std::math::mean",
+      "kind": "function",
+      "signature": "fn mean(xs: [f64]) -> Option<f64>",
+      "description": "`mean(xs) -> Option<f64>`: the arithmetic mean, with a compensated sum; `None` for no data.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-median",
+      "name": "std::math::median",
+      "kind": "function",
+      "signature": "fn median(xs: [f64]) -> Option<f64>",
+      "description": "`median(xs) -> Option<f64>`: the middle value, or the mean of the two middle values; `None` for no data.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-math-min",
       "name": "std::math::min",
       "kind": "function",
       "signature": "fn min(x: f64, y: f64) -> f64",
       "description": "Lesser of two values.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-perm",
+      "name": "std::math::perm",
+      "kind": "function",
+      "signature": "fn perm(n: i64, k: i64) -> i64",
+      "description": "`perm(n, k) -> i64`: the number of ways to choose k of n in order.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -12276,11 +13587,258 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-math-pstdev",
+      "name": "std::math::pstdev",
+      "kind": "function",
+      "signature": "fn pstdev(xs: [f64]) -> Option<f64>",
+      "description": "`pstdev(xs) -> Option<f64>`: the population standard deviation.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-pvariance",
+      "name": "std::math::pvariance",
+      "kind": "function",
+      "signature": "fn pvariance(xs: [f64]) -> Option<f64>",
+      "description": "`pvariance(xs) -> Option<f64>`: the population variance (divides by n).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-quantiles",
+      "name": "std::math::quantiles",
+      "kind": "function",
+      "signature": "fn quantiles(xs: [f64], n: i64 = 4) -> Option<Vec<f64>>",
+      "description": "`quantiles(xs, n = 4) -> Option<Vec<f64>>`: the n - 1 cut points dividing the data into n groups, Python's exclusive method; `None` below two values.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-math-rand-Rng",
       "name": "std::math::rand::Rng",
       "kind": "type",
       "signature": null,
       "description": "SplitMix64-based RNG.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-chance",
+      "name": "std::math::rand::chance",
+      "kind": "function",
+      "signature": "fn chance(rng: rand::Rng, p: f64) -> bool",
+      "description": "`chance(rng, p) -> bool`: true with probability `p`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-choose",
+      "name": "std::math::rand::choose",
+      "kind": "function",
+      "signature": "fn choose<T>(rng: rand::Rng, xs: [T]) -> Option<T>",
+      "description": "`choose(rng, xs) -> Option<T>`: one element at random; `None` for an empty sequence.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-exponential",
+      "name": "std::math::rand::exponential",
+      "kind": "function",
+      "signature": "fn exponential(rng: rand::Rng, rate: f64) -> f64",
+      "description": "`exponential(rng, rate) -> f64`: an exponentially distributed value with the given rate.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-from-os",
+      "name": "std::math::rand::from_os",
+      "kind": "function",
+      "signature": "fn from_os() -> Result<rand::Rng, errors::Error>",
+      "description": "`from_os() -> Result<Rng, errors::Error>`: a generator seeded from the host's random source.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-normal",
+      "name": "std::math::rand::normal",
+      "kind": "function",
+      "signature": "fn normal(rng: rand::Rng, mean: f64, stdev: f64) -> f64",
+      "description": "`normal(rng, mean, stdev) -> f64`: a normally distributed value (Box-Muller).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-range",
+      "name": "std::math::rand::range",
+      "kind": "function",
+      "signature": "fn range(rng: rand::Rng, low: i64, high: i64) -> i64",
+      "description": "`range(rng, low, high) -> i64`: a uniform integer in `low..high`, unbiased (Go's `rand.IntN`, Python's `randrange`).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-range-f64",
+      "name": "std::math::rand::range_f64",
+      "kind": "function",
+      "signature": "fn range_f64(rng: rand::Rng, low: f64, high: f64) -> f64",
+      "description": "`range_f64(rng, low, high) -> f64`: a uniform float in `low..high`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-sample",
+      "name": "std::math::rand::sample",
+      "kind": "function",
+      "signature": "fn sample<T>(rng: rand::Rng, xs: [T], k: i64) -> Vec<T>",
+      "description": "`sample(rng, xs, k) -> Vec<T>`: `k` distinct elements at random, in the order drawn (Python's `random.sample`).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-shuffle",
+      "name": "std::math::rand::shuffle",
+      "kind": "function",
+      "signature": "fn shuffle<T>(rng: rand::Rng, xs: &mut Vec<T>)",
+      "description": "`shuffle(rng, &mut xs)`: puts `xs` in a uniformly random order (Fisher-Yates).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmathrand",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-rand-weighted",
+      "name": "std::math::rand::weighted",
+      "kind": "function",
+      "signature": "fn weighted(rng: rand::Rng, weights: [f64]) -> Option<i64>",
+      "description": "`weighted(rng, weights) -> Option<i64>`: an index drawn with probability proportional to its weight; `None` when no weight is positive or one is negative.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -12390,6 +13948,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-math-stdev",
+      "name": "std::math::stdev",
+      "kind": "function",
+      "signature": "fn stdev(xs: [f64]) -> Option<f64>",
+      "description": "`stdev(xs) -> Option<f64>`: the sample standard deviation.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-math-tan",
       "name": "std::math::tan",
       "kind": "function",
@@ -12433,6 +14010,25 @@
       "kind": "function",
       "signature": "fn trunc(x: f64) -> f64",
       "description": "Integer part of x.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdmath",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-math-variance",
+      "name": "std::math::variance",
+      "kind": "function",
+      "signature": "fn variance(xs: [f64]) -> Option<f64>",
+      "description": "`variance(xs) -> Option<f64>`: the sample variance (divides by n - 1), two-pass; `None` below two values.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -12728,6 +14324,44 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdmime",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-Mx",
+      "name": "std::net::Mx",
+      "kind": "type",
+      "signature": null,
+      "description": "A mail exchanger: `host` and `preference` (lower first).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnet",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-Srv",
+      "name": "std::net::Srv",
+      "kind": "type",
+      "signature": null,
+      "description": "A service location: `target`, `port`, `priority`, and `weight`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnet",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -13036,6 +14670,177 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-net-lookup-addr",
+      "name": "std::net::lookup_addr",
+      "kind": "function",
+      "signature": "fn lookup_addr(ip: String, server: Option<String> = None) -> Result<Vec<String>, errors::Error>",
+      "description": "The names an IP address maps back to (PTR records).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnet",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-lookup-cname",
+      "name": "std::net::lookup_cname",
+      "kind": "function",
+      "signature": "fn lookup_cname(name: String, server: Option<String> = None) -> Result<String, errors::Error>",
+      "description": "The canonical name an alias stands for.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnet",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-lookup-mx",
+      "name": "std::net::lookup_mx",
+      "kind": "function",
+      "signature": "fn lookup_mx(name: String, server: Option<String> = None) -> Result<Vec<net::Mx>, errors::Error>",
+      "description": "Mail exchangers for a domain, by preference. `server:` names a nameserver (`host` or `host:port`) in place of the system's.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnet",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-lookup-srv",
+      "name": "std::net::lookup_srv",
+      "kind": "function",
+      "signature": "fn lookup_srv(name: String, server: Option<String> = None) -> Result<Vec<net::Srv>, errors::Error>",
+      "description": "Service records for a name such as `_sip._tcp.example.com`, by priority.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnet",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-lookup-txt",
+      "name": "std::net::lookup_txt",
+      "kind": "function",
+      "signature": "fn lookup_txt(name: String, server: Option<String> = None) -> Result<Vec<String>, errors::Error>",
+      "description": "Text records for a name, each record's strings joined.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnet",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-mail-Address",
+      "name": "std::net::mail::Address",
+      "kind": "type",
+      "signature": null,
+      "description": "A mailbox: `name` (the display name, empty when there is none) and `email`. `{}` writes the form a header field takes: `Name <email>`, the name quoted when it holds a character an atom cannot and written as RFC 2047 encoded words when it is not printable ASCII, and the bare address when there is no name.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnetmail",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-mail-parse-address",
+      "name": "std::net::mail::parse_address",
+      "kind": "function",
+      "signature": "fn parse_address(text: String) -> Result<mail::Address, errors::Error>",
+      "description": "`parse_address(text) -> Result<Address, errors::Error>`: the one mailbox `text` names, `Name <local@domain>` or a bare `local@domain` (a trailing comment is read as the name), or the one member of a group. An encoded word (RFC 2047) in the name is decoded. More than one address, or text that is not one, is an `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnetmail",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-mail-parse-address-list",
+      "name": "std::net::mail::parse_address_list",
+      "kind": "function",
+      "signature": "fn parse_address_list(text: String) -> Result<Vec<mail::Address>, errors::Error>",
+      "description": "`parse_address_list(text) -> Result<Vec<Address>, errors::Error>`: the mailboxes of an address list (`Ann <ann@example.com>, team: bob@example.com;`), groups flattened and empty entries skipped. A malformed entry, or two entries with no comma between them, is an `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnetmail",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-net-netip-Prefix",
+      "name": "std::net::netip::Prefix",
+      "kind": "type",
+      "signature": null,
+      "description": "An IP prefix after Go's `netip.Prefix`: `Prefix::parse(\"10.0.0.1/8\")?` keeps the address as written (`addr()`, `bits()`); `masked()` answers the canonical prefix; `first()` and `last()` its first and last addresses for both families; `contains(addr)` and `overlaps(other)`, where an IPv4 prefix never contains an IPv6 address, the mapped `::ffff:10.0.0.1` included; `addresses()` iterates lazily, so an IPv6 /64 works. A length outside 0..=32 (IPv4) or 0..=128 (IPv6) is an `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdnetnetip",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-net-netip-host-of",
       "name": "std::net::netip::host_of",
       "kind": "function",
@@ -13241,44 +15046,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdnetnetip",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-net-smtp-send",
-      "name": "std::net::smtp::send",
-      "kind": "function",
-      "signature": "fn send(addr: String, from: String, to: String, subject: String, body: String) -> Result<(), errors::Error>",
-      "description": "`send(addr, from, to, subject, body) -> Result<(), errors::Error>` - one unauthenticated message. `to` may name several recipients, comma-separated. A CR or LF in an address or the subject is replaced with a space, so a caller-supplied value cannot end the header and add its own.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdnetsmtp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-net-smtp-send-auth",
-      "name": "std::net::smtp::send_auth",
-      "kind": "function",
-      "signature": "fn send_auth(addr: String, from: String, to: String, subject: String, body: String, username: String, password: String) -> Result<(), errors::Error>",
-      "description": "`send_auth(addr, from, to, subject, body, username, password) -> Result<(), errors::Error>` - the shape a transactional mail provider takes. Authenticates with AUTH PLAIN or AUTH LOGIN, whichever the server advertises, and only over TLS.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdnetsmtp",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -13777,234 +15544,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-os-exec-Child",
-      "name": "std::os::exec::Child",
-      "kind": "type",
-      "signature": null,
-      "description": "Handle to a still-running child supporting wait / kill.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-Path",
-      "name": "std::os::exec::Path",
-      "kind": "type",
-      "signature": null,
-      "description": "Immutable UTF-8 lexical path value with value-returning operations.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-Pipeline",
-      "name": "std::os::exec::Pipeline",
-      "kind": "type",
-      "signature": null,
-      "description": "Multi-stage subprocess pipeline (stdout-to-stdin chain).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-Signal",
-      "name": "std::os::exec::Signal",
-      "kind": "type",
-      "signature": null,
-      "description": "Portable signal selector (Term/Kill/Stop/Cont/Hup/Int/Usr1/Usr2/Pipe/Quit).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-kill",
-      "name": "std::os::exec::kill",
-      "kind": "function",
-      "signature": "fn kill(pid: i64) -> bool",
-      "description": "Best-effort SIGTERM by pid; returns true on success.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-kill-group",
-      "name": "std::os::exec::kill_group",
-      "kind": "function",
-      "signature": "fn kill_group(pid: i64) -> bool",
-      "description": "Send SIGTERM to the entire process group (Unix); best-effort TerminateProcess on Windows.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-pipeline-run",
-      "name": "std::os::exec::pipeline_run",
-      "kind": "function",
-      "signature": "fn pipeline_run(commands: Vec<String>) -> Result<process::Output, errors::Error>",
-      "description": "Run a Vec<String> of shell-tokenised commands as a stdout-to-stdin pipeline.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-run",
-      "name": "std::os::exec::run",
-      "kind": "function",
-      "signature": "fn run(program: String, args: Vec<String>) -> Result<process::Output, errors::Error>",
-      "description": "One-shot: runs a program with args, captures stdout/stderr, returns Result<{stdout, stderr, code}, String>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-signal",
-      "name": "std::os::exec::signal",
-      "kind": "function",
-      "signature": "fn signal(pid: i64, signum: i64) -> bool",
-      "description": "Send an arbitrary signal number to a pid; returns true on success.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-spawn",
-      "name": "std::os::exec::spawn",
-      "kind": "function",
-      "signature": "fn spawn(program: String, args: Vec<String>) -> Result<i64, errors::Error>",
-      "description": "Non-blocking launch; returns the child PID as Result<i64, errors::Error>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-spawn-piped",
-      "name": "std::os::exec::spawn_piped",
-      "kind": "function",
-      "signature": "fn spawn_piped(program: String, args: Vec<String>) -> Result<process::Child, errors::Error>",
-      "description": "Spawns a child with piped stdin/stdout; returns Result<Child, errors::Error>. The Child's write_stdin / close_stdin / read_line / read_stdout / wait / kill methods drive it interactively.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-os-exec-wait-timeout",
-      "name": "std::os::exec::wait_timeout",
-      "kind": "function",
-      "signature": "fn wait_timeout(pid: i64, ms: i64) -> i64",
-      "description": "Wait up to N ms for a pid to exit; returns exit code, -1 on timeout, -2 on error.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdosexec",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-os-family",
       "name": "std::os::family",
       "kind": "function",
@@ -14096,6 +15635,25 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdosfd",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-os-hostname",
+      "name": "std::os::hostname",
+      "kind": "function",
+      "signature": "fn hostname() -> Result<String, errors::Error>",
+      "description": "`hostname() -> Result<String, errors::Error>`: the machine's host name, as Go's `os.Hostname`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdos",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -15012,11 +16570,30 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-process-exec",
+      "name": "std::process::exec",
+      "kind": "function",
+      "signature": "fn exec(program: String, args: Vec<String>) -> Result<(), errors::Error>",
+      "description": "`exec(program, args) -> Result<(), errors::Error>`: hands this process to the program, found on `PATH`, and answers only when it cannot be started. On Unix the process image is replaced (`execvp`): the process id, the parent, the streams, and the signals sent to the process pass to the program. Windows runs the program on this process's streams and ends this process with its exit code. Buffered output is written first; pending `defer`s and exit hooks do not run. Go's `syscall.Exec`, Python's `os.execvp`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdprocess",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-process-exit",
       "name": "std::process::exit",
       "kind": "function",
       "signature": "fn exit(code: i64) -> !",
-      "description": "Exits the current process with the given status code.",
+      "description": "Ends the process with the given status code after unwinding the calling goroutine, so the deferred expressions pending in each of its frames run first; `abort()` ends it at once.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -15749,6 +17326,25 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdresult",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-runtime-Guard",
+      "name": "std::runtime::Guard",
+      "kind": "type",
+      "signature": null,
+      "description": "A value that runs a closure once, when the last reference to it goes: `let g = runtime::Guard::new(|| cleanup())`. Copies share the one guard, so the cleanup runs when the last copy is released, whatever path releases it. A panic in the cleanup ends the program with its report.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdruntime",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -17007,6 +18603,63 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-strings-shell-join",
+      "name": "std::strings::shell_join",
+      "kind": "function",
+      "signature": "fn shell_join(words: [String]) -> String",
+      "description": "`shell_join(words) -> String`: the words quoted and joined with spaces, a command line a shell splits back into `words`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdstrings",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-strings-shell-quote",
+      "name": "std::strings::shell_quote",
+      "kind": "function",
+      "signature": "fn shell_quote(word: String) -> String",
+      "description": "`shell_quote(word) -> String`: `word` quoted so a POSIX shell reads it back as one word (Python's `shlex.quote`).",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdstrings",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-strings-shell-split",
+      "name": "std::strings::shell_split",
+      "kind": "function",
+      "signature": "fn shell_split(text: String) -> Result<Vec<String>, errors::Error>",
+      "description": "`shell_split(text) -> Result<Vec<String>, errors::Error>`: splits `text` into words as a POSIX shell does (Python's `shlex.split`): single and double quotes and backslashes; an unclosed quote is an error.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdstrings",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-strings-slice",
       "name": "std::strings::slice",
       "kind": "function",
@@ -17216,6 +18869,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-strings-to-i128",
+      "name": "std::strings::to_i128",
+      "kind": "function",
+      "signature": "fn to_i128(text: String) -> Option<i128>",
+      "description": "Strict full-string parse to Option<i128>.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdstrings",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-strings-to-i64",
       "name": "std::strings::to_i64",
       "kind": "function",
@@ -17259,6 +18931,25 @@
       "kind": "function",
       "signature": "fn to_title(text: String) -> String",
       "description": "Title-cases the first letter of each word.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdstrings",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-strings-to-u128",
+      "name": "std::strings::to_u128",
+      "kind": "function",
+      "signature": "fn to_u128(text: String) -> Option<u128>",
+      "description": "Strict full-string parse to Option<u128>.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -17577,6 +19268,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-sync-Permit",
+      "name": "std::sync::Permit",
+      "kind": "type",
+      "signature": null,
+      "description": "Permits a `Semaphore` handed out, given back when the last reference goes: `weight()`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdsync",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-sync-Receiver",
       "name": "std::sync::Receiver",
       "kind": "type",
@@ -17615,6 +19325,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-sync-Semaphore",
+      "name": "std::sync::Semaphore",
+      "kind": "type",
+      "signature": null,
+      "description": "A weighted counting semaphore: `Semaphore::new(n)`; `acquire(weight = 1)` waits for that many permits and answers a `Permit`, `try_acquire(weight = 1)` answers `None` at once when they are not free, `size()`. The permits go back when the last reference to the `Permit` goes, so an early `return` or `?` cannot leak one.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdsync",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-sync-Sender",
       "name": "std::sync::Sender",
       "kind": "type",
@@ -17638,7 +19367,7 @@
       "name": "std::sync::Shared",
       "kind": "type",
       "signature": null,
-      "description": "An integer several goroutines reach, every read and write taken under one lock; it guards one integer word, and any other type is `GT0077`. Build with `Shared::new(n)`; read with `get` or `with`, write with `set`, and read-modify-write with `update`, which holds the lock across the callback. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`).",
+      "description": "A value of any type several goroutines reach, every read and write taken under one lock: the place for state that must change together. Build with `Shared::new(v)`; read a copy with `get` or read under the lock with `with`, replace with `set`, and read-modify-write with `update(|mut v| { ..; v })`, which runs the callback on a copy under the lock and stores what it answers only when it returns, so a panic inside leaves the old value and the lock free. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`).",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -17881,6 +19610,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-term-read-password",
+      "name": "std::term::read_password",
+      "kind": "function",
+      "signature": "fn read_password<D: os::fd::Descriptor>(prompt: String = \"\", fd: D = term::STDIN) -> Result<String, errors::Error>",
+      "description": "`read_password(prompt = \"\", fd = STDIN) -> Result<String, errors::Error>`: writes `prompt` to standard error and reads a line with echo off. On a terminal, line editing and signal keys are off too and the mode comes back at every exit, so Ctrl-C answers an `Err` (`interrupted`); backspace and Ctrl-U edit the line. Input that is not a terminal is read to its next newline. The line leaves out its `\\n` and a `\\r` before it; an empty input is an `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdterm",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-term-resized",
       "name": "std::term::resized",
       "kind": "function",
@@ -18014,6 +19762,63 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-text-template-MissingKey",
+      "name": "std::text::template::MissingKey",
+      "kind": "type",
+      "signature": null,
+      "description": "What a field or key the data does not hold renders as: `MissingKey::Error` (the default) answers an `Err` naming its path, `MissingKey::Empty` renders nothing there, as Go's default does. A field that holds `null` (an `Option` that is `None`) renders empty under both.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdtexttemplate",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-text-template-Template",
+      "name": "std::text::template::Template",
+      "kind": "type",
+      "signature": null,
+      "description": "A parsed template, rendered any number of times from any goroutine: `Template::parse(source, missing_key: MissingKey = MissingKey::Error)?` (a syntax error names its line and column), then `t.render(data)?`, where `data` is any value with a JSON form (a struct, a map, a `json::Value`), with no escaping.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdtexttemplate",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-text-template-render",
+      "name": "std::text::template::render",
+      "kind": "function",
+      "signature": "fn render<T>(source: String, data: T) -> Result<String, errors::Error>",
+      "description": "`render(source, data) -> Result<String, errors::Error>`: parses `source` and renders it once against `data`, a missing field being an `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdtexttemplate",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-thread-num-cpus",
       "name": "std::thread::num_cpus",
       "kind": "function",
@@ -18056,7 +19861,7 @@
       "name": "std::time::CivilResolution",
       "kind": "type",
       "signature": null,
-      "description": "Explicit unique, gap, or fold result of resolving civil fields.",
+      "description": "What `Location::resolve(civil)` finds for a wall-clock time: `Unique(unix_ms)`, `Gap` (a time the zone skips, as at a spring-forward change), or `Fold(earlier_ms, later_ms)` (a time the zone repeats).",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -18075,7 +19880,7 @@
       "name": "std::time::CivilTime",
       "kind": "type",
       "signature": null,
-      "description": "Calendar fields interpreted only with an explicit location.",
+      "description": "The calendar fields of an instant read in a location: `year`, `month` (1-12), `day`, `hour`, `minute`, `second`, `nanosecond`, `offset_seconds` (east of UTC), and `weekday` (0 is Monday). `Location::civil(unix_ms)` answers one; `Location::resolve(civil)` reads the date and time fields alone, so a literal may leave `nanosecond`, `offset_seconds`, and `weekday` out (each defaults to 0).",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -18166,11 +19971,30 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-time-Ticker",
+      "name": "std::time::Ticker",
+      "kind": "type",
+      "signature": null,
+      "description": "A channel that receives the tick count every interval, counted from when the ticker was made so ticks do not drift (Go's `time.Ticker`): `Ticker::new(interval)`, `recv()`, `channel()` for `select`, `stop()`. A tick nobody is waiting for is dropped. The ticker stops when its last reference goes.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdtime",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-time-Time",
       "name": "std::time::Time",
       "kind": "type",
       "signature": null,
-      "description": "A wall-clock instant with the location it is read in: `now()`, `from_unix` / `from_unix_ms` / `from_unix_nanos`, `parse_rfc3339` (keeps the written offset), `format_rfc3339`, `civil()`, `in_location` / `utc`, `add_date(years, months, days)` (moves the calendar date and keeps the time of day, refusing a time the change of date skips or repeats), `+` / `-` a `Duration` (elapsed time), and `a - b` answering the `Duration` between two instants.",
+      "description": "A wall-clock instant with the location it is read in: `now()`, `from_unix` / `from_unix_ms` / `from_unix_nanos`, `parse_rfc3339` (keeps the written offset), `format_rfc3339`, `format(layout)` (strftime directives, as `time::parse` reads them), `civil()`, `in_location` / `utc`, `add_date(years, months, days)` (moves the calendar date and keeps the time of day, refusing a time the change of date skips or repeats), `+` / `-` a `Duration` (elapsed time), and `a - b` answering the `Duration` between two instants.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -18451,6 +20275,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-time-parse",
+      "name": "std::time::parse",
+      "kind": "function",
+      "signature": "fn parse(layout: String, text: String, location: Option<time::Location> = None) -> Result<time::Time, errors::Error>",
+      "description": "`parse(layout, text, location: Option<Location> = None)` reads `text` by the strftime directives of `layout` (`%Y-%m-%d %H:%M:%S %z`, `%d/%m/%Y`, `%Q` for an IANA zone name, `%s` for Unix seconds) and answers the `Time` it names. A parsed offset or zone name decides the instant; without one the civil time is read in `location`, or UTC, and a time that location's clock skips or repeats is an error. `Time::format(layout)` writes with the same directives.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdtime",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-time-parse-rfc3339",
       "name": "std::time::parse_rfc3339",
       "kind": "function",
@@ -18565,11 +20408,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-trace-EndedSpan",
-      "name": "std::trace::EndedSpan",
+      "id": "std-tls-ServerConfig",
+      "name": "std::tls::ServerConfig",
       "kind": "type",
       "signature": null,
-      "description": "Finalised span record; `to_otlp_json()` serialises for OTLP/HTTP export.",
+      "description": "A live TLS server configuration for `http::serve_tls_config`: `ServerConfig::new(cert_pem, key_pem, client_ca: Option<String> = None, client_auth_optional: bool = false)` (a client CA requires each client to present a certificate it signed, unless `client_auth_optional`), `add_sni(host, cert_pem, key_pem)` (the certificate a client naming `host` sees), and `reload(cert_pem, key_pem)` (replaces the default certificate). A running server reads the configuration for each connection, so a reload or a new SNI certificate reaches the next handshake without a restart.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -18579,140 +20422,7 @@
       "platform_support": "not_audited",
       "limits": [],
       "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-trace-Span",
-      "name": "std::trace::Span",
-      "kind": "type",
-      "signature": null,
-      "description": "Active span builder. Attributes, events, status; `end()` finalises and records.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-trace-SpanContext",
-      "name": "std::trace::SpanContext",
-      "kind": "type",
-      "signature": null,
-      "description": "Request-scoped trace + span pair, propagated through `std::context`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-trace-SpanGuard",
-      "name": "std::trace::SpanGuard",
-      "kind": "type",
-      "signature": null,
-      "description": "RAII guard returned by `enter_span`; restores the prior active span on drop.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-trace-SpanId",
-      "name": "std::trace::SpanId",
-      "kind": "type",
-      "signature": null,
-      "description": "64-bit span identifier.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-trace-SpanStatus",
-      "name": "std::trace::SpanStatus",
-      "kind": "type",
-      "signature": null,
-      "description": "Span outcome: Unset / Ok / Error(message).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-trace-TraceId",
-      "name": "std::trace::TraceId",
-      "kind": "type",
-      "signature": null,
-      "description": "128-bit trace identifier (W3C trace-context format).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-trace-Tracer",
-      "name": "std::trace::Tracer",
-      "kind": "type",
-      "signature": null,
-      "description": "Process-level span sink. `start_span`, `ended_spans`, `set_global`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtrace",
+      "doc_anchor": "stdlib.md#stdtls",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -19948,63 +21658,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stduuid",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-validate-Errors",
-      "name": "std::validate::Errors",
-      "kind": "type",
-      "signature": null,
-      "description": "Aggregated FieldError set, indexable by dotted path.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdvalidate",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-validate-FieldError",
-      "name": "std::validate::FieldError",
-      "kind": "type",
-      "signature": null,
-      "description": "One field-scoped validation failure: dotted path, message, optional code.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdvalidate",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-validate-Validate",
-      "name": "std::validate::Validate",
-      "kind": "trait",
-      "signature": null,
-      "description": "Implement on a struct to declare field-level validation rules.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdvalidate",
       "example_id": null,
       "reference_status": "catalog_only"
     }

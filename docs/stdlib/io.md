@@ -18,6 +18,7 @@ Stream-oriented I/O abstractions and process standard streams.
 | `ReadAll` | `fn ReadAll(reader: io::Reader) -> Result<String, io::Error>` | Drains a reader to a String. Mirrors Go's io.ReadAll. |
 | `Copy` | `fn Copy(dst: io::Writer, src: io::Reader) -> Result<i64, io::Error>` | Copies all bytes from src to dst; returns the byte count. |
 | `Error` | `type Error` | Errors raised by I/O operations. |
+| `Stream` | `type Stream` | A process standard stream, from `stdin()`, `stdout()`, or `stderr()`: `write`, `write_str`, `write_byte`, `write_byte_array`, `flush`, `read_line`, and `read_to_string`. |
 | `MemoryStream` | `type MemoryStream` | An in-memory reader or writer made by the functions below. Copies of a stream name the same stream, and adapters built on it keep it alive; it is freed with the last of them. |
 | `string_reader` | `fn string_reader(text: String) -> io::MemoryStream` | `string_reader(text: String) -> io::MemoryStream` - a reader over an in-memory buffer. The adapters below compose streams by value. Example: `let src = io::string_reader("hello")`. |
 | `buffer_writer` | `fn buffer_writer() -> io::MemoryStream` | `buffer_writer() -> io::MemoryStream` - a writer collecting everything written to it; read it back with `io::contents`. |
@@ -53,6 +54,7 @@ explicit flush before the read.
 
 ```gossamer
 use std::io
+
 print("name: ")
 io::stdout().flush()
 ```

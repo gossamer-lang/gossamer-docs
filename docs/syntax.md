@@ -59,8 +59,8 @@ struct Point { x: f64, y: f64 }
 struct Pair { first: i64, second: i64 }
 
 enum Shape {
-    Circle(f64),
-    Rect { w: f64, h: f64 },
+    Circle(f64)
+    Rect { w: f64, h: f64 }
 }
 
 trait Area {
@@ -70,8 +70,8 @@ trait Area {
 impl Area for Shape {
     fn area(&self) -> f64 {
         match self {
-            Shape::Circle(r) => 3.14159 * r * r,
-            Shape::Rect { w, h } => w * h,
+            Shape::Circle(r) => 3.14159 * r * r
+            Shape::Rect { w, h } => w * h
         }
     }
 }
@@ -134,7 +134,7 @@ site - no turbofish annotation is needed:
 
 ```gossamer
 struct Pair<A, B> { fst: A, snd: B }
-struct Cell<T>    { value: T }
+struct Cell<T> { value: T }
 
 fn main() {
     // Parameters inferred: Pair<i64, String>
@@ -249,15 +249,15 @@ whose parameter is the slot the value fills:
 ```gossamer
 fn double(x: i64) -> i64 { x * 2 }
 fn add(a: i64, b: i64) -> i64 { a + b }
-fn clamp(lo: i64, hi: i64, x: i64) -> i64 {
+fn bound(lo: i64, hi: i64, x: i64) -> i64 {
     if x < lo { lo } else if x > hi { hi } else { x }
 }
 
 // Reads left-to-right instead of inside-out.
-let n = 3 |> double |> |v| add(10, v) |> |v| clamp(0, 100, v)
+let n = 3 |> double |> |v| add(10, v) |> |v| bound(0, 100, v)
 
 // Equivalent nested form:
-let same = clamp(0, 100, add(10, double(3)))
+let same = bound(0, 100, add(10, double(3)))
 ```
 
 The parameter may sit anywhere the body reaches, so
@@ -279,7 +279,7 @@ use std::{iter, strings}
 
 let parts = "a,b,c" |> |v| strings::split(v, ",")
 let doubled = #[1, 2] |> |value| iter::map(value, |v| v * 2)
-let bounded = 3 |> |v| clamp(0, 10, v)
+let bounded = 3 |> |v| clamp(v, 0, 10)
 ```
 
 An argument-taking step that is not a closure reports `GP0041`, whatever
@@ -492,9 +492,9 @@ spawn(|| { tx.send(42) })
 let n = rx.recv()
 
 select {
-    Some(a) = rx_a.recv() => handle_a(a),
-    Some(b) = rx_b.recv() => handle_b(b),
-    _ = time::after(Duration::from_millis(5000)).recv() => timeout(),
+    Some(a) = rx_a.recv() => handle_a(a)
+    Some(b) = rx_b.recv() => handle_b(b)
+    _ = time::after(Duration::from_millis(5000)).recv() => timeout()
 }
 ```
 

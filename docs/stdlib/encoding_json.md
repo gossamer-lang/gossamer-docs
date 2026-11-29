@@ -8,6 +8,8 @@ JSON parser, emitter, and derive support.
 
 | Item | Signature | Description |
 |---|---|---|
+| `DuplicateKeys` | `type DuplicateKeys` | What a key an object repeats reads as, for `json::parse`, `json::decode::<T>`, `yaml::parse`, and `yaml::decode::<T>` (`duplicate_keys:`): `Error`, the default, refuses the document naming the key; `UseFirst` keeps its first value; `UseLast` its last. JSON leaves a repeated key's meaning open (RFC 8259), and readers that disagree read one document two ways. |
+| `__parse_with` | `fn __parse_with(source: String, duplicate_keys: i64) -> Result<json::Value, errors::Error>` | Internal: `json::parse(text, duplicate_keys: d)`, the policy as its index. |
 | `Serialize` | `trait Serialize` | Trait for converting a value to JSON. |
 | `Deserialize` | `trait Deserialize` | Trait for parsing a value from JSON. |
 | `encode` | `fn encode<T>(value: T, sort: bool = false) -> Result<String, errors::Error>` | Encodes a value as compact JSON text, answering `Result<String, errors::Error>`: a struct's members in declaration order under their serde keys, or by key with `sort: true` (`json::encode(v, sort: true)?`); a `json::Value` object's and a `Map`'s keys sorted. `json::encode::<T>(v)` names the type. |
@@ -16,7 +18,7 @@ JSON parser, emitter, and derive support.
 | `from_value` | `fn from_value<T>(value: json::Value) -> Result<T, errors::Error>` | `json::from_value::<T>(value)` decodes a `json::Value` as `json::decode::<T>` decodes text, for a subtree a program navigated to. |
 | `Value` | `type Value` | Dynamically typed JSON value. |
 | `Error` | `type Error` | Error raised by encoding/decoding operations. |
-| `parse` | `fn parse(source: String) -> Result<json::Value, errors::Error>` | Parses JSON text into a dynamic Value. |
+| `parse` | `fn parse(source: String) -> Result<json::Value, errors::Error>` | Parses JSON text into a dynamic Value. A key an object repeats is an error naming it unless `duplicate_keys: DuplicateKeys::UseFirst` or `UseLast` says which value stands; `json::decode::<T>` takes the same argument. |
 | `encode_pretty` | `fn encode_pretty<T>(value: T, sort: bool = false) -> Result<String, errors::Error>` | Encodes a value as indented JSON text, answering `Result<String, errors::Error>`, members in the order `encode` writes them (`sort: true` orders a struct's members by key). |
 | `is_valid` | `fn is_valid(source: String) -> bool` | Reports whether the text is well-formed JSON. |
 | `get` | `fn get(value: json::Value, key: String) -> Option<json::Value>` | Looks up an object field on a dynamic Value. |
@@ -32,6 +34,7 @@ JSON parser, emitter, and derive support.
 | `as_bool` | `fn as_bool(value: json::Value) -> Option<bool>` | Reads a dynamic Value as Option<bool>. |
 | `as_array` | `fn as_array(value: json::Value) -> Option<Vec<json::Value>>` | Reads a dynamic Value as an array of Values. |
 | `entries` | `fn entries(value: json::Value) -> Option<Vec<(String, json::Value)>>` | An object's members as (key, value) pairs in key order; None for any other value. |
+| `Decoder` | `type Decoder` | Reads the JSON values of an `fs::File` one at a time, separated by whitespace (NDJSON included), holding only the value being read: `Decoder::new(file)`, then `next()` (a `json::Value`, `Ok(None)` at the end) or `next_text()` (the value's text, for `json::decode::<T>`), and `offset()` (the byte where the last value began). A value cut off by the end of the file is an `Err`. |
 | `pointer` | `fn pointer(value: json::Value, pointer: String) -> Option<json::Value>` | Looks up the value an RFC 6901 JSON Pointer names (`/current/weather_descriptions/0`): each token is an object member, or an array index. An empty pointer names the whole value; a pointer that names nothing answers None. |
 | `set_max_depth` | `fn set_max_depth(levels: i64) -> ()` | Caps how deeply arrays and objects may nest for every later parse and decode in the process; 0 or less removes the cap. The default is 128, as serde_json's. |
 | `set_max_size` | `fn set_max_size(bytes: i64) -> ()` | Caps the bytes a JSON document may have for every later parse and decode in the process; 0 or less removes the cap. There is no cap by default. |
@@ -63,7 +66,7 @@ struct User {
 
 fn main() -> Result<(), errors::Error> {
     let user: User = json::decode(
-        "{\"name\":\"ann\",\"age\":30,\"address\":{\"city\":\"Oslo\",\"zip\":\"0150\"}}",
+        "{\"name\":\"ann\",\"age\":30,\"address\":{\"city\":\"Oslo\",\"zip\":\"0150\"}}"
     )?
     println(json::encode(user)?)              // members in declaration order
     println(json::encode(user, sort: true)?)  // members by key

@@ -9,9 +9,9 @@ use std::collections::{Queue, Stack, Deque, MaxHeap, MinHeap}
 
 let values = #[1, 2, 3]
 let fixed = [1, 2, 3]
-let names = {"ada": 36, "grace": 37}
-let tags = #{"compiler", "runtime", "docs"}
-let ordered: BTreeSet<String> = #{"compiler", "runtime", "docs"}
+let names = { "ada": 36, "grace": 37 }
+let tags = #{ "compiler", "runtime", "docs" }
+let ordered: BTreeSet<String> = #{ "compiler", "runtime", "docs" }
 let queue = Queue::from([1, 2, 3])
 let stack = Stack::from([1, 2, 3])
 let deque = Deque::from([1, 2, 3])
@@ -88,7 +88,7 @@ when the collection must grow or shrink.
 A brace literal creates a `Map<K, V>`.
 
 ```gos
-let ages = {"ada": 36, "grace": 37}
+let ages = { "ada": 36, "grace": 37 }
 println(ages.get("ada"))
 ```
 
@@ -110,7 +110,7 @@ value information. A `BTreeMap<K, V>` annotation makes the same literal build
 an ordered map:
 
 ```gos
-let ordered: BTreeMap<i64, i64> = {2: 20, 1: 10}
+let ordered: BTreeMap<i64, i64> = { 2: 20, 1: 10 }
 println(ordered.len())
 ```
 
@@ -120,7 +120,7 @@ println(ordered.len())
 without sorting, and the ordered pair answers its ends and its ranges:
 
 ```gos
-let mut scores: BTreeMap<String, i64> = {"cy": 3, "ana": 9, "bo": 5}
+let mut scores: BTreeMap<String, i64> = { "cy": 3, "ana": 9, "bo": 5 }
 println(scores.first_key_value())
 let middle: Vec<(String, i64)> = scores.range("b".."d").collect()
 println(middle)
@@ -136,7 +136,7 @@ A range's bounds are keys, so the range is written in the call: `lo..hi`,
 Use `#{...}` for a `Set<T>`.
 
 ```gos
-let seen = #{"ada", "grace"}
+let seen = #{ "ada", "grace" }
 println(seen.len())       // 2
 println(seen.contains("ada"))
 ```
@@ -160,7 +160,7 @@ every sequence operation is written on the walk `iter()` answers, and the
 order that walk produces is not something a program may rely on:
 
 ```gos
-let seen = #{"ada", "grace"}
+let seen = #{ "ada", "grace" }
 println(seen.iter().count(|name| name.len() > 3))
 let mut names = seen.iter().collect()
 names.sort()
@@ -171,7 +171,7 @@ An expected `BTreeSet<T>` type shapes the same literal into the sorted set,
 whose `iter()` and `to_vec()` read in ascending order:
 
 ```gos
-let ordered: BTreeSet<String> = #{"grace", "ada", "cy"}
+let ordered: BTreeSet<String> = #{ "grace", "ada", "cy" }
 println(ordered.to_vec())
 ```
 

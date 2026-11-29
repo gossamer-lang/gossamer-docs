@@ -10,18 +10,18 @@ use gui::{UiMsg, Widget}
 
 fn meter(id: String, level: f64) -> Widget {
     let mut c = gui::Custom::new(
-        id,
-        gui::Role::Slider,
-        f"Level {(level * 100.0) as i64}%",
-        |c, t| c.constrain(gui::geometry::Size::new(t.px(200), t.px(24))),
+        id
+        gui::Role::Slider
+        f"Level {(level * 100.0) as i64}%"
+        |c, t| c.constrain(gui::geometry::Size::new(t.px(200), t.px(24)))
         |size, t| #[
             gui::DrawOp::RoundRect { rect: gui::geometry::Rect::from_size(size), radius: t.px(4), color: t.surface_alt }
             gui::DrawOp::RoundRect { rect: gui::geometry::Rect::new(0, 0, (size.width as f64 * level) as i64, size.height), radius: t.px(4), color: t.accent }
-        ],
+        ]
         |i| match i {
             gui::CustomInput::Press { x, .. } | gui::CustomInput::Drag { x, .. } => #[UiMsg::Custom(id, f"{x}")]
             _ => #[]
-        },
+        }
     )
     c.focusable = true
     Widget::custom(c)

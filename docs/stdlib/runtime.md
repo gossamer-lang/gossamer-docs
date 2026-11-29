@@ -8,6 +8,7 @@ Goroutine / scheduler introspection and tuning.
 
 | Item | Signature | Description |
 |---|---|---|
+| `Guard` | `type Guard` | A value that runs a closure once, when the last reference to it goes: `let g = runtime::Guard::new(|| cleanup())`. Copies share the one guard, so the cleanup runs when the last copy is released, whatever path releases it. A panic in the cleanup ends the program with its report. |
 | `collect_cycles` | `fn collect_cycles() -> ()` | Requests collection of unreachable reference cycles; returns `()`. |
 | `max_procs` | `fn max_procs() -> i64` | The most worker threads that run goroutines at once: what `set_max_procs` set, else `GOSSAMER_MAX_PROCS`, else the core count. |
 | `set_max_procs` | `fn set_max_procs(n: i64) -> i64` | Caps the worker threads that run goroutines at once and answers the cap before the call, as Go's `runtime.GOMAXPROCS`; a value below 1 only reads it. Goroutines themselves stay unbounded. |

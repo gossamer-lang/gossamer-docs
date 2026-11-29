@@ -301,10 +301,12 @@ reference-counted exactly as regular struct fields would be.
 
 ## When to reach for `RefCell<T>`-like patterns
 
-You generally don't. Shared aliasing works directly. If you need to
-mutate through a shared handle across goroutines, hold the value in a
-`sync::Shared` (one integer) or behind a `sync::Mutex`, taking
-`let guard = m.lock()` around every mutation; the guard's block releases
+You generally don't. Shared aliasing works directly. State goroutines
+share that must change together lives in one `sync::Shared<T>`, of any
+type: `update(|mut v| { ..; v })` changes a copy under the lock and stores
+it only when the closure returns, so a panic inside leaves the value as it
+was and the lock free. A `sync::Mutex` guards code rather than a value,
+with `let guard = m.lock()` around the section; the guard's block releases
 the lock on every exit.
 
 ## Stack vs heap - the pragmatic answer

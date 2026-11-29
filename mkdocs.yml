@@ -90,6 +90,7 @@ nav:
       - Methods by type: method_support.md
       - Collection patterns: stdlib/collection_patterns.md
       - Coverage matrix: stdlib_coverage.md
+      - Compared with other languages: stdlib_comparison.md
   - Toolchain:
       - Overview: toolchain.md
       - Formatter behavior: misc/tooling_faithful_fmt.md
