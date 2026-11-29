@@ -8,7 +8,7 @@ Process readiness and graceful shutdown, with systemd sd_notify. Shutdown is obs
 
 | Item | Signature | Description |
 |---|---|---|
-| `ready` | `fn ready() -> ()` | `ready()` - declare the process ready to serve traffic; emits `sd_notify(READY=1)` under a service manager. |
+| `ready` | `fn ready() -> ()` | `ready()` - declare the process ready to serve traffic; emits `sd_notify(READY=1)` under a service manager. From then on SIGTERM and SIGINT begin the shutdown sequence instead of ending the process. |
 | `set_ready` | `fn set_ready(ready: bool) -> ()` | `set_ready(ready: bool)` - set readiness explicitly. Readiness also drops on its own when shutdown begins. |
 | `is_ready` | `fn is_ready() -> bool` | `is_ready() -> bool` - whether the process is ready to serve. False before `ready()` and once shutdown has begun, so a readiness probe fails ahead of the drain. |
 | `shutdown` | `fn shutdown() -> ()` | `shutdown()` - begin the graceful shutdown sequence: readiness drops and every server stops accepting while in-flight requests finish. |
