@@ -23,7 +23,7 @@ The full style guide is in
   describing the compiler phase it belongs to.
 - Design notes live under
   [`docs/`](https://github.com/gossamer-lang/gossamer/tree/main/docs)
-  (diagnostics style guide, runtime internals, self-hosting study).
+  (diagnostics style guide, runtime internals).
 
 ## Picking an issue
 

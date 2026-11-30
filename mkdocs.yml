@@ -120,7 +120,6 @@ nav:
       - JIT native-memory ownership: design/jit_native_memory_ownership.md
       - Memory model: design/memory_model.md
       - Goroutine stack model: design/goroutine_stacks.md
-      - Self-hosting study: design/selfhosting.md
   - Ecosystem:
       - ecosystem/index.md
       - GUI libraries:
