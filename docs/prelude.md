@@ -71,19 +71,23 @@ Use `todo(...)` for unfinished code.
 
 ## Scalar helpers
 
-| Name | Signature | Description |
-|---|---|---|
-| `min` | `min(a, b) -> T` | Return the smaller comparable scalar. |
-| `max` | `max(a, b) -> T` | Return the larger comparable scalar. |
-| `min` | `min(xs) -> Option<T>` | Return the smallest collection item, or `None` when empty. |
-| `max` | `max(xs) -> Option<T>` | Return the largest collection item, or `None` when empty. |
-| `clamp` | `clamp(x, lo, hi) -> T` | Limit `x` to the inclusive range `[lo, hi]`. |
+Bounds are methods of the value they bound, on every number type:
+
+| Call | Description |
+|---|---|
+| `a.min(b)` / `a.max(b)` | The smaller or larger of two values. |
+| `xs.min()` / `xs.max()` | The smallest or largest item of a collection, or `None` when empty. |
+| `x.clamp(lo, hi)` | `x` limited to the inclusive range `[lo, hi]`. |
 
 <!-- fragment -->
 ```gossamer
-let speed = clamp(input, 0, 120)
-let better = max(score_a, score_b)
+let speed = input.clamp(0, 120)
+let better = score_a.max(score_b)
 ```
+
+The prelude also answers `min`, `max`, and `clamp` as free functions; those
+are second spellings of the methods, `GL0072`, which `gos lint --fix`
+rewrites.
 
 ## Concurrency
 
@@ -106,26 +110,29 @@ signatures without imports. Their constructors and helpers live in `std::sync`.
 
 ## Serialization
 
-Every user `struct` gets strict typed codecs. No derive attribute needed.
+Every user `struct` gets strict typed codecs, with no derive attribute. They
+are reached through the format's module:
 
-| Name | Signature | Description |
+| Call | Signature | Description |
 |---|---|---|
-| `from_json` | `from_json::<T>(text) -> Result<T, errors::Error>` | Decode JSON into `T`; report missing fields and type mismatches. |
-| `to_json` | `to_json::<T>(value) -> Result<String, errors::Error>` | Encode `T` as JSON text. |
-| `from_toml` | `from_toml::<T>(text) -> Result<T, errors::Error>` | Decode TOML into `T`; report schema errors. |
-| `to_toml` | `to_toml::<T>(value) -> Result<String, errors::Error>` | Encode `T` as TOML text. |
-| `from_yaml` | `from_yaml::<T>(text) -> Result<T, errors::Error>` | Decode YAML into `T`; report schema errors. |
-| `to_yaml` | `to_yaml::<T>(value) -> Result<String, errors::Error>` | Encode `T` as YAML text. |
+| `json::decode` | `json::decode::<T>(text) -> Result<T, errors::Error>` | Decode JSON into `T`; report missing fields and type mismatches. |
+| `json::encode` | `json::encode::<T>(value) -> Result<String, errors::Error>` | Encode `T` as JSON text. |
+| `toml::decode` / `toml::encode` | as above | The same for TOML. |
+| `yaml::decode` / `yaml::encode` | as above | The same for YAML. |
 
 <!-- fragment -->
 ```gossamer
+use std::encoding::json
+
 struct Config { host: String, port: i64 }
 
-let cfg = from_json::<Config>(text)?
+let cfg = json::decode::<Config>(text)?
 ```
 
-Use `std::encoding::json` for dynamic JSON where the shape is not known at
-compile time.
+The prelude also answers `from_json` / `to_json` (and the TOML and YAML
+twins) without an import; those are second spellings of the calls above,
+`GL0073`, which `gos lint --fix` rewrites in a file that imports the module.
+`json::parse` reads JSON whose shape is not known at compile time.
 
 ## Always-in-scope types
 

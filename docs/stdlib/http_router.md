@@ -38,8 +38,7 @@ Verb methods return the router, so a method chain is the idiomatic form:
 
 <!-- fragment -->
 ```gos
-use std::http
-use std::http::router
+use {std::http, std::http::router}
 
 fn main() -> Result<(), http::Error> {
     router::Router::new()
@@ -64,8 +63,8 @@ use std::http
 
 fn show_user(r: http::Request) -> http::Response {
     let id = r.path_value("id")           // -> String, "" if absent
-    let n = r.path_int("id")             // -> Option<i64>
-    let f = r.path_float("qty")          // -> Option<f64>
+    let _n = r.path_int("id")             // -> Option<i64>
+    let _f = r.path_float("qty")          // -> Option<f64>
     http::Response::text(200, f"id={id}")
 }
 ```

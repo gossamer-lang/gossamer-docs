@@ -49,7 +49,7 @@ fn rename(
     name: String
 ) -> User {
     User {
-        name: name
+        name
         active: user.active
     }
 }
@@ -81,7 +81,7 @@ let first = users[0]              // Vec/array index; traps if out of bounds
 let initial = first.name[0]       // String index is a char; byte_at(i) is the byte
 let pair = (first.name, first.active)
 let enabled = pair.1
-let mut by_name: Map<String, User> = Map::new()
+let mut by_name: Map<String, User> = {}
 by_name.insert(first.name, first)
 let cached = by_name.get("Ada")   // Map lookup returns Option<V>
 let found = Lookup::Found {
@@ -116,9 +116,10 @@ becomes `format`, whose `{}` placeholders fill in order. A placeholder in an
 
 F# pipes into the next function's first argument, which works because
 currying makes `List.filter f` a genuine one-argument function.
-Gossamer has no currying, so a step that writes arguments is a closure
-whose parameter is the slot the piped value fills - anywhere in the
-argument list, not a fixed end.
+Gossamer has no currying. A sequence pipeline is a method chain on the
+value itself, and `|>` is for free functions, where a step that writes
+arguments is a closure whose parameter is the slot the piped value fills -
+anywhere in the argument list, not a fixed end.
 
 ```fsharp
 [1; 2; 3; 4]
@@ -127,11 +128,7 @@ argument list, not a fixed end.
 ```
 
 ```gos
-use std::iter
-
-[1, 2, 3, 4]
-    |> |v| iter::filter(v, |n: i64| n % 2 == 0)
-    |> |v| iter::sum_by(v, |n: i64| n * n)
+#[1, 2, 3, 4].filter(|n: i64| n % 2 == 0).sum_by(|n: i64| n * n)
 ```
 
 Naming the slot is what lets one operator serve any callee, whatever
@@ -385,7 +382,7 @@ pub struct Amount {
 
 impl Amount {
     pub fn new(currency: String, cents: i64) -> Amount {
-        Amount { currency: currency, cents: cents }
+        Amount { currency, cents }
     }
     pub fn cents(&self) -> i64 { self.cents }
     fn normalize(&self) -> i64 { self.cents }   // private helper
@@ -415,9 +412,9 @@ they appear.
 | `Environment.GetCommandLineArgs` | `env::args()` |
 | `Console.WriteLine` | `println(...)` |
 | `sprintf "%s %d" s n` | `f"{s} {n}"` |
-| `List.map f xs` | `xs.map(f)`, or `xs |> |v| iter::map(v, f)` |
-| `List.filter f xs` | `xs.filter(f)`, or `xs |> |v| iter::filter(v, f)` |
-| `List.fold f init xs` | `xs.iter().fold(init, f)`, or `xs |> |v| iter::fold(v, init, f)` |
+| `List.map f xs` | `xs.map(f)` |
+| `List.filter f xs` | `xs.filter(f)` |
+| `List.fold f init xs` | `xs.fold(init, f)` |
 | `Map.find k m` | `m.get(k)` |
 | `Set.contains x s` | `s.contains(x)` |
 | `String.trim s` | `s.trim()` |

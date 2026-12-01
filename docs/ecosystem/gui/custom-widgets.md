@@ -5,8 +5,7 @@ drawing and input (a chart, a canvas, a game board, an embedded document),
 `Widget::custom` takes a `Custom`, built by `Custom::new`:
 
 ```gossamer
-use gui
-use gui::{UiMsg, Widget}
+use {gui, gui::{UiMsg, Widget}}
 
 fn meter(id: String, level: f64) -> Widget {
     let mut c = gui::Custom::new(

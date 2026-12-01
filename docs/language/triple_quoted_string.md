@@ -87,7 +87,7 @@ indentation inside it, and the closing delimiter all follow:
 
 ```gossamer
 fn main() {
-    let text = """
+    let _text = """
     body
     """
 }

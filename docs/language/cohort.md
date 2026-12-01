@@ -191,7 +191,7 @@ fn search(space: Vec<Board>) -> Result<i64, errors::Error> {
         if runtime::cohort_cancelled() {
             break
         }
-        best = max(best, evaluate(board))
+        best = best.max(evaluate(board))
     }
     Ok(best)
 }

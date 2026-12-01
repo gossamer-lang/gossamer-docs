@@ -63,7 +63,7 @@ fn rename(
     name: String
 ) -> User {
     User {
-        name: name
+        name
         active: user.active
     }
 }
@@ -95,7 +95,7 @@ let first = users[0]              // slice/Vec index; traps if out of bounds
 let initial = first.name[0]       // String index is a char; byte_at(i) is the byte
 let pair = (first.name, first.active)
 let enabled = pair.1
-let mut by_name: Map<String, User> = Map::new()
+let mut by_name: Map<String, User> = {}
 by_name.insert(first.name, first)
 let cached = by_name.get("Ada")   // Map lookup returns Option<V>
 let found = Lookup::Found {
@@ -305,16 +305,12 @@ let parsed: Option<Vec<i64>> = words.iter().map(|w| w.to_i64()).collect()
 ```
 
 Collecting into `Option<Vec<T>>` or `Result<Vec<T>, E>` stops at the first
-`None` or `Err`, which replaces Go's loop with an early `return err`. Free
-functions in `std::iter`, `std::option`, and `std::result` take their data
-first and compose with the pipe operator:
+`None` or `Err`, which replaces Go's loop with an early `return err`. A
+sequence transformation that would be a loop with an accumulator in Go is a
+method chain:
 
 ```gos
-use std::iter
-
-let total = #[1, 2, 3, 4, 5]
-    |> |v| iter::filter(v, |n: i64| n % 2 == 0)
-    |> |v| iter::sum_by(v, |n: i64| n * n)
+let total = #[1, 2, 3, 4, 5].filter(|n: i64| n % 2 == 0).sum_by(|n: i64| n * n)
 ```
 
 ## Integer Overflow And Wrapping Arithmetic
@@ -385,7 +381,7 @@ pub struct Amount {
 
 impl Amount {
     pub fn new(currency: String, cents: i64) -> Amount {
-        Amount { currency: currency, cents: cents }
+        Amount { currency, cents }
     }
     pub fn cents(&self) -> i64 { self.cents }
     fn normalize(&self) -> i64 { self.cents }   // private helper

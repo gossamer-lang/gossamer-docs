@@ -7,8 +7,7 @@ your `update` function a message for each thing the user does. It runs on
 Linux (X11 and Wayland), macOS and Windows, and draws in software by default.
 
 ```gossamer
-use gui
-use gui::{UiMsg, Widget}
+use {gui, gui::{UiMsg, Widget}}
 
 struct Model {
     count: i64

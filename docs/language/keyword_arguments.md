@@ -127,7 +127,7 @@ Both forms work on methods and associated functions:
 struct Rect { w: i64, h: i64 }
 
 impl Rect {
-    fn make(w: i64, h: i64 = 5) -> Rect { Rect { w: w, h: h } }
+    fn make(w: i64, h: i64 = 5) -> Rect { Rect { w, h } }
     fn scaled(&self, factor: i64 = 2) -> i64 { self.w * self.h * factor }
 }
 

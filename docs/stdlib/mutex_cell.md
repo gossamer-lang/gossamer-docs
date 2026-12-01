@@ -103,8 +103,7 @@ goroutines that each add 500 always reach 4000:
 
 <!-- output: 4000 -->
 ```gossamer
-use std::errors
-use std::sync::MutexCell
+use {std::errors, std::sync::MutexCell}
 
 fn count(counter: MutexCell<i64>) -> Result<(), errors::Error> {
     cohort {

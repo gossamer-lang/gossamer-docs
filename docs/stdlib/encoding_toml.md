@@ -28,8 +28,7 @@ or an integer past `i64::MAX`, is an `Err`. The top level of a document
 is always a table.
 
 ```gossamer
-use std::encoding::{json, toml}
-use std::errors
+use {std::encoding::{json, toml}, std::errors}
 
 struct Database {
     url: String

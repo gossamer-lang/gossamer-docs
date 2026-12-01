@@ -100,7 +100,7 @@ fn min_max(xs: [i64]) -> (i64, i64) {
 
 struct Reading { at: (i64, i64), value: f64 }
 
-let by_position: Map<(i64, i64), String> = Map::new()
+let by_position: Map<(i64, i64), String> = {}
 ```
 
 `Map::iter()` yields `[(K, V)]`, and `Vec::enumerate()` yields

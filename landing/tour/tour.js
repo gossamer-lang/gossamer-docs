@@ -206,7 +206,7 @@ fn greet(name: String, greeting: String = "hello", excited: bool = false) -> Str
 struct Box { w: i64, h: i64 }
 
 impl Box {
-    fn new(w: i64, h: i64 = 1) -> Box { Box { w: w, h: h } }
+    fn new(w: i64, h: i64 = 1) -> Box { Box { w, h } }
     fn area(self, scale: i64 = 1) -> i64 { self.w * self.h * scale }
 }
 
@@ -915,16 +915,18 @@ match time::parse_rfc3339("not a timestamp") {
     slug: "json",
     title: "JSON round-trip",
     prose: `
-      <p>Every user <code>struct</code> automatically gains two generic
-      free functions: <code>to_json::&lt;T&gt;(&amp;value)</code> encodes
-      it to text and <code>from_json::&lt;T&gt;(&amp;text)</code> decodes
-      text back into a typed value, validating each field against its
-      declared type with path-qualified errors.</p>
-      <p>There is one spelling - the turbofish form - and it works on
-      every tier. Here a <code>Server</code> config makes the full round
+      <p>Every user <code>struct</code> automatically gets a JSON form:
+      <code>json::encode::&lt;T&gt;(value)</code> encodes it to text and
+      <code>json::decode::&lt;T&gt;(text)</code> decodes text back into a
+      typed value, validating each field against its declared type with
+      path-qualified errors.</p>
+      <p>There is one spelling, through the <code>json</code> module, and
+      it works on every tier. Here a <code>Server</code> config makes the full round
       trip; for unknown-shape documents the dynamic
       <code>json::parse</code> API stays available.</p>`,
-    code: `// Every user struct gets \`to_json::<T>\` / \`from_json::<T>\` for free.
+    code: `use std::encoding::json
+
+// Every user struct gets \`json::encode::<T>\` / \`json::decode::<T>\` for free.
 // \`?\` makes this entry file's implicit \`main\` return a Result.
 #[derive(Debug)]
 struct Server { host: String, port: i64, tls: bool }
@@ -932,12 +934,12 @@ struct Server { host: String, port: i64, tls: bool }
 let cfg = Server { host: "localhost", port: 8080, tls: true }
 
 // Encode the struct to JSON text...
-let text = to_json::<Server>(cfg)?
+let text = json::encode::<Server>(cfg)?
 println(f"encoded = {text}")
 
 // ...then decode it straight back into a typed struct, validating
 // each field against its declared type.
-let back: Server = from_json::<Server>(text)?
+let back: Server = json::decode::<Server>(text)?
 println(f"decoded = {back:?}")
 println(f"address = {back.host}:{back.port}")
 `,
@@ -950,7 +952,6 @@ println(f"address = {back.host}:{back.port}")
       <p>Strings expose the record-splitting surface - <code>lines</code>, <code>split_once</code>, <code>split</code> - so a delimited file is a loop rather than a parser.</p>
       <p>Every decode returns a <code>Result</code>, so malformed input is handled at the point it arrives.</p>`,
     code: `use std::encoding::{base64, hex}
-use std::errors
 
 // Base64 and hex round-trip bytes through text.
 let secret = "gossamer".as_bytes()
@@ -1014,9 +1015,7 @@ for line in lines {
     prose: `
       <p>A handler takes an <code>http::Request</code> and returns a <code>Result&lt;http::Response, errors::Error&gt;</code> - that is the entire contract. Routes chain with <code>|&gt;</code>, one verb method per route, and <code>{id}</code> path parameters come back through <code>path_int</code> / <code>path_value</code>.</p>
       <p>On a host the program ends with <code>http::serve("127.0.0.1:8080", routes)?</code>. This page runs in a browser sandbox with no sockets, so it builds the router and then constructs the same responses the handlers return.</p>`,
-    code: `use std::errors
-use std::http
-use std::http::router
+    code: `use {std::errors, std::encoding::json, std::http, std::http::router}
 
 struct Note { id: i64, title: String }
 
@@ -1032,7 +1031,7 @@ fn health(_r: http::Request) -> Result<http::Response, errors::Error> {
 }
 
 fn note_json(id: i64) -> Result<String, errors::Error> {
-    to_json::<Note>(Note { id: id, title: "written in Gossamer" })
+    json::encode::<Note>(Note { id, title: "written in Gossamer" })
 }
 
 // Routes chain by method, one verb per route.
@@ -1064,12 +1063,10 @@ println(f"miss          -> {missing.status} {missing.body}")
     slug: "http-client",
     title: "HTTP clients and streaming",
     prose: `
-      <p>A response body is text, so decoding it is the same work whether it arrived over the wire or came from a file: <code>from_json::&lt;T&gt;</code> for a known shape, <code>json::parse</code> for a partly-known one.</p>
+      <p>A response body is text, so decoding it is the same work whether it arrived over the wire or came from a file: <code>json::decode::&lt;T&gt;</code> for a known shape, <code>json::parse</code> for a partly-known one.</p>
       <p>A streaming endpoint hands you the body in pieces rather than as one document, so each chunk is handled as it lands - the loop below reads a server-sent-event feed line by line.</p>
       <p>On a host, <code>http::get(url)?.body</code> supplies the text. The browser sandbox has no sockets, so the payload here is captured inline.</p>`,
-    code: `use std::errors
-use std::encoding::json
-use std::strings
+    code: `use std::encoding::json
 
 struct Repo { name: String, stars: i64 }
 
@@ -1080,7 +1077,7 @@ struct Repo { name: String, stars: i64 }
 let body = "{\\"name\\":\\"gossamer\\",\\"stars\\":420}"
 
 // Typed decode: fields land in a struct, unknown keys are ignored.
-let repo = from_json::<Repo>(body)?
+let repo = json::decode::<Repo>(body)?
 println(f"{repo.name} has {repo.stars} stars")
 
 // Dynamic decode for a shape you only partly know: query the document
@@ -1090,7 +1087,7 @@ println(f"keys       = {doc.keys():?}")
 if let Some(name) = doc.get("name") {
     println(f"name field = {name.as_str():?}")
 }
-println(f"re-encoded = {(to_json::<Repo>(repo)?)}")
+println(f"re-encoded = {(json::encode::<Repo>(repo)?)}")
 
 // Streaming: a server-sent-event feed arrives as lines, not as one
 // document, so each chunk is handled as it lands.
@@ -1108,7 +1105,7 @@ for line in feed.lines() {
 }
 
 // A failed request is a \`Result\`, so the error path is written once.
-let bad = from_json::<Repo>("{\\"name\\":42}")
+let bad = json::decode::<Repo>("{\\"name\\":42}")
 match bad {
     Ok(r) => println(f"decoded {r.name}")
     Err(e) => println(f"decode failed: {e}")
@@ -1183,7 +1180,7 @@ for word in text.split(" ") {
 // Move the entries into structs and sort by count, descending.
 let mut rows = #[]
 for (word, count) in counts.iter() {
-    rows.push(Tally { word: word, count: count })
+    rows.push(Tally { word, count })
 }
 rows.sort_by_key(|r| Reverse(r.count))
 

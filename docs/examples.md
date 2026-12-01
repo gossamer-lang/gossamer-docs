@@ -6,16 +6,13 @@ directory ships a broad set of worked programs.
 ## A friendly taste
 
 `examples/function_piping.gos` walks through the `|>` forward-pipe
-operator and the F#-style combinator surface in `std::iter` /
-`std::option` (SPEC §10.4 / §10.4a). `|>` straightens out nested
-calls so the data flow reads left-to-right; the combinators take
-the data value as the last positional parameter so each call
-threads naturally. (The same combinators are also methods on any
-iterator - `(1..=10).filter(|n| n % 2 == 0).sum()` - so the
-pipe form below is a stylistic choice, not the only spelling.)
+operator, which composes free functions so nested calls read
+left-to-right. A sequence transformation is a method chain instead -
+`(1..=10).filter(|n| n % 2 == 0).sum()` - since methods chain on their
+own; free functions such as `std::option`'s take their data first, and a
+pipe step names the slot the value fills.
 
 ```gossamer
-use std::iter
 use std::option
 
 fn double(x: i64) -> i64 { x * 2 }
@@ -28,14 +25,11 @@ fn main() {
     let n = 3 |> double |> |v| add(10, v) |> |v| bound(0, 100, v)
     println("arithmetic: {n}")
 
-    let total = iter::range_inclusive(1, 10)
-        |> |v| iter::filter(v, |n: i64| n % 2 == 0)
-        |> |v| iter::sum_by(v, |n: i64| n * n)
+    let total = (1..=10).filter(|n: i64| n % 2 == 0).sum_by(|n: i64| n * n)
     println("sum of even squares: {total}")
 
     let xs = #[1, 3, 5, 9, 14, 21]
-    let first_big = xs
-        |> |v| iter::find(v, |n: i64| n > 10)
+    let first_big = xs.find(|n: i64| n > 10)
         |> |v| option::unwrap_or(v, -1)
     println("first > 10 (or -1): {first_big}")
 }
@@ -46,8 +40,8 @@ fn main() {
 - **`hello_world.gos`** - one-liner that prints via `println`.
   Runs under `gos`.
 - **`function_piping.gos`** - tour of the `|>` forward-pipe
-  operator plus the `std::iter` / `std::option` combinator
-  surface (`filter`, `sum_by`, `find`, `option::unwrap_or`, …).
+  operator over free functions, beside the method chains a sequence
+  takes (`filter`, `sum_by`, `find`, `option::unwrap_or`, ...).
   Runs under `gos` (bytecode VM + Cranelift JIT), `gos build`
   (LLVM `-O0`), and `gos build --release` (LLVM `-O3`); the
   tier_parity test confirms identical output across all three.

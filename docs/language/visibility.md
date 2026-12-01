@@ -127,7 +127,7 @@ mod money {
 
     impl Amount {
         pub fn new(currency: String, cents: i64) -> Amount {
-            Amount { currency: currency, cents: cents }
+            Amount { currency, cents }
         }
 
         pub fn cents(&self) -> i64 { self.cents }

@@ -24,8 +24,7 @@ XML parse and encode (quick-xml) over a `json::Value` tree.
 any other shape:
 
 ```gossamer
-use std::encoding::xml
-use std::errors
+use {std::encoding::xml, std::errors}
 
 fn main() -> Result<(), errors::Error> {
     let tree = xml::parse("<note id=\"7\"><to>Tove</to></note>")?

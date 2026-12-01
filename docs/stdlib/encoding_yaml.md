@@ -32,8 +32,7 @@ member order, and `sort: true` as `json::decode` / `json::encode`;
 `yaml::parse` answers a `json::Value`.
 
 ```gossamer
-use std::encoding::{json, yaml}
-use std::errors
+use {std::encoding::{json, yaml}, std::errors}
 
 struct Step {
     name: String

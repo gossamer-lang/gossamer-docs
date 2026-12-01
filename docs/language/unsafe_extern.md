@@ -125,8 +125,7 @@ A C library hands out handles whose layout it keeps to itself. Declare one with
 
 <!-- fragment -->
 ```gossamer
-use std::ffi
-use std::ffi::Ptr
+use {std::ffi, std::ffi::Ptr}
 
 #[link(name = "sqlite3")]
 unsafe extern "C" {
@@ -183,8 +182,7 @@ Each of these copies, so a Gossamer value never points into memory C may free:
 | `ffi::size_of::<T>()` | the C size of `T` |
 
 ```gossamer
-use std::ffi
-use std::ffi::Ptr
+use {std::ffi, std::ffi::Ptr}
 
 fn main() {
     let words: Ptr<i64> = unsafe { ffi::alloc(3) }
@@ -235,8 +233,7 @@ state it needs travels through the library's `void *` argument as an
 `ffi::Handle`:
 
 ```gossamer
-use std::ffi
-use std::ffi::Ptr
+use {std::ffi, std::ffi::Ptr}
 
 unsafe extern "C" {
     fn qsort(base: &mut [i32], count: usize, size: usize, compare: Fn(Ptr<ffi::c_void>, Ptr<ffi::c_void>) -> ffi::c_int)

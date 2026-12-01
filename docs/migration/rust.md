@@ -61,7 +61,7 @@ fn rename(
     name: String
 ) -> User {
     User {
-        name: name
+        name
         active: user.active
     }
 }
@@ -94,7 +94,7 @@ let first = users[0]              // Vec/array index; traps if out of bounds
 let initial = first.name[0]       // String index is a char (a Unicode scalar)
 let pair = (first.name, first.active)
 let enabled = pair.1              // tuple field
-let mut by_name: Map<String, User> = Map::new()
+let mut by_name: Map<String, User> = {}
 by_name.insert(first.name, first)
 let cached = by_name.get("Ada")   // Map lookup returns Option<V>
 let found = Lookup::Found {
@@ -378,17 +378,14 @@ let total = xs.iter().filter(|n| n % 2 == 0).map(|n| n * n).sum()
 let parsed: Option<Vec<i64>> = words.iter().map(|w| w.to_i64()).collect()
 ```
 
-Free functions compose with the pipe operator, which passes the left-hand
-value into a function: a bare callable takes it as its only argument, and a
-closure names the slot it fills, so a data-first callee reads left to right.
+A sequence transformation is a method chain, as in Rust. The pipe operator
+`|>` composes free functions, which have no receiver to chain from: a bare
+callable takes the value as its only argument, and a closure names the slot
+it fills.
 
 <!-- fragment -->
 ```gos
-use std::iter
-
-let total = xs
-    |> |v| iter::filter(v, |n: i64| n % 2 == 0)
-    |> |v| iter::sum_by(v, |n: i64| n * n)
+let total = xs.filter(|n| n % 2 == 0).sum_by(|n| n * n)
 ```
 
 Mutating collection helpers such as `push`, `sort`, `insert`, and
@@ -465,7 +462,7 @@ pub struct Amount {
 
 impl Amount {
     pub fn new(currency: String, cents: i64) -> Amount {
-        Amount { currency: currency, cents: cents }
+        Amount { currency, cents }
     }
     pub fn cents(&self) -> i64 { self.cents }
     fn normalize(&self) -> i64 { self.cents }   // private helper

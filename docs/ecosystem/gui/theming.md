@@ -92,9 +92,7 @@ Icons are `gui::Icon` values: the 60 built-in ones (`Icon::Check`,
 the same grid into a set, and names the set in its tokens:
 
 ```gossamer
-use gui::Icon
-use gui::render::icons
-use gui::render::vector::Path
+use {gui::Icon, gui::render::icons, gui::render::vector::Path}
 
 let mut tick = Path::new()
 tick.move_to(5.0, 12.5)

@@ -275,11 +275,10 @@ Naming the slot means the reader sees which argument the value fills
 without knowing anything about the callee:
 
 ```gossamer
-use std::{iter, strings}
+use std::strings
 
 let parts = "a,b,c" |> |v| strings::split(v, ",")
-let doubled = #[1, 2] |> |value| iter::map(value, |v| v * 2)
-let bounded = 3 |> |v| clamp(v, 0, 10)
+let label = 3 |> |v| format("{} items", v)
 ```
 
 An argument-taking step that is not a closure reports `GP0041`, whatever
@@ -638,9 +637,7 @@ names what the language does and what to write in the block's place.
 
 <!-- fragment -->
 ```gossamer
-use std::http
-use std::http::{Handler, Request, Response}
-use "example.org/other"
+use {std::http, std::http::router::Router, "example.org/other"}
 ```
 
 Standard library modules require an explicit import. The import binds the
@@ -648,16 +645,15 @@ module's final path segment, or the requested alias, into the file:
 
 <!-- fragment -->
 ```gossamer
-use std::encoding::json
-use std::fs as filesystem
+use {std::encoding::json, std::fs as filesystem}
 
 let value = json::parse(text)?
 let bytes = filesystem::read(path)?
 ```
 
-A group imports several paths in one declaration, as Rust's root
-`use { .. }` does; each entry means what it would on a line of its own, and
-`gos fmt` keeps a group as written:
+A file's imports are one group, as Rust's root `use { .. }` is; each entry
+means what it would on a line of its own. Several `use` lines side by side
+are `GL0078`, and `gos lint --fix` merges them:
 
 <!-- fragment -->
 ```gossamer

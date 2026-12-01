@@ -13,9 +13,7 @@ Programs use it as `use windowing`. Underneath is a Rust crate on SDL 3,
 which is built and linked into your program, so users install no SDL runtime.
 
 ```gossamer
-use std::{errors, process}
-use windowing
-use windowing::{Event, Key}
+use {std::{errors, process}, windowing, windowing::{Event, Key}}
 
 fn run() -> Result<(), errors::Error> {
     let app = windowing::init("Hello", app_id: "dev.example.hello")?

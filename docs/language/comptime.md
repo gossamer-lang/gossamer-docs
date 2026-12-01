@@ -247,6 +247,6 @@ representation, or `comptime`-generated adapter; `typeInfo`, `autoderive`,
 and `codegen` are the supported replacement for reflection-driven code.
 Comptime regions fold to scalar or string results. You can now write the
 reflection-driven `autoderive` shape yourself, but the built-in
-`to_json` / `from_json` serializers remain built in (not yet re-expressed
-as comptime library code); `comptime { to_json(value) }` runs them at
-build time. See `SPEC.md` section 14.
+`json::encode` / `json::decode` serializers remain built in (not yet
+re-expressed as comptime library code); `comptime { json::encode(value) }`
+runs them at build time. See `SPEC.md` section 14.

@@ -92,7 +92,7 @@ print:
 
 <!-- fragment -->
 ```gossamer
-let mut seats: Map<UserId, String> = Map::new()
+let mut seats: Map<UserId, String> = {}
 seats.insert(a, "front")
 println("{} {} {}", a < b, a == b, a)   // true false 1
 ```
@@ -131,10 +131,12 @@ decoding converts back, so an alias is usable in the types a program
 actually exchanges:
 
 ```gossamer
+use std::encoding::json
+
 newtype UserId = i64
 
 struct Rec { id: UserId, n: i64 }
 
-let text = to_json::<Rec>(Rec { id: 7.into(), n: 2 })?   // {"id":7,"n":2}
-let back = from_json::<Rec>(text)?                      // back.id is a UserId
+let text = json::encode::<Rec>(Rec { id: 7.into(), n: 2 })?   // {"id":7,"n":2}
+let back = json::decode::<Rec>(text)?                         // back.id is a UserId
 ```

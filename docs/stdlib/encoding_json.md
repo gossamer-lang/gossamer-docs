@@ -50,8 +50,7 @@ scalars. The target of a decode comes from its turbofish or from the
 binding it initialises:
 
 ```gossamer
-use std::encoding::json
-use std::errors
+use {std::encoding::json, std::errors}
 
 struct Address {
     city: String
