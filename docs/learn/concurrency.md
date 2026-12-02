@@ -161,5 +161,3 @@ on every machine. See [Parallel collections](../parallel.md).
 [`cohort`](../language/cohort.md) covers cohort options and cancellation, and
 [`std::sync`](../stdlib/sync.md) lists locks, atomics, wait groups, and
 semaphores.
-
-Next: [Testing](testing.md).

@@ -189,5 +189,3 @@ See [Parallel collections](../parallel.md) for the full set.
 
 [Methods by type](../method_support.md) lists every method on every
 collection.
-
-Next: [Structs and enums](structs_enums.md).

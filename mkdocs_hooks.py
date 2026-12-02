@@ -15,6 +15,11 @@ directory beside this repository). The page refreshes the tag from
 GitHub's latest release; the stamp is what it shows when that is
 unreachable.
 
+Each page's article opens with a small label naming the top-level nav
+section it belongs to (and, in Learn, its step number). The stylesheet keys
+the section's accent color off that label, so the color follows Material's
+instant navigation, which swaps the article but not the body.
+
 Finally, strips trailing spaces from generated HTML. Material's
 script-tag rendering can emit whitespace-only lines, and checked-in
 docs should stay clean under `git diff --check`.
@@ -148,6 +153,39 @@ _command = ""
 def on_startup(command, dirty):
     global _command
     _command = command
+
+
+_ARTICLE_OPEN = '<article class="md-content__inner md-typeset">'
+
+
+def _slug(title: str) -> str:
+    """A section title as a lowercase, hyphenated CSS token."""
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def _eyebrow(page) -> str:
+    """The section label for `page`, or "" for a page outside any section."""
+    ancestors = list(reversed(page.ancestors))
+    if not ancestors:
+        return ""
+    top = ancestors[0]
+    trail = [top.title] + [a.title for a in ancestors[1:2]]
+    step = ""
+    if top.title == "Learn":
+        lessons = [c for c in top.children if c.is_page and not c.file.src_uri.endswith("index.md")]
+        if page in lessons:
+            step = f'<span class="gos-eyebrow__step">Step {lessons.index(page) + 1} of {len(lessons)}</span>'
+    labels = '<span class="gos-eyebrow__sep">/</span>'.join(
+        f'<span class="gos-eyebrow__part">{t}</span>' for t in trail
+    )
+    return f'<p class="gos-eyebrow" data-section="{_slug(top.title)}">{labels}{step}</p>'
+
+
+def on_post_page(output, page, config):
+    label = _eyebrow(page)
+    if not label or _ARTICLE_OPEN not in output:
+        return output
+    return output.replace(_ARTICLE_OPEN, _ARTICLE_OPEN + label, 1)
 
 
 def on_post_build(config):

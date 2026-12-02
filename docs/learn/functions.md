@@ -160,5 +160,3 @@ fn main() {
 
 The stack grows as needed, so deep recursion is limited by memory, not by a
 fixed frame count.
-
-Next: [Strings](strings.md).

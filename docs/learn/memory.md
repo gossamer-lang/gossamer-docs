@@ -148,5 +148,3 @@ profiling shows that allocation is the bottleneck.
 
 [Memory model](../memory.md) describes the reference counting, the cycle
 collector, and how each part of the runtime handles memory.
-
-Next: [Concurrency](concurrency.md).

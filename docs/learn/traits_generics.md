@@ -198,5 +198,3 @@ fn main() {
 
 [Built-in traits](../language/builtin_traits.md) lists every trait the
 compiler knows about.
-
-Next: [Errors](errors.md).

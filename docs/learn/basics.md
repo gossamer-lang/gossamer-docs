@@ -158,5 +158,3 @@ println(f"{count} items cost {count as f64 * price:.2}")
 
 The part after `:` is a format spec. `.2` prints two decimal places. The
 [Strings](strings.md) page covers the rest.
-
-Next: [Control flow](control_flow.md).

@@ -233,5 +233,3 @@ fn main() {
 `PartialOrd` and `Ord` compare fields in the order you declared them. You can
 also derive `Debug`, `Default`, `PartialEq`, and `Eq`. Copying, equality,
 hashing, and printing work without a derive.
-
-Next: [Pattern matching](patterns.md).

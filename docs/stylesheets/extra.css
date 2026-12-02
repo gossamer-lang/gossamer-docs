@@ -341,3 +341,400 @@
 .md-typeset .cov-gaps .md-typeset__table {
   width: 100%;
 }
+
+/* ---------------------------------------------------------------------
+ * Sections. Each top-level nav section has its own accent color. The
+ * build hook opens every article with a `.gos-eyebrow` label naming the
+ * section; `:has()` reads it so the accent follows instant navigation.
+ * ------------------------------------------------------------------- */
+
+:root {
+  --gos-start: #0284c7;
+  --gos-learn: #059669;
+  --gos-coming-from: #7c3aed;
+  --gos-guides: #b45309;
+  --gos-reference: #2563eb;
+  --gos-toolchain: #e11d48;
+  --gos-ecosystem: #c2410c;
+  --gos-project: #475569;
+  --gos-section: var(--md-accent-fg-color);
+  --gos-hairline: #e5e7eb;
+  --gos-panel: #f8fafc;
+}
+
+[data-md-color-scheme="slate"] {
+  --gos-start: #38bdf8;
+  --gos-learn: #34d399;
+  --gos-coming-from: #a78bfa;
+  --gos-guides: #fbbf24;
+  --gos-reference: #60a5fa;
+  --gos-toolchain: #fb7185;
+  --gos-ecosystem: #fb923c;
+  --gos-project: #94a3b8;
+  --gos-hairline: #1f2937;
+  --gos-panel: #0b0d11;
+}
+
+:root:has(.gos-eyebrow[data-section="get-started"]) { --gos-section: var(--gos-start); }
+:root:has(.gos-eyebrow[data-section="learn"]) { --gos-section: var(--gos-learn); }
+:root:has(.gos-eyebrow[data-section="coming-from"]) { --gos-section: var(--gos-coming-from); }
+:root:has(.gos-eyebrow[data-section="guides"]) { --gos-section: var(--gos-guides); }
+:root:has(.gos-eyebrow[data-section="reference"]) { --gos-section: var(--gos-reference); }
+:root:has(.gos-eyebrow[data-section="toolchain"]) { --gos-section: var(--gos-toolchain); }
+:root:has(.gos-eyebrow[data-section="ecosystem"]) { --gos-section: var(--gos-ecosystem); }
+:root:has(.gos-eyebrow[data-section="project"]) { --gos-section: var(--gos-project); }
+
+/* The section label above each page title. */
+.md-typeset .gos-eyebrow {
+  align-items: center;
+  color: var(--gos-section);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.64rem;
+  font-weight: 700;
+  gap: 0.45rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.6rem;
+  text-transform: uppercase;
+}
+
+.md-typeset .gos-eyebrow::before {
+  background: var(--gos-section);
+  border-radius: 50%;
+  content: "";
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.md-typeset .gos-eyebrow__sep {
+  opacity: 0.5;
+}
+
+.md-typeset .gos-eyebrow__step {
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-left: auto;
+  padding: 0.05rem 0.55rem;
+  text-transform: none;
+}
+
+/* Page title: a short bar in the section color underneath. */
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+.md-typeset .gos-eyebrow + h1::after {
+  background: var(--gos-section);
+  border-radius: 2px;
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 0.6rem;
+  width: 2.5rem;
+}
+
+/* Section headings get room to breathe and a hairline above. */
+.md-typeset h2 {
+  border-top: 1px solid var(--gos-hairline);
+  font-weight: 700;
+  margin-top: 1.8em;
+  padding-top: 1em;
+}
+
+.md-typeset h1 + h2,
+.md-typeset .gos-eyebrow + h1 + h2 {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ---- Tabs: one per section, each tinted with its color. ----------- */
+
+/* The header is dark in both schemes, so the tabs use the bright set. */
+.md-tabs {
+  --gos-start: #38bdf8;
+  --gos-learn: #34d399;
+  --gos-coming-from: #a78bfa;
+  --gos-guides: #fbbf24;
+  --gos-reference: #60a5fa;
+  --gos-toolchain: #fb7185;
+  --gos-ecosystem: #fb923c;
+  --gos-project: #94a3b8;
+}
+
+.md-tabs__link {
+  align-items: center;
+  display: inline-flex;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.md-tabs__item {
+  --gos-tab: var(--md-accent-fg-color);
+}
+
+.md-tabs__item:has(> .md-tabs__link[href$="install/"]) { --gos-tab: var(--gos-start); }
+.md-tabs__item:has(> .md-tabs__link[href$="learn/"]) { --gos-tab: var(--gos-learn); }
+.md-tabs__item:has(> .md-tabs__link[href$="migration/rust/"]) { --gos-tab: var(--gos-coming-from); }
+.md-tabs__item:has(> .md-tabs__link[href$="libraries/"]) { --gos-tab: var(--gos-guides); }
+.md-tabs__item:has(> .md-tabs__link[href$="language/"]) { --gos-tab: var(--gos-reference); }
+.md-tabs__item:has(> .md-tabs__link[href$="toolchain/"]) { --gos-tab: var(--gos-toolchain); }
+.md-tabs__item:has(> .md-tabs__link[href$="ecosystem/"]) { --gos-tab: var(--gos-ecosystem); }
+.md-tabs__item:has(> .md-tabs__link[href$="compatibility/"]) { --gos-tab: var(--gos-project); }
+
+/* A dot in each section's color, so the tabs read as distinct places. */
+.md-tabs__item:not(:first-child) .md-tabs__link::before {
+  background: var(--gos-tab);
+  border-radius: 50%;
+  content: "";
+  display: block;
+  height: 0.4rem;
+  flex: 0 0 auto;
+  margin-right: 0.4rem;
+  width: 0.4rem;
+}
+
+.md-tabs__link:is(:hover, :focus-visible) {
+  color: var(--gos-tab);
+  opacity: 1;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--gos-tab);
+  opacity: 1;
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px 0 var(--gos-tab);
+}
+
+[data-md-color-scheme="slate"] .md-tabs {
+  border-bottom: 1px solid #1f2937;
+}
+
+/* ---- Sidebar ------------------------------------------------------- */
+
+/* Group headings within a section read as labels, not links. */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-nav--primary .md-nav__link--active,
+.md-nav--primary .md-nav__link:is(:hover, :focus-visible) {
+  color: var(--gos-section);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link {
+    border-left: 2px solid transparent;
+    margin-left: -0.6rem;
+    padding-left: 0.5rem;
+  }
+
+  .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link--active {
+    border-left-color: var(--gos-section);
+  }
+}
+
+/* ---- Content ------------------------------------------------------- */
+
+.md-typeset :not(pre) > code {
+  border: 1px solid var(--gos-hairline);
+  border-radius: 0.3rem;
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--gos-hairline);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--gos-panel);
+  font-weight: 700;
+}
+
+.md-typeset table:not([class]) tr:hover > td {
+  background: var(--gos-panel);
+}
+
+/* Prev / next at the foot of every page, framed as two cards. */
+.md-footer__inner {
+  gap: 0.8rem;
+  padding: 0.8rem 0.6rem;
+}
+
+.md-footer__link {
+  border: 1px solid #1f2937;
+  border-radius: 0.6rem;
+  padding-bottom: 0.6rem;
+  padding-top: 0.9rem;
+  transition: border-color 125ms;
+}
+
+.md-footer__link:is(:hover, :focus-visible) {
+  border-color: var(--gos-section);
+  opacity: 1;
+}
+
+/* ---- Cards (docs home, Learn overview) -----------------------------
+ * Every grid has a fixed column count that divides its cards evenly, so
+ * no row is left short: 3 across, 2x2, or 5 across, each falling back to
+ * one column. Container queries size them by the content column, which
+ * changes with the sidebars, not by the window. */
+
+.md-typeset .gos-cards {
+  container-type: inline-size;
+  margin: 1.2em 0 1.6em;
+}
+
+.md-typeset .gos-cards > p {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+@container (min-width: 32rem) {
+  .md-typeset .gos-cards--3 > p { grid-template-columns: repeat(3, 1fr); }
+}
+
+@container (min-width: 28rem) {
+  .md-typeset .gos-cards--2x2 > p { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Stacked, a compact card is one line: name, then its blurb. */
+.md-typeset .gos-cards--5 .gos-card--compact {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  text-align: left;
+}
+
+.md-typeset .gos-cards--5 .gos-card--compact strong {
+  flex: 0 0 4.5rem;
+  margin: 0;
+}
+
+@container (min-width: 36rem) {
+  .md-typeset .gos-cards--5 > p { grid-template-columns: repeat(5, 1fr); }
+
+  .md-typeset .gos-cards--5 .gos-card--compact {
+    display: block;
+    padding: 0.9rem 0.7rem 1rem;
+    text-align: center;
+  }
+
+  .md-typeset .gos-cards--5 .gos-card--compact strong {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.md-typeset .gos-card {
+  --gos-card: var(--md-accent-fg-color);
+  background: var(--gos-panel);
+  border: 1px solid var(--gos-hairline);
+  border-radius: 0.7rem;
+  border-top: 3px solid var(--gos-card);
+  color: var(--md-default-fg-color);
+  display: block;
+  padding: 0.9rem 1rem 1rem;
+  transition: border-color 125ms, transform 125ms;
+}
+
+.md-typeset .gos-card:is(:hover, :focus-visible) {
+  border-color: var(--gos-card);
+  color: var(--md-default-fg-color);
+  transform: translateY(-1px);
+}
+
+.md-typeset .gos-card--compact {
+  text-align: center;
+}
+
+.md-typeset .gos-card strong {
+  color: var(--gos-card);
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.md-typeset .gos-card span {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.md-typeset .gos-card[data-section="get-started"] { --gos-card: var(--gos-start); }
+.md-typeset .gos-card[data-section="learn"] { --gos-card: var(--gos-learn); }
+.md-typeset .gos-card[data-section="coming-from"] { --gos-card: var(--gos-coming-from); }
+.md-typeset .gos-card[data-section="guides"] { --gos-card: var(--gos-guides); }
+.md-typeset .gos-card[data-section="reference"] { --gos-card: var(--gos-reference); }
+.md-typeset .gos-card[data-section="toolchain"] { --gos-card: var(--gos-toolchain); }
+.md-typeset .gos-card[data-section="ecosystem"] { --gos-card: var(--gos-ecosystem); }
+.md-typeset .gos-card[data-section="project"] { --gos-card: var(--gos-project); }
+
+/* The Learn overview: numbered steps in reading order. */
+.md-typeset .gos-steps-wrap {
+  container-type: inline-size;
+}
+
+/* 14 steps: two across makes seven even rows; never three. */
+.md-typeset ol.gos-steps {
+  counter-reset: gos-step;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 1.2em 0 1.6em;
+  padding: 0;
+}
+
+@container (min-width: 30rem) {
+  .md-typeset ol.gos-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+[dir] .md-typeset ol.gos-steps > li {
+  background: var(--gos-panel);
+  border: 1px solid var(--gos-hairline);
+  border-radius: 0.6rem;
+  counter-increment: gos-step;
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.7rem 3rem;
+  position: relative;
+}
+
+.md-typeset ol.gos-steps > li::before {
+  align-items: center;
+  border: 1.5px solid var(--gos-learn);
+  border-radius: 50%;
+  color: var(--gos-learn);
+  content: counter(gos-step);
+  display: flex;
+  font-size: 0.7rem;
+  font-weight: 700;
+  height: 1.5rem;
+  justify-content: center;
+  left: 0.85rem;
+  position: absolute;
+  top: 0.75rem;
+  width: 1.5rem;
+}
+
+.md-typeset ol.gos-steps > li > a {
+  display: block;
+  font-weight: 700;
+}
+
+.md-typeset ol.gos-steps > li > span {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+}

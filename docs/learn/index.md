@@ -3,22 +3,24 @@
 These pages teach the language in order. Each one builds on the pages
 before it, so read them top to bottom the first time through.
 
-| Page | You learn |
-|---|---|
-| [Values and variables](basics.md) | `let`, numbers, text, booleans, constants |
-| [Control flow](control_flow.md) | `if`, `while`, `for`, `loop`, `match`, `break`, `defer` |
-| [Functions](functions.md) | Parameters, return values, named arguments, closures, <code>&#124;&gt;</code> |
-| [Strings](strings.md) | `f"..."` strings, format specs, text methods |
-| [Collections](collections.md) | `Vec`, arrays, maps, sets, iteration, sorting |
-| [Structs and enums](structs_enums.md) | Your own types, methods, tuples |
-| [Pattern matching](patterns.md) | `match`, destructuring, `if let`, `let ... else` |
-| [Traits and generics](traits_generics.md) | Shared behavior, type parameters, operators |
-| [Errors](errors.md) | `Option`, `Result`, `?`, panics |
-| [Modules and projects](modules.md) | Files, `use`, `pub`, `project.toml`, dependencies |
-| [Values and memory](memory.md) | How values copy, `&mut`, cleanup, weak references, arenas |
-| [Concurrency](concurrency.md) | Goroutines, `cohort`, channels, shared state |
-| [Testing](testing.md) | `#[test]`, assertions, `gos test` |
-| [Going further](going_further.md) | Compile-time code, C and Rust, SIMD |
+<div class="gos-steps-wrap" markdown>
+<ol class="gos-steps" markdown>
+<li markdown="span">[Values and variables](basics.md)<span>`let`, numbers, text, booleans, constants</span></li>
+<li markdown="span">[Control flow](control_flow.md)<span>`if`, `while`, `for`, `loop`, `match`, `break`, `defer`</span></li>
+<li markdown="span">[Functions](functions.md)<span>Parameters, return values, named arguments, closures, <code>&#124;&gt;</code></span></li>
+<li markdown="span">[Strings](strings.md)<span>`f"..."` strings, format specs, text methods</span></li>
+<li markdown="span">[Collections](collections.md)<span>`Vec`, arrays, maps, sets, iteration, sorting</span></li>
+<li markdown="span">[Structs and enums](structs_enums.md)<span>Your own types, methods, tuples</span></li>
+<li markdown="span">[Pattern matching](patterns.md)<span>`match`, destructuring, `if let`, `let ... else`</span></li>
+<li markdown="span">[Traits and generics](traits_generics.md)<span>Shared behavior, type parameters, operators</span></li>
+<li markdown="span">[Errors](errors.md)<span>`Option`, `Result`, `?`, panics</span></li>
+<li markdown="span">[Modules and projects](modules.md)<span>Files, `use`, `pub`, `project.toml`, dependencies</span></li>
+<li markdown="span">[Values and memory](memory.md)<span>How values copy, `&mut`, cleanup, weak references, arenas</span></li>
+<li markdown="span">[Concurrency](concurrency.md)<span>Goroutines, `cohort`, channels, shared state</span></li>
+<li markdown="span">[Testing](testing.md)<span>`#[test]`, assertions, `gos test`</span></li>
+<li markdown="span">[Going further](going_further.md)<span>Compile-time code, C and Rust, SIMD</span></li>
+</ol>
+</div>
 
 ## Running the examples
 

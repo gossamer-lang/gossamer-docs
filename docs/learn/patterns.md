@@ -160,5 +160,3 @@ fn main() {
     println(action(Red))
 }
 ```
-
-Next: [Traits and generics](traits_generics.md).

@@ -36,6 +36,9 @@ theme:
   features:
     - navigation.instant
     - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.footer
     - navigation.top
     - navigation.sections
     - navigation.indexes

@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Gossamer documentation
 
 Gossamer is a statically typed language with Rust-style syntax and Go-style
@@ -14,11 +19,11 @@ println(f"sum of evens: {evens.sum()}")
 
 ## Start here
 
-1. [Install](install.md) the `gos` toolchain.
-2. Work through [Learn Gossamer](learn/index.md), from values and control flow
-   to concurrency and testing.
-3. Browse the [examples](examples.md) and the
-   [standard library](stdlib/index.md).
+<div class="gos-cards gos-cards--3" markdown>
+[**1. Install**<span>Build the `gos` toolchain and run your first program.</span>](install.md){ .gos-card data-section="get-started" }
+[**2. Learn**<span>The language in order, from values and control flow to concurrency and testing.</span>](learn/index.md){ .gos-card data-section="learn" }
+[**3. Build**<span>Complete example programs to read, run, and change.</span>](examples.md){ .gos-card data-section="get-started" }
+</div>
 
 Prefer to try it first? The [tour](https://gossamer-lang.org/tour/) and the
 [playground](https://gossamer-lang.org/playground/) run in your browser.
@@ -26,19 +31,23 @@ Prefer to try it first? The [tour](https://gossamer-lang.org/tour/) and the
 ## Coming from another language
 
 Each guide maps what you know onto Gossamer:
-[Rust](migration/rust.md), [Go](migration/go.md),
-[Python](migration/python.md), [Kotlin](migration/kotlin.md),
-[F#](migration/fsharp.md).
 
-## What is in these docs
+<div class="gos-cards gos-cards--5" markdown>
+[**Rust**<span>Same syntax, no borrow checker.</span>](migration/rust.md){ .gos-card .gos-card--compact data-section="coming-from" }
+[**Go**<span>Goroutines, plus enums and `?`.</span>](migration/go.md){ .gos-card .gos-card--compact data-section="coming-from" }
+[**Python**<span>Scripts with types and speed.</span>](migration/python.md){ .gos-card .gos-card--compact data-section="coming-from" }
+[**Kotlin**<span>Sealed classes become enums.</span>](migration/kotlin.md){ .gos-card .gos-card--compact data-section="coming-from" }
+[**F#**<span>Pipes and sum types.</span>](migration/fsharp.md){ .gos-card .gos-card--compact data-section="coming-from" }
+</div>
 
-| Section | Covers |
-|---|---|
-| [Learn](learn/index.md) | The language, one topic at a time |
-| [Guides](examples.md) | Libraries, calling C and Rust, debugging, deployment |
-| [Reference](language/index.md) | Every language feature, the memory model, the standard library |
-| [Toolchain](toolchain.md) | Every `gos` command, lints, diagnostics, targets |
-| [Ecosystem](ecosystem/index.md) | Windowing and GUI libraries |
+## Everything else
+
+<div class="gos-cards gos-cards--2x2" markdown>
+[**Guides**<span>Libraries, parallel code, calling C and Rust, debugging, deployment.</span>](libraries.md){ .gos-card data-section="guides" }
+[**Reference**<span>Every language feature, the memory model, and the standard library.</span>](language/index.md){ .gos-card data-section="reference" }
+[**Toolchain**<span>Every `gos` command, the lints, diagnostics, and targets.</span>](toolchain.md){ .gos-card data-section="toolchain" }
+[**Ecosystem**<span>Windowing and GUI libraries.</span>](ecosystem/index.md){ .gos-card data-section="ecosystem" }
+</div>
 
 ## Project links
 

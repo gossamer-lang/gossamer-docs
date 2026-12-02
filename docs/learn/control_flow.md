@@ -263,5 +263,3 @@ fn main() {
 ```
 
 Use it to put cleanup right next to the setup it undoes.
-
-Next: [Functions](functions.md).

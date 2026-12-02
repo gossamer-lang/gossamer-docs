@@ -137,5 +137,3 @@ be impossible. Use a panic for bugs, and a `Result` for problems the caller
 can handle, such as a missing file or bad input.
 
 A `defer` still runs while a panic unwinds, so cleanup happens either way.
-
-Next: [Modules and projects](modules.md).

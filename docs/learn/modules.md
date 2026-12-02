@@ -121,5 +121,3 @@ projects depend on it and use its `pub` items. Create one with
 
 [Writing libraries](../libraries.md) covers the full `project.toml`,
 features, publishing, and registries.
-
-Next: [Values and memory](memory.md).

@@ -100,5 +100,3 @@ Mark a function with `#[bench]` and run `gos bench` to time it.
 
 [`std::testing`](../stdlib/testing.md) has `check`, `check_eq`, and `check_ok`,
 which report a failure as an `Err` instead of stopping the test.
-
-Next: [Going further](going_further.md).

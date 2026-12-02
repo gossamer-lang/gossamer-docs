@@ -135,5 +135,3 @@ println("forty".to_i64().unwrap_or(0))
 The [`strings`](../stdlib/strings.md), [`unicode`](../stdlib/unicode.md), and
 [`regex`](../stdlib/regex.md) modules cover searching, splitting, character
 classes, and regular expressions.
-
-Next: [Collections](collections.md).
