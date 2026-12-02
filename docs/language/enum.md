@@ -128,7 +128,8 @@ packed enum Bit: u1 { Off, On }          // exactly 1 bit
 
 A width too narrow for the variants reports `GT0081` with the width they
 need; a representation that is not an unsigned width reports `GP0050`.
-Variants number from zero in declaration order.
+Variants are stored by their position from zero in declaration order,
+whatever numbers they declare for `as`.
 
 The choice is about storage only. Matching, `==`, ordering, `{}` and
 `{:?}`, serialization, `Map` keys, arrays, and tuples all behave
@@ -136,3 +137,34 @@ identically at every width, on the VM and both compiled tiers.
 
 `packed` is a keyword only directly before `enum`, so a value or a
 function may still be named `packed`.
+
+## Converting to an integer
+
+A fieldless enum converts to an integer with `as`. The value is the
+variant's discriminant: the constant it declares, or one more than the
+variant before it, counting from zero. With no declared discriminants, that
+is the variant's position.
+
+<!-- output: 2\n201\n404 -->
+```gossamer
+enum Suit { Clubs, Diamonds, Hearts, Spades }
+
+enum Status {
+    Ok = 200
+    Created
+    NotFound = 404
+}
+
+fn main() {
+    println(Suit::Hearts as u8)        // 2
+    println(Status::Created as i64)    // 201
+    println(Status::NotFound as u16)   // 404
+}
+```
+
+A discriminant is an integer constant (literals, `const` items, `-`, and
+arithmetic) distinct from every other variant's; anything else, or one on
+an enum whose variants carry fields, reports `GT0150`. The target type must
+hold every variant's number, so the cast never fails; one too narrow
+reports `GT0005`. Matching, storage, and a derived `Ord` go by declaration
+order, whatever the numbers.
