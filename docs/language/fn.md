@@ -5,13 +5,13 @@ Function declaration.
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->
 
 `fn name(params) -> Ret { body }`. The last expression is the return
-value (no `return` needed); `-> Ret` may be omitted when the function
-returns `()`. A parameter takes `name: Type`, `&Type` (read-shared), or
-`&mut Type` (writes through to the caller).
+value, so `return` is only needed to leave early. Leave out `-> Ret` when the
+function returns `()`.
 
-Mutable-reference arguments must be explicit at the call site. A writable
-binding is passed as `&mut value`, while an existing `&mut Type` reference can
-be forwarded as-is. Passing a bare value never grants a callee mutable access.
+A parameter is `name: Type`, which gives the function a value of its own, or
+`name: &mut Type`, which writes through to the caller. A shared `&Type`
+parameter is GP0054. The call site writes `&mut value` for a `&mut`
+parameter; an existing `&mut` reference is passed on as it is.
 
 ```gossamer
 fn area(w: i64, h: i64) -> i64 { w * h }

@@ -25,7 +25,7 @@ concurrency, and which Rust features are intentionally absent.
 | `x.checked_add(y)`, `x.saturating_sub(y)` | Same. |
 | `x as u8` to truncate, `f as i64` to saturate | `x as% u8`, `f as% i64`; a plain `as` panics when the value does not fit |
 | `u8::try_from(x)`, `x.try_into()` | `x.try_into()` with the target from the use site |
-| `Weak` captured by hand to break a closure cycle | `[weak o] \|\| ..` captures `o` weakly |
+| `Weak` captured by hand to break a closure cycle | <code>[weak o] &#124;&#124; ..</code> captures `o` weakly |
 | `cargo build` | `gos build` |
 | `cargo test` | `gos test` |
 | `cargo fmt` | `gos fmt` |
@@ -493,7 +493,7 @@ Gossamer's `pub(crate)`, and it is the only restricted form: `pub(crate)`,
 | `std::process::Command` | `process::run(program, args)` |
 | `std::process::exit(code)` | `process::exit(code)` |
 | `Path::join` | `path::join(base, part)` |
-| `Arc<Mutex<T>>` holding state | `sync::MutexCell<T>`; `update(\|mut v\| { ..; v })` changes it under the lock, and a panic inside leaves the old value instead of poisoning |
+| `Arc<Mutex<T>>` holding state | `sync::MutexCell<T>`; <code>update(&#124;mut v&#124; { ..; v })</code> changes it under the lock, and a panic inside leaves the old value instead of poisoning |
 | `std::sync::Mutex` | `sync::Mutex`; `let guard = m.lock()` unlocks at the end of its block |
 | `std::time::Duration::from_millis` | `time::Duration::from_millis` |
 | `reqwest::blocking::get(url)` | `http::get(url, [])` |

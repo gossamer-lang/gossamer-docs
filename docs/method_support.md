@@ -66,7 +66,7 @@ to the iterator, so it is not written on a collection that already holds its
 values; `to_vec` is the conversion a borrowed or fixed-length sequence
 carries, so a `Vec` has neither.
 The literal spelling of each container is in
-[Collection literals](collection_literals.md).
+[Collections](learn/collections.md).
 
 | Receiver | Available surface |
 |---|---|

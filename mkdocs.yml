@@ -59,67 +59,121 @@ hooks:
 
 nav:
   - Home: index.md
-  - Install: install.md
-  - Running: running.md
-  - Debugging: debugging.md
-  - Supported targets: supported_targets.md
-  - WebAssembly: wasm.md
-  - Syntax: syntax.md
-  - Collection literals: collection_literals.md
-  - Language:
-      - language/index.md
-      - Top-level statements: language/top_level_statements.md
-      - Arena blocks: language/arena.md
-      - Built-in traits: language/builtin_traits.md
-      - Cohorts: language/cohort.md
-      - Comptime: language/comptime.md
-      - Keyword arguments: language/keyword_arguments.md
-      - Opaque nominal aliases: language/opaque_nominal_alias.md
-      - Interpolated strings: language/interpolated_string.md
-      - Triple-quoted strings: language/triple_quoted_string.md
-      - Tuples: language/tuples.md
-      - Foreign functions: language/unsafe_extern.md
-  - Memory model: memory.md
-  - Parallel collection adapters: parallel.md
-  - Writing libraries: libraries.md
-  - Calling Rust: rust_bindings.md
-  - Standard library:
-      - stdlib/index.md
-      - Overview: stdlib.md
-      - Prelude (no imports): prelude.md
-      - Methods by type: method_support.md
-      - Collection patterns: stdlib/collection_patterns.md
-      - "MutexCell: shared state": stdlib/mutex_cell.md
-      - Coverage matrix: stdlib_coverage.md
-      - Compared with other languages: stdlib_comparison.md
+  - Get started:
+      - Install: install.md
+      - Running programs: running.md
+      - Examples: examples.md
+  - Learn:
+      - learn/index.md
+      - Values and variables: learn/basics.md
+      - Control flow: learn/control_flow.md
+      - Functions: learn/functions.md
+      - Strings: learn/strings.md
+      - Collections: learn/collections.md
+      - Structs and enums: learn/structs_enums.md
+      - Pattern matching: learn/patterns.md
+      - Traits and generics: learn/traits_generics.md
+      - Errors: learn/errors.md
+      - Modules and projects: learn/modules.md
+      - Values and memory: learn/memory.md
+      - Concurrency: learn/concurrency.md
+      - Testing: learn/testing.md
+      - Going further: learn/going_further.md
+  - Coming from:
+      - Rust: migration/rust.md
+      - Go: migration/go.md
+      - Python: migration/python.md
+      - Kotlin: migration/kotlin.md
+      - "F#": migration/fsharp.md
+  - Guides:
+      - Writing libraries: libraries.md
+      - Parallel collections: parallel.md
+      - Calling C: language/unsafe_extern.md
+      - Calling Rust: rust_bindings.md
+      - Debugging: debugging.md
+      - Deployment: deployment.md
+      - WebAssembly: wasm.md
+  - Reference:
+      - Language:
+          - language/index.md
+          - Variables:
+              - let: language/let.md
+              - let mut: language/let_mut.md
+              - const: language/const.md
+              - static: language/static.md
+          - Control flow:
+              - if: language/if.md
+              - if let: language/if_let.md
+              - match: language/match.md
+              - loop and while: language/loop.md
+              - while let: language/while_let.md
+              - for: language/for.md
+              - break: language/break.md
+              - continue: language/continue.md
+              - return: language/return.md
+              - "The ? operator": language/question_mark.md
+          - Functions:
+              - fn: language/fn.md
+              - Keyword arguments: language/keyword_arguments.md
+              - "&mut parameters": language/mut_ref_params.md
+              - Closures: language/closure.md
+              - Callback shorthand: language/callback_shorthand.md
+              - Pipe: language/pipe.md
+              - Top-level statements: language/top_level_statements.md
+          - Types:
+              - struct: language/struct.md
+              - enum: language/enum.md
+              - Tuples: language/tuples.md
+              - Type aliases: language/type_alias.md
+              - Opaque aliases: language/opaque_nominal_alias.md
+              - trait: language/trait.md
+              - impl: language/impl.md
+              - Generics: language/generics.md
+              - Built-in traits: language/builtin_traits.md
+              - Visibility: language/visibility.md
+          - Text and numbers:
+              - Interpolated strings: language/interpolated_string.md
+              - Triple-quoted strings: language/triple_quoted_string.md
+              - Slicing: language/slicing.md
+              - Wrapping arithmetic: language/wrapping_arithmetic.md
+              - SIMD: language/simd.md
+              - Identifiers: language/unicode_identifiers.md
+          - Concurrency:
+              - spawn: language/spawn.md
+              - cohort: language/cohort.md
+              - Channels: language/channel.md
+              - select: language/select.md
+          - Memory:
+              - arena: language/arena.md
+              - Weak references: language/weak_references.md
+          - Compile time:
+              - comptime: language/comptime.md
+              - Attributes: language/attribute.md
+              - cfg: language/cfg.md
+              - Built-in calls: language/builtin_calls.md
+              - Doc tests: language/doctest.md
+          - Not in Gossamer:
+              - async and await: language/async_await.md
+              - move: language/move_keyword.md
+              - Lifetimes: language/lifetimes.md
+      - Memory model: memory.md
+      - Prelude: prelude.md
+      - Standard library:
+          - stdlib/index.md
+          - Overview: stdlib.md
+          - Methods by type: method_support.md
+          - Collection patterns: stdlib/collection_patterns.md
+          - "MutexCell: shared state": stdlib/mutex_cell.md
+          - Coverage matrix: stdlib_coverage.md
+          - Compared with other languages: stdlib_comparison.md
   - Toolchain:
       - Overview: toolchain.md
-      - Formatter behavior: misc/tooling_faithful_fmt.md
+      - Formatter: misc/tooling_faithful_fmt.md
       - Lints: toolchain/lints.md
       - Diagnostics: toolchain/diagnostics.md
+      - Supported targets: supported_targets.md
       - Building with Zig: toolchain/zig.md
-  - Examples: examples.md
-  - Production:
-      - Deployment: deployment.md
       - Codegen ABI: codegen_abi.md
-  - Migrating:
-      - From Rust: migration/rust.md
-      - From Go: migration/go.md
-      - From Python: migration/python.md
-      - From F#: migration/fsharp.md
-      - From Kotlin: migration/kotlin.md
-  - Design notes:
-      - Sequence and reference safety: design/sequence_reference_safety.md
-      - Diagnostics style: design/diagnostics.md
-      - Standard library API: design/stdlib_api.md
-      - Incremental front end: design/incremental.md
-      - Package format: design/packages.md
-      - Lazy iterators: design/lazy_iterators.md
-      - Where semantics live: design/tiers.md
-      - Runtime internals: design/runtime.md
-      - JIT native-memory ownership: design/jit_native_memory_ownership.md
-      - Memory model: design/memory_model.md
-      - Goroutine stack model: design/goroutine_stacks.md
   - Ecosystem:
       - ecosystem/index.md
       - GUI libraries:
@@ -151,32 +205,32 @@ nav:
               - Dependencies: ecosystem/gui/dependencies.md
               - Testing: ecosystem/gui/testing.md
               - Toolkit platform: ecosystem/gui/toolkit-platform.md
-  - Compatibility: compatibility.md
-  - Security: security.md
-  - Contributing: contributing.md
+  - Project:
+      - Compatibility: compatibility.md
+      - Security: security.md
+      - Contributing: contributing.md
+      - Design notes:
+          - Where semantics live: design/tiers.md
+          - Memory model: design/memory_model.md
+          - Runtime internals: design/runtime.md
+          - Goroutine stacks: design/goroutine_stacks.md
+          - JIT native-memory ownership: design/jit_native_memory_ownership.md
+          - Sequence and reference safety: design/sequence_reference_safety.md
+          - Lazy iterators: design/lazy_iterators.md
+          - Standard library API: design/stdlib_api.md
+          - Diagnostics style: design/diagnostics.md
+          - Incremental front end: design/incremental.md
+          - Package format: design/packages.md
 
-# The per-module / per-keyword reference pages are generated by
-# `gos doc --emit-stdlib`; they are reached through the in-nav index
-# pages (stdlib/index.md, language/index.md) rather than listed
-# individually, so the module list stays in sync with the generator.
+# The per-module stdlib reference pages are generated by
+# `gos doc --emit-stdlib`; they are reached through stdlib/index.md rather
+# than listed one by one, so the module list stays in sync with the
+# generator.
 not_in_nav: |
   /stdlib/*.md
   !/stdlib/index.md
   !/stdlib/collection_patterns.md
   !/stdlib/mutex_cell.md
-  /language/*.md
-  !/language/index.md
-  !/language/top_level_statements.md
-  !/language/arena.md
-  !/language/builtin_traits.md
-  !/language/cohort.md
-  !/language/comptime.md
-  !/language/keyword_arguments.md
-  !/language/opaque_nominal_alias.md
-  !/language/interpolated_string.md
-  !/language/triple_quoted_string.md
-  !/language/tuples.md
-  !/language/unsafe_extern.md
 
 markdown_extensions:
   - admonition

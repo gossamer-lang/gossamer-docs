@@ -72,7 +72,7 @@ if end <= xs.len() {
 
 ## Slicing a `String`
 
-A `String` has two index spaces (see [`String`](../syntax.md)): `s.len()` and
+A `String` has two index spaces (see [Strings](../learn/strings.md#characters-and-bytes)): `s.len()` and
 `s[i]` count Unicode scalars, while `s.byte_len()`, `s.byte_at(i)`,
 `s.as_bytes()`, and `substring` count UTF-8 bytes.
 

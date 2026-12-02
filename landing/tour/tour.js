@@ -1159,13 +1159,15 @@ mod tour_testing_tests {
     title: "A small program",
     prose: `
       <p>One small program, every idea at once: immutable bindings, a
-      <code>HashMap</code> counter, iteration with tuple destructuring, a
+      <code>Map</code> counter, iteration with tuple destructuring, a
       <code>#[derive]</code>d struct, a descending <code>sort_by_key</code>
       with <code>Reverse</code>, and an aligned format spec.</p>
       <p>It counts word frequencies, moves the entries into <code>Tally</code>
       structs, sorts by count, and prints a tidy table. Edit the input text
       and run it again - that is the whole language in twenty lines. Go build
-      something.</p>`,
+      something.</p>
+      <p>For the details behind each lesson, read
+      <a href="../docs/learn/">Learn Gossamer</a> in the docs.</p>`,
     code: `#[derive(Debug)]
 struct Tally { word: String, count: i64 }
 

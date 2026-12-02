@@ -32,7 +32,7 @@ annotated `let`, a parameter, or a return type.
 | `+`, `-`, `*` | float and integer |
 | `/` | float |
 | `+%`, `-%`, `*%`, `<<`, `>>` | integer |
-| `&`, `\|`, `^` | integer, and `Mask` |
+| `&`, <code>&#124;</code>, `^` | integer, and `Mask` |
 
 Both operands share one vector type, and the result has it too. An operator
 the lane type does not define reports `GT0089`. The integer lanes wrap under

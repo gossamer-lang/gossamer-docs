@@ -79,7 +79,7 @@ a fix.
 ## Suggestions
 
 Machine-applicable fix-its carry three fields: a `Location`, a short
-message, and a replacement string. `gos lint --fix` (Stream C) and
+message, and a replacement string. `gos lint --fix` and
 editors consume them.
 
 - Apply them through the `gos fmt --apply-fixes` path. Never apply

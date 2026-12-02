@@ -1,114 +1,49 @@
-# Gossamer
+# Gossamer documentation
 
-A fast-compiling language with Rust-flavoured syntax and a Go-shaped
-runtime. Memory is automatic
-and deterministic - a Swift-like model of reference counting plus
-`arena { }` regions, and no tracing collector. As in Swift, a closure
-stored in what it captures is a cycle, broken with a weak capture
-(`[weak o] || ..`).
+Gossamer is a statically typed language with Rust-style syntax and Go-style
+goroutines. It frees memory automatically, with no garbage-collector pauses.
+`gos run` starts a program in milliseconds, and `gos build` turns the same
+code into a fast native binary.
 
-Every walk over a collection has a parallel twin. Change `map` to `par_map`
-and it runs on every core you have. See
-[Parallel collection adapters](parallel.md).
-
-- Source on GitHub: [gossamer-lang/gossamer](https://github.com/gossamer-lang/gossamer)
-- Language spec: [`SPEC.md`](https://github.com/gossamer-lang/gossamer/blob/main/SPEC.md)
-- Project style guide: [`GUIDELINES.md`](https://github.com/gossamer-lang/gossamer/blob/main/GUIDELINES.md)
-- Security policy: [`SECURITY.md`](https://github.com/gossamer-lang/gossamer/blob/main/SECURITY.md)
-- AI skill card: [`SKILL.md`](https://github.com/gossamer-lang/gossamer/blob/main/SKILL.md) -
-  drop it into a model's context to teach it idiomatic Gossamer
-  (`gos skill-prompt` prints the same text)
-
-## Hello, Gossamer
-
+<!-- output: sum of evens: 70 -->
 ```gossamer
-fn main() {
-    println("hello, world")
-}
+let nums = #[4, 8, 15, 16, 23, 42]
+let evens = nums.filter(|n| n % 2 == 0)
+println(f"sum of evens: {evens.sum()}")
 ```
 
-For scripts and examples, the entry file may skip the `fn main`
-wrapper: bare statements at file scope become the body of an implicit
-`fn main()`, so this is a complete program too:
+## Start here
 
-```gossamer
-println("hello, world")
-```
+1. [Install](install.md) the `gos` toolchain.
+2. Work through [Learn Gossamer](learn/index.md), from values and control flow
+   to concurrency and testing.
+3. Browse the [examples](examples.md) and the
+   [standard library](stdlib/index.md).
 
-See [Top-level statements](language/top_level_statements.md).
+Prefer to try it first? The [tour](https://gossamer-lang.org/tour/) and the
+[playground](https://gossamer-lang.org/playground/) run in your browser.
 
-## Hello, Goroutines and Channels
+## Coming from another language
 
-```gossamer
-use std::sync::channel
-
-fn add(a: i64, b: i64) -> i64 { a + b }
-
-fn main() {
-    let tx, rx = channel::<i64>()
-    spawn(|| { tx.send(40 |> |v| add(2, v)) })
-    if let Some(answer) = rx.recv() {
-        println(f"answer: {answer}")
-    }
-}
-```
-
-## A Script, No Boilerplate
-
-No `fn main`, no ceremony - the file's top-level statements *are* the
-program. A collection traverses the values it already holds, so a
-data-processing script reads top to bottom:
-
-```gossamer
-let nums = [4, 8, 15, 16, 23, 42]
-println("sum of evens: {}", nums.filter(|n| n % 2 == 0).sum())
-```
-
-See [Top-level statements](language/top_level_statements.md).
-
-## Why Gossamer
-
-- **Ergonomic** - Forward pipes, Rust-like error handling, minimal magic.
-- **Efficient** - a small memory footprint, near-instant startup on the
-bytecode VM for a quick edit-run cycle, and native compiled execution
-when you ship a binary.
-- **Interpreted and Compiled** - Develop code quickly with a bytecode vm powered
-interpreter and a REPL. Ship an optimized compiled single binary.
-- **Portable** - Tier 1 execution on Linux (x86_64 and aarch64, including
-Raspberry Pi OS 64-bit), Apple Silicon macOS, and Windows x86_64. Linux-musl
-AOT deployment is Tier 2 with QEMU-backed VM differential evidence. See the
-[supported target matrix](supported_targets.md) for artifact-only and
-unsupported registered triples.
-- **Go-style goroutines** - (`spawn(|| expr)`) with typed channels.
-- **Go-style async** - Colorless functions and stackful coroutines.
-- **Rust-style type system** - statically-typed, generics with
-  trait bounds, pattern-matching, `Option<T>` / `Result<T, E>`.
-- **Swift-like memory model** - deterministic reference counting
-(closely modeled on Swift's ARC, with weak references and weak closure
-captures for cycles) plus `arena { }` regions reclaim values as the last
-reference dies. No lifetimes, no borrow-checker surface, no tracing collector.
-- **Extensible in Rust** - Write libraries in safe Rust.
-
-## Where to go next
-
-- [Install](install.md) - build from source today, prebuilt
-  binaries coming with the 1.0.0 release.
-- [Running](running.md) - `gos` cheat-sheet.
-- [Syntax](syntax.md) - grammar tour with worked examples.
-- [Collection literals](collection_literals.md) - create Vecs, fixed arrays,
-  Maps, Sets, and BTreeSets.
-- [Memory model](memory.md) - how values, references, and
-  automatic memory management fit together.
-- [Writing libraries](libraries.md) - `project.toml`, module
-  layout, publishing.
-- [Calling Rust](rust_bindings.md) - binding crates, the type
-  vocabulary, opaque handles.
-- [Standard library](stdlib.md) - module index.
-- [Prelude](prelude.md) - everything available without imports.
-- [Toolchain](toolchain.md) - every subcommand.
-
-Coming from another language? Start with the migration guide for
+Each guide maps what you know onto Gossamer:
 [Rust](migration/rust.md), [Go](migration/go.md),
-[Python](migration/python.md), [Kotlin](migration/kotlin.md), or
-[F#](migration/fsharp.md) - each maps what you already know onto
-Gossamer.
+[Python](migration/python.md), [Kotlin](migration/kotlin.md),
+[F#](migration/fsharp.md).
+
+## What is in these docs
+
+| Section | Covers |
+|---|---|
+| [Learn](learn/index.md) | The language, one topic at a time |
+| [Guides](examples.md) | Libraries, calling C and Rust, debugging, deployment |
+| [Reference](language/index.md) | Every language feature, the memory model, the standard library |
+| [Toolchain](toolchain.md) | Every `gos` command, lints, diagnostics, targets |
+| [Ecosystem](ecosystem/index.md) | Windowing and GUI libraries |
+
+## Project links
+
+- Source: [gossamer-lang/gossamer](https://github.com/gossamer-lang/gossamer)
+- Language specification: [`SPEC.md`](https://github.com/gossamer-lang/gossamer/blob/main/SPEC.md)
+- Security policy: [`SECURITY.md`](https://github.com/gossamer-lang/gossamer/blob/main/SECURITY.md)
+- For AI assistants: [`SKILL.md`](https://github.com/gossamer-lang/gossamer/blob/main/SKILL.md)
+  teaches a model to write idiomatic Gossamer. `gos skill-prompt` prints it.
