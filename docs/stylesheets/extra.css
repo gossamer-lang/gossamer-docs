@@ -483,7 +483,7 @@
 .md-tabs__item:has(> .md-tabs__link[href$="language/"]) { --gos-tab: var(--gos-reference); }
 .md-tabs__item:has(> .md-tabs__link[href$="toolchain/"]) { --gos-tab: var(--gos-toolchain); }
 .md-tabs__item:has(> .md-tabs__link[href$="ecosystem/"]) { --gos-tab: var(--gos-ecosystem); }
-.md-tabs__item:has(> .md-tabs__link[href$="compatibility/"]) { --gos-tab: var(--gos-project); }
+.md-tabs__item:has(> .md-tabs__link[href$="security/"]) { --gos-tab: var(--gos-project); }
 
 /* A dot in each section's color, so the tabs read as distinct places. */
 .md-tabs__item:not(:first-child) .md-tabs__link::before {

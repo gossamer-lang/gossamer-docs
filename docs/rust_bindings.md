@@ -484,12 +484,11 @@ other toolchain is on the machine. A binding crate that names
 `gossamer-runtime`) by path or git is refused, since Cargo cannot put the
 toolchain's copy in place of a source the crate names directly.
 
-- **The Rust source API is the contract.** `#[gos_module]`, `#[gos_opaque]`,
-  `#[gos_blocking]`, `#[derive(GosStruct)]`, the `BindingAbi` trait, and the
-  wire types it names (`Bytes`, `DynValue`, callbacks, `Map`) follow the
-  [compatibility policy](compatibility.md): a minor release only adds to them,
-  and a removal goes through a deprecation period. A binding that builds
-  against one release builds against the next.
+- **A binding builds against the Rust source API.** `#[gos_module]`,
+  `#[gos_opaque]`, `#[gos_blocking]`, `#[derive(GosStruct)]`, the `BindingAbi`
+  trait, and the wire types it names (`Bytes`, `DynValue`, callbacks, `Map`)
+  are what a binding crate uses. They can still change between releases, so
+  rebuild and test your binding when you move to a new toolchain.
 - **The binary interface is versioned.** A library records the binding ABI
   it was built for (currently `3.2`); `gos` refuses one built for another
   major version, and one whose signatures changed since they were cached,

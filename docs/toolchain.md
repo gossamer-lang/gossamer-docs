@@ -53,7 +53,7 @@ instant. `GOS_NO_CACHE=1` turns the cache off.
 you name them with `--rewriter`: `impl-into-type-body` moves a type's
 standalone `impl` blocks into its body, `type-body-into-impl` moves them back,
 and `fields-take-literal-defaults` turns a value every literal repeats into
-the field's default. See [Compatibility](compatibility.md).
+the field's default.
 
 ## Testing
 
