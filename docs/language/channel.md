@@ -1,5 +1,7 @@
 # `lang::channel`
 
+Status: experimental
+
 Typed channel via `std::sync::channel`.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

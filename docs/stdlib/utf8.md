@@ -1,7 +1,5 @@
 # `std::utf8`
 
-Status: experimental
-
 UTF-8 validation and scalar decoding.
 
 ## Items

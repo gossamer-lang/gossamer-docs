@@ -1,7 +1,5 @@
 # `std::crypto::blake3`
 
-Status: experimental
-
 BLAKE3 hashing.
 
 ## Items

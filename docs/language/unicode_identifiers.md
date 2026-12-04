@@ -1,5 +1,7 @@
 # `lang::unicode_identifiers`
 
+Status: experimental
+
 Identifiers follow UAX #31 (matches Rust 2024).
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

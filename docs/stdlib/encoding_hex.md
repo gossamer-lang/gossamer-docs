@@ -1,7 +1,5 @@
 # `std::encoding::hex`
 
-Status: experimental
-
 Lowercase hex encode/decode.
 
 ## Items

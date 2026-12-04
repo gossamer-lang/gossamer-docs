@@ -1,7 +1,5 @@
 # `std::crypto::kdf`
 
-Status: experimental
-
 Password-based key-derivation functions.
 
 ## Items

@@ -411,7 +411,7 @@ Go package's exported surface is exported to everyone.
 | `os.Getenv("NAME")` | `env::var("NAME")` |
 | `os.Args` | `env::args()` |
 | `exec.Command(name, args...).Run()` | `process::run(name, args)` |
-| `strings.TrimSpace(s)` | `strings::trim(s)` |
+| `strings.TrimSpace(s)` | `s.trim()` |
 | `strconv.Atoi(s)` | `s.to_i64()`, an `Option<i64>` |
 | `time.Sleep(d)` | `time::sleep(ms)` |
 | `sync.WaitGroup` | `sync::WaitGroup` |

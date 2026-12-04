@@ -1,7 +1,5 @@
 # `std::crypto::hmac`
 
-Status: experimental
-
 HMAC-SHA-256 keyed MACs.
 
 ## Items

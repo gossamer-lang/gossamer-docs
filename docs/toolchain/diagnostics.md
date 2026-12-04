@@ -595,7 +595,7 @@ A `|>` step wrote its own arguments, so the piped value has no slot
 left. The pipe composes free functions; a step that writes other
 arguments is a closure whose parameter is that slot, as in
 `x |> |v| f(a, v)`. No argument order is assumed, so a data-first
-callee such as `|v| strings::split(v, sep)` reads the same as a
+callee such as `|v| fs::write(v, bytes)` reads the same as a
 data-last one. `--fix` puts the parameter in the trailing slot,
 which a data-first callee does not want, so confirm the slot is
 the one the call needs.
@@ -1677,7 +1677,7 @@ through a method the declaring module provides.
 **Types**
 
 `.into()` was written between two types with no conversion
-behind it. An opaque alias (`type Id = new i64`) converts
+behind it. A newtype (`newtype Id = i64`) converts
 to and from its own representation for free, because the
 two share one runtime value. A fixed array converts into
 the `Vec` of its element. Any other pair - including two

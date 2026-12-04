@@ -9,7 +9,6 @@ JSON parser, emitter, and derive support.
 | Item | Signature | Description |
 |---|---|---|
 | `DuplicateKeys` | `type DuplicateKeys` | What a key an object repeats reads as, for `json::parse`, `json::decode::<T>`, `yaml::parse`, and `yaml::decode::<T>` (`duplicate_keys:`): `Error`, the default, refuses the document naming the key; `UseFirst` keeps its first value; `UseLast` its last. JSON leaves a repeated key's meaning open (RFC 8259), and readers that disagree read one document two ways. |
-| `__parse_with` | `fn __parse_with(source: String, duplicate_keys: i64) -> Result<json::Value, errors::Error>` | Internal: `json::parse(text, duplicate_keys: d)`, the policy as its index. |
 | `Serialize` | `trait Serialize` | Trait for converting a value to JSON. |
 | `Deserialize` | `trait Deserialize` | Trait for parsing a value from JSON. |
 | `encode` | `fn encode<T>(value: T, sort: bool = false) -> Result<String, errors::Error>` | Encodes a value as compact JSON text, answering `Result<String, errors::Error>`: a struct's members in declaration order under their serde keys, or by key with `sort: true` (`json::encode(v, sort: true)?`); a `json::Value` object's and a `Map`'s keys sorted. `json::encode::<T>(v)` names the type. |

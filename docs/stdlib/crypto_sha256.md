@@ -1,7 +1,5 @@
 # `std::crypto::sha256`
 
-Status: experimental
-
 SHA-256 hashing.
 
 ## Items

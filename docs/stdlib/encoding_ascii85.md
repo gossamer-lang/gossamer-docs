@@ -1,7 +1,5 @@
 # `std::encoding::ascii85`
 
-Status: experimental
-
 ASCII85 / base85 encode / decode.
 
 ## Items

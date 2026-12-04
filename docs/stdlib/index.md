@@ -91,7 +91,6 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::net::mail`](net_mail.md) | Email addresses (RFC 5322): parse a mailbox or an address list, and write one in the form a header carries. |
 | [`std::net::netip`](net_netip.md) | Typed IP-address parsing, classification, and addr:port helpers (Go's net/netip shape). |
 | [`std::net::url`](net_url.md) | Network URL parsing and component escaping; never use filesystem-path rules. |
-| [`std::option`](option.md) | Option combinators as data-first free functions for pipelines: map, filter, unwrap_or, and_then, etc. |
 | [`std::os`](os.md) | Operating-system identity. |
 | [`std::os::fd`](os_fd.md) | Waiting for a file descriptor (a handle on Windows) to be readable or writable without holding a scheduler worker. |
 | [`std::os::signal`](os_signal.md) | POSIX-style signal subscription (Go's os/signal shape). |
@@ -101,10 +100,8 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::pprof`](pprof.md) | Runtime profiles in the text format `go tool pprof` reads, plus a Chrome-trace scheduler capture. |
 | [`std::process`](process.md) | Process control and child processes. |
 | [`std::regex`](regex.md) | Compiled regular expressions (Rust `regex` crate syntax; no backreferences or look-around). |
-| [`std::result`](result.md) | Result combinators as data-first free functions for pipelines: map, map_err, unwrap_or_else, etc. |
 | [`std::runtime`](runtime.md) | Goroutine / scheduler introspection and tuning. |
 | [`std::slog`](slog.md) | Structured, levelled logging. |
-| [`std::sort`](sort.md) | Explicit stable ordering and sorted-sequence search, the deliberate counterpart to Vec's unstable inherent `sort`. |
 | [`std::strconv`](strconv.md) | Conversions between strings and primitive numeric types. |
 | [`std::strings`](strings.md) | String operations. |
 | [`std::sync`](sync.md) | Synchronisation primitives beyond channels. State goroutines share and change together lives in a `MutexCell`; `Mutex` guards code. See https://gossamer-lang.org/docs/stdlib/mutex_cell/. |

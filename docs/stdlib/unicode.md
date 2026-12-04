@@ -1,7 +1,5 @@
 # `std::unicode`
 
-Status: experimental
-
 Unicode general-category predicates, casing, normalization, and segmentation.
 
 ## Items

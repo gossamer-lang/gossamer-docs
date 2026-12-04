@@ -1,7 +1,5 @@
 # `std::compress::zstd`
 
-Status: experimental
-
 Zstandard encoder / decoder (RFC 8478; libzstd-vendored).
 
 ## Items

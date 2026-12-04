@@ -1,5 +1,7 @@
 # `lang::generics`
 
+Status: experimental
+
 Type and const parameters on functions, impls, structs, and enums. A const parameter is a value inside the item that declares it (`N as i64`, `[0; N]`), taken from an array argument's length, a turbofish, an array field or payload, or the type the context expects.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

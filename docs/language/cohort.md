@@ -1,5 +1,7 @@
 # `lang::cohort`
 
+Status: experimental
+
 Structured concurrency: `cohort { }` owns the goroutines `spawn`ed inside it, joins them on every exit path, and reports the first failure as its `Result`.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

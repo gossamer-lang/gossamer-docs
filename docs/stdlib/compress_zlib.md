@@ -1,7 +1,5 @@
 # `std::compress::zlib`
 
-Status: experimental
-
 zlib (RFC 1950) encoder / decoder.
 
 ## Items

@@ -1,5 +1,7 @@
 # `lang::closure`
 
+Status: experimental
+
 Lambda expression `|args| body`.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

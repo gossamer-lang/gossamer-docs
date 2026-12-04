@@ -1,5 +1,7 @@
 # `std::net::url`
 
+Status: experimental
+
 Network URL parsing and component escaping; never use filesystem-path rules.
 
 ## Items

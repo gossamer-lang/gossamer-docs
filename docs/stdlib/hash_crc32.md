@@ -1,7 +1,5 @@
 # `std::hash::crc32`
 
-Status: experimental
-
 CRC-32 (IEEE) checksums.
 
 ## Items

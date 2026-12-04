@@ -1,7 +1,5 @@
 # `std::hash::adler32`
 
-Status: experimental
-
 Adler-32 checksums.
 
 ## Items

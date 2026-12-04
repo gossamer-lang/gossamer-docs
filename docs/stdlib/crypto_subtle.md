@@ -1,7 +1,5 @@
 # `std::crypto::subtle`
 
-Status: experimental
-
 Constant-time comparison helpers.
 
 ## Items

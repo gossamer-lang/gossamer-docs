@@ -1,5 +1,7 @@
 # `lang::attribute`
 
+Status: experimental
+
 Built-in attributes (`#[cfg]`, `#[test]`, `#[bench]`, `#[derive]`).
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

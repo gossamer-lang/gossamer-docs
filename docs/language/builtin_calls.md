@@ -1,5 +1,7 @@
 # `lang::builtin_calls`
 
+Status: experimental
+
 The compiler-known call names, written without a sigil: the format family (print/println/eprint/eprintln/format/panic), the desugaring calls (matches/todo/unimplemented/unreachable/dbg), and codegen. The set is closed and there are no user-defined macros.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

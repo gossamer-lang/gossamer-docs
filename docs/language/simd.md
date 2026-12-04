@@ -1,5 +1,7 @@
 # `lang::simd`
 
+Status: experimental
+
 Fixed-width lane vectors: `Simd<T, N>` over `i8` through `u64`, `f32`, or `f64` and its `bool` form `Mask<N>`. Lane-wise arithmetic and bitwise operators, saturating and fused operations, lane comparisons, bitmasks, conversions, shuffles, `select`, reductions, gathers, and windows over a sequence, with the same bits on every tier (GT0089).
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

@@ -131,7 +131,7 @@ Gossamer:
 ```gos
 let len = name.map(|s: String| s.len())
 let display = name.unwrap_or("anonymous")
-let forced = strings::to_uppercase(name.unwrap())
+let forced = name.unwrap().to_uppercase()
 
 if let Some(n) = name {
     println("hello, {n}")

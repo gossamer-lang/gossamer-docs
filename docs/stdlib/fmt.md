@@ -1,7 +1,5 @@
 # `std::fmt`
 
-Status: experimental
-
 Formatted printing and string interpolation.
 
 ## Items

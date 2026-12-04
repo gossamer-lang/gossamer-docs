@@ -1,7 +1,5 @@
 # `std::crypto::sha3_256`
 
-Status: experimental
-
 SHA3-256 hashing (FIPS 202).
 
 ## Items

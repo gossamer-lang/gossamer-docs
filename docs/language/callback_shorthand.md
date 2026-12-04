@@ -1,5 +1,7 @@
 # `lang::callback_shorthand`
 
+Status: experimental
+
 A callback written without `|v|`: a std free function named in value position stands for the closure that calls it, as in `xs.map(math::abs)`.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

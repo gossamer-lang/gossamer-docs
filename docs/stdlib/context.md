@@ -1,7 +1,5 @@
 # `std::context`
 
-Status: experimental
-
 Request-scoped cancellation, deadlines, and timeouts.
 
 ## Items

@@ -1,7 +1,5 @@
 # `std::uuid`
 
-Status: experimental
-
 UUID v4 (random) and v7 (timestamp-ordered) generation, parse, and normalize.
 
 ## Items

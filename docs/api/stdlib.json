@@ -287,63 +287,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-bufio-read-lines-of",
-      "name": "std::bufio::read_lines_of",
-      "kind": "function",
-      "signature": "fn read_lines_of(path: String) -> Result<Vec<String>, io::Error>",
-      "description": "Reads every line of a file path into a Vec<String>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdbufio",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-bufio-read-to-string",
-      "name": "std::bufio::read_to_string",
-      "kind": "function",
-      "signature": "fn read_to_string(path: String) -> Result<String, io::Error>",
-      "description": "Reads an entire file path into a String.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdbufio",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-bufio-split-whitespace",
-      "name": "std::bufio::split_whitespace",
-      "kind": "function",
-      "signature": "fn split_whitespace(text: String) -> Vec<String>",
-      "description": "Splits a String on runs of whitespace.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdbufio",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-bytes-Buffer",
       "name": "std::bytes::Buffer",
       "kind": "type",
@@ -672,7 +615,7 @@
       "kind": "function",
       "signature": "fn compress(data: Vec<u8>, level: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot bzip2 compress at `level`, `1` (fastest) to `9` (best).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -691,7 +634,7 @@
       "kind": "function",
       "signature": "fn decompress(data: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot bzip2 decompress.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -710,7 +653,7 @@
       "kind": "function",
       "signature": "fn decompress_limited(data: Vec<u8>, max_bytes: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "`decompress(data)`, refusing output past `max_bytes`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -729,7 +672,7 @@
       "kind": "function",
       "signature": "fn compress(data: Vec<u8>, level: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot DEFLATE compress at `level`, `0` (store only) to `9` (best).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -748,7 +691,7 @@
       "kind": "function",
       "signature": "fn decompress(data: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot DEFLATE decompress.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -767,7 +710,7 @@
       "kind": "function",
       "signature": "fn decompress_limited(data: Vec<u8>, max_bytes: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "`decompress(data)`, refusing output past `max_bytes`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -786,7 +729,7 @@
       "kind": "function",
       "signature": "fn decode(data: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "Decompresses a gzip payload; concatenated members decode as one stream. Output is unbounded - use `decode_limited` for untrusted input.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -805,7 +748,7 @@
       "kind": "function",
       "signature": "fn decode_limited(data: Vec<u8>, max_bytes: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "`decode(data)`, refusing output past `max_bytes`: an archive bomb answers `Err` instead of exhausting memory.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -824,7 +767,7 @@
       "kind": "function",
       "signature": "fn encode(data: Vec<u8>, level: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "Compresses bytes at `level`, `0` (store only) to `9` (best); gzip(1) uses `6`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -843,7 +786,7 @@
       "kind": "function",
       "signature": "fn compress(data: Vec<u8>, level: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot zlib compress at `level`, `0` (store only) to `9` (best).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -862,7 +805,7 @@
       "kind": "function",
       "signature": "fn decompress(data: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot zlib decompress.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -881,7 +824,7 @@
       "kind": "function",
       "signature": "fn decompress_limited(data: Vec<u8>, max_bytes: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "`decompress(data)`, refusing output past `max_bytes`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -900,7 +843,7 @@
       "kind": "function",
       "signature": "fn decode(data: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot Zstandard decompress.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -919,7 +862,7 @@
       "kind": "function",
       "signature": "fn decode_limited(data: Vec<u8>, max_bytes: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "`decode(data)`, refusing output past `max_bytes`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -938,7 +881,7 @@
       "kind": "function",
       "signature": "fn encode(data: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot Zstandard compress at the default level (3).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -957,7 +900,7 @@
       "kind": "function",
       "signature": "fn encode_level(data: Vec<u8>, level: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "One-shot Zstandard compress at the supplied level (1 fastest -- 22 best).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -976,7 +919,7 @@
       "kind": "type",
       "signature": null,
       "description": "Cancellation-aware context handle.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -995,7 +938,7 @@
       "kind": "function",
       "signature": "fn aes_256_gcm_open(key: Vec<u8>, nonce: Vec<u8>, data: Vec<u8>, aad: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "AES-256-GCM open: decrypts and authenticates ciphertext.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1014,7 +957,7 @@
       "kind": "function",
       "signature": "fn aes_256_gcm_seal(key: Vec<u8>, nonce: Vec<u8>, data: Vec<u8>, aad: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "AES-256-GCM seal: encrypts plaintext with key, nonce, and AAD.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1033,7 +976,7 @@
       "kind": "function",
       "signature": "fn chacha20_poly1305_open(key: Vec<u8>, nonce: Vec<u8>, data: Vec<u8>, aad: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "ChaCha20-Poly1305 open.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1052,7 +995,7 @@
       "kind": "function",
       "signature": "fn chacha20_poly1305_seal(key: Vec<u8>, nonce: Vec<u8>, data: Vec<u8>, aad: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "ChaCha20-Poly1305 seal.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1071,7 +1014,7 @@
       "kind": "function",
       "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
       "description": "Returns the 32-byte BLAKE3 digest of an input.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1090,7 +1033,7 @@
       "kind": "function",
       "signature": "fn hex(data: Vec<u8>) -> String",
       "description": "Returns the digest as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1507,8 +1450,8 @@
       "name": "std::crypto::ed25519::keypair",
       "kind": "function",
       "signature": "fn keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>",
-      "description": "Generates a fresh Ed25519 keypair from the host CSPRNG.",
-      "lifecycle": "experimental",
+      "description": "Generates a fresh Ed25519 keypair from the host CSPRNG, answered as `(secret, public)`.",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1527,7 +1470,7 @@
       "kind": "function",
       "signature": "fn sign(secret: Vec<u8>, message: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "Signs a message with a 32-byte secret key.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1546,7 +1489,7 @@
       "kind": "function",
       "signature": "fn verify(public: Vec<u8>, message: Vec<u8>, signature: Vec<u8>) -> Result<(), errors::Error>",
       "description": "Verifies a 64-byte signature against a 32-byte public key.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1565,7 +1508,7 @@
       "kind": "function",
       "signature": "fn sha256_hex(key: Vec<u8>, message: Vec<u8>) -> String",
       "description": "HMAC-SHA-256 over a message, hex-encoded.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1584,7 +1527,7 @@
       "kind": "function",
       "signature": "fn sha256_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
       "description": "HMAC-SHA-256 over a message.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1603,7 +1546,7 @@
       "kind": "function",
       "signature": "fn sha384_hex(key: Vec<u8>, message: Vec<u8>) -> String",
       "description": "`sha384_hex(key, message) -> String`: the HMAC-SHA-384 as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1622,7 +1565,7 @@
       "kind": "function",
       "signature": "fn sha384_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
       "description": "`sha384_mac(key, message) -> Vec<u8>`: the 48-byte HMAC-SHA-384 of a message. Check a tag with `verify_sha384`, which compares in constant time, not with `==`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1641,7 +1584,7 @@
       "kind": "function",
       "signature": "fn sha3_256_hex(key: Vec<u8>, message: Vec<u8>) -> String",
       "description": "`sha3_256_hex(key, message) -> String`: the HMAC-SHA3-256 as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1660,7 +1603,7 @@
       "kind": "function",
       "signature": "fn sha3_256_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
       "description": "`sha3_256_mac(key, message) -> Vec<u8>`: the 32-byte HMAC-SHA3-256 of a message. Check a tag with `verify_sha3_256`, which compares in constant time, not with `==`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1679,7 +1622,7 @@
       "kind": "function",
       "signature": "fn sha3_512_hex(key: Vec<u8>, message: Vec<u8>) -> String",
       "description": "`sha3_512_hex(key, message) -> String`: the HMAC-SHA3-512 as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1698,7 +1641,7 @@
       "kind": "function",
       "signature": "fn sha3_512_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
       "description": "`sha3_512_mac(key, message) -> Vec<u8>`: the 64-byte HMAC-SHA3-512 of a message. Check a tag with `verify_sha3_512`, which compares in constant time, not with `==`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1717,7 +1660,7 @@
       "kind": "function",
       "signature": "fn sha512_hex(key: Vec<u8>, message: Vec<u8>) -> String",
       "description": "`sha512_hex(key, message) -> String`: the HMAC-SHA-512 as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1736,7 +1679,7 @@
       "kind": "function",
       "signature": "fn sha512_mac(key: Vec<u8>, message: Vec<u8>) -> Vec<u8>",
       "description": "`sha512_mac(key, message) -> Vec<u8>`: the 64-byte HMAC-SHA-512 of a message. Check a tag with `verify_sha512`, which compares in constant time, not with `==`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1755,7 +1698,7 @@
       "kind": "function",
       "signature": "fn verify_sha256(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
       "description": "`verify_sha256(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1774,7 +1717,7 @@
       "kind": "function",
       "signature": "fn verify_sha384(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
       "description": "`verify_sha384(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1793,7 +1736,7 @@
       "kind": "function",
       "signature": "fn verify_sha3_256(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
       "description": "`verify_sha3_256(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1812,7 +1755,7 @@
       "kind": "function",
       "signature": "fn verify_sha3_512(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
       "description": "`verify_sha3_512(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1831,7 +1774,7 @@
       "kind": "function",
       "signature": "fn verify_sha512(key: Vec<u8>, message: Vec<u8>, tag: Vec<u8>) -> bool",
       "description": "`verify_sha512(key, message, tag) -> bool`: whether `tag` is the HMAC of the message, compared in constant time so the comparison reveals nothing about a forged tag.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -1983,7 +1926,7 @@
       "kind": "function",
       "signature": "fn argon2id_hash(password: Vec<u8>) -> Result<String, errors::Error>",
       "description": "Argon2id PHC-format password hash.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2002,7 +1945,7 @@
       "kind": "function",
       "signature": "fn argon2id_verify(password: Vec<u8>, phc: String) -> Result<bool, errors::Error>",
       "description": "Verifies a password against an Argon2id PHC string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2021,7 +1964,7 @@
       "kind": "function",
       "signature": "fn hkdf_sha256(ikm: Vec<u8>, salt: Vec<u8>, info: Vec<u8>, length: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "HKDF-SHA256 (RFC 5869): `length` bytes derived from input key material, a salt, and context info; at most 8160 bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2040,7 +1983,7 @@
       "kind": "function",
       "signature": "fn hkdf_sha384(ikm: Vec<u8>, salt: Vec<u8>, info: Vec<u8>, length: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "`hkdf_sha384(ikm, salt, info, length) -> Result<Vec<u8>, errors::Error>`: `length` bytes of key material derived with HKDF-SHA384 (RFC 5869).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2059,7 +2002,7 @@
       "kind": "function",
       "signature": "fn hkdf_sha512(ikm: Vec<u8>, salt: Vec<u8>, info: Vec<u8>, length: i64) -> Result<Vec<u8>, errors::Error>",
       "description": "HKDF-SHA512 (RFC 5869); at most 16320 bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2078,7 +2021,7 @@
       "kind": "function",
       "signature": "fn pbkdf2_sha256(password: Vec<u8>, salt: Vec<u8>, iterations: i64, length: i64) -> Vec<u8>",
       "description": "PBKDF2-HMAC-SHA256 KDF.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2097,7 +2040,7 @@
       "kind": "function",
       "signature": "fn scrypt_interactive(password: Vec<u8>, salt: Vec<u8>) -> Result<Vec<u8>, errors::Error>",
       "description": "scrypt with the standard interactive parameters.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2477,7 +2420,7 @@
       "kind": "function",
       "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
       "description": "Returns the 32-byte digest of an input.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2496,7 +2439,7 @@
       "kind": "function",
       "signature": "fn hex(data: Vec<u8>) -> String",
       "description": "Returns the digest as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2515,7 +2458,7 @@
       "kind": "function",
       "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
       "description": "Returns the 48-byte SHA-384 digest of an input.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2534,7 +2477,7 @@
       "kind": "function",
       "signature": "fn hex(data: Vec<u8>) -> String",
       "description": "Returns the SHA-384 digest as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2553,7 +2496,7 @@
       "kind": "function",
       "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
       "description": "Returns the 32-byte SHA3-256 digest of an input.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2572,7 +2515,7 @@
       "kind": "function",
       "signature": "fn hex(data: Vec<u8>) -> String",
       "description": "Returns the SHA3-256 digest as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2591,7 +2534,7 @@
       "kind": "function",
       "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
       "description": "Returns the 64-byte SHA3-512 digest of an input.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2610,7 +2553,7 @@
       "kind": "function",
       "signature": "fn hex(data: Vec<u8>) -> String",
       "description": "Returns the SHA3-512 digest as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2629,7 +2572,7 @@
       "kind": "function",
       "signature": "fn digest(data: Vec<u8>) -> Vec<u8>",
       "description": "Returns the 64-byte digest of an input.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2648,7 +2591,7 @@
       "kind": "function",
       "signature": "fn hex(data: Vec<u8>) -> String",
       "description": "Returns the digest as lowercase hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2667,7 +2610,7 @@
       "kind": "function",
       "signature": "fn constant_time_eq(a: Vec<u8>, b: Vec<u8>) -> bool",
       "description": "Compares two byte slices without data-dependent branches.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -2951,7 +2894,7 @@
       "name": "std::database::sql::Conn",
       "kind": "type",
       "signature": null,
-      "description": "Open database connection. `prepare`, `execute`, `query`, `query_each`, `begin`, `begin_with`, `ping`, `execute_many`, `execute_ctx`, `query_ctx`, `interrupt`, `close` (closing sweeps any cursors still open on the connection).",
+      "description": "Open database connection. `prepare`, `execute`, `query`, `query_each`, `begin`, `begin_with`, `ping`, `set_busy_timeout`, `interrupt`, `copy_in`, `copy_out`, `listen`, `unlisten`, `poll_notification`, `last_insert_id`, `close` (closing sweeps any cursors still open on the connection). `last_insert_id` answers the row id the most recent execute on the connection assigned, through it or a statement or transaction on it, and `None` once an execute assigns none. `copy_*`, `listen`, `unlisten`, and `poll_notification` answer an error on a driver without them.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -2970,7 +2913,7 @@
       "name": "std::database::sql::Driver",
       "kind": "trait",
       "signature": null,
-      "description": "Host-side database driver contract. Rust bindings register implementations before the Gossamer program starts.",
+      "description": "A driver written in Gossamer. Associated types `Conn`, `Stmt`, and `Rows`; required `open`, `prepare`, `execute` (answers an `ExecResult`), `query`, `columns`, and `next_row`. `close`, `close_stmt`, `close_rows`, and `ping` default to doing nothing; `begin(&mut conn, IsolationLevel)`, `commit`, `rollback`, `set_busy_timeout`, `copy_in`, `copy_out`, `listen`, `unlisten`, and `poll_notification` default to an error saying the driver does not support them. A statement carries what it needs from its connection. Drivers written in Rust register through the runtime's own trait instead.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -2990,6 +2933,25 @@
       "kind": "type",
       "signature": null,
       "description": "Driver error. `Error::driver(driver, msg)` builds one; `Error::PoolExhausted` and `Error::Cancelled` are variants.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stddatabasesql",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-database-sql-ExecResult",
+      "name": "std::database::sql::ExecResult",
+      "kind": "type",
+      "signature": null,
+      "description": "What `Driver::execute` answers: `rows_affected`, and `last_insert_id` (`None` by default) for the row id the statement assigned.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3027,7 +2989,7 @@
       "name": "std::database::sql::Pool",
       "kind": "type",
       "signature": null,
-      "description": "Connection pool. `new`, `fill`, `get` (blocks up to `acquire_timeout`), `len`. Cheap to clone.",
+      "description": "Connection pool from `pool_open` / `pool_open_with`. `acquire` (blocks up to the acquire timeout), `live`, `idle`, `close_idle`. Cheap to clone.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3084,7 +3046,7 @@
       "name": "std::database::sql::Row",
       "kind": "type",
       "signature": null,
-      "description": "Current row inside a `Rows` walk; valid until the cursor advances or closes. Typed `get_i64`, `get_f64`, `get_bool`, `get_text`, `get_blob` plus `get_opt_*` and `is_null`.",
+      "description": "Current row inside a `Rows` walk; valid until the cursor advances or closes. Typed `get_i64`, `get_f64`, `get_bool`, `get_text`, `get_blob` plus `get_opt_*`, `is_null`, and `width` (its column count).",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3141,7 +3103,7 @@
       "name": "std::database::sql::Stmt",
       "kind": "type",
       "signature": null,
-      "description": "Prepared statement.",
+      "description": "Prepared statement. `execute`, `query`, `close`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3160,7 +3122,7 @@
       "name": "std::database::sql::Tx",
       "kind": "type",
       "signature": null,
-      "description": "Active transaction. `commit`, `rollback`, `savepoint`, `release_savepoint`, `rollback_to_savepoint`, `execute`.",
+      "description": "Active transaction. `commit`, `rollback`, `execute`, `execute_params`, `query`, `savepoint`, `release_savepoint`, `rollback_to_savepoint`, and `last_insert_id`, the connection's.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3254,8 +3216,8 @@
       "id": "std-database-sql-register-native",
       "name": "std::database::sql::register_native",
       "kind": "function",
-      "signature": "fn register_native(name: String, driver: database::sql::Driver) -> ()",
-      "description": "Registers a Gossamer-native driver under its canonical name. The driver must provide the SQL dispatch surface used by the runtime.",
+      "signature": "fn register_native<D: database::sql::Driver>(name: String, driver: D) -> ()",
+      "description": "`register_native(name, driver)` registers a value implementing `Driver` under `name`, which `open` then reaches. Its connections, statements, and result sets are kept apart, so a slow call on one does not hold up the others; an error a driver answers is reported as `sql: driver NAME: MESSAGE`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -3275,7 +3237,7 @@
       "kind": "function",
       "signature": "fn decode(text: String) -> Result<Vec<u8>, errors::Error>",
       "description": "ASCII85 string -> bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3294,7 +3256,7 @@
       "kind": "function",
       "signature": "fn encode(data: Vec<u8>) -> String",
       "description": "Bytes -> ASCII85 string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3313,7 +3275,7 @@
       "kind": "function",
       "signature": "fn decode(text: String) -> Result<Vec<u8>, errors::Error>",
       "description": "Base32 string -> bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3332,7 +3294,7 @@
       "kind": "function",
       "signature": "fn decode_hex(text: String) -> Result<Vec<u8>, errors::Error>",
       "description": "Decodes extended-hex base32 text into a String.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3351,7 +3313,7 @@
       "kind": "function",
       "signature": "fn decode_string(text: String) -> Result<String, errors::Error>",
       "description": "Decodes standard base32 text into a String.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3370,7 +3332,7 @@
       "kind": "function",
       "signature": "fn encode(data: Vec<u8>) -> String",
       "description": "Bytes -> base32 string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3389,7 +3351,7 @@
       "kind": "function",
       "signature": "fn encode_hex(data: Vec<u8>) -> String",
       "description": "Encodes a String as extended-hex base32 text.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3408,7 +3370,7 @@
       "kind": "function",
       "signature": "fn encode_string(text: String) -> String",
       "description": "Encodes a String as standard base32 text.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3427,7 +3389,7 @@
       "kind": "function",
       "signature": "fn decode(text: String) -> Result<Vec<u8>, errors::Error>",
       "description": "Decodes a base64 string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3446,7 +3408,7 @@
       "kind": "function",
       "signature": "fn encode(data: Vec<u8>) -> String",
       "description": "Encodes bytes to a base64 string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3465,7 +3427,7 @@
       "kind": "function",
       "signature": "fn get_u16_be(bytes: Vec<u8>) -> Result<i64, errors::Error>",
       "description": "Reads a big-endian u16.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3484,7 +3446,7 @@
       "kind": "function",
       "signature": "fn get_u16_be_at(bytes: Vec<u8>, offset: i64) -> Result<u16, errors::Error>",
       "description": "Reads a big-endian u16 at a byte offset of an existing buffer. An offset plus width past the end is an Err, never a zero-fill.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3503,7 +3465,7 @@
       "kind": "function",
       "signature": "fn get_u16_le(bytes: Vec<u8>) -> Result<i64, errors::Error>",
       "description": "Reads a little-endian u16.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3522,7 +3484,7 @@
       "kind": "function",
       "signature": "fn get_u16_le_at(bytes: Vec<u8>, offset: i64) -> Result<u16, errors::Error>",
       "description": "Reads a little-endian u16 at a byte offset of an existing buffer. An offset plus width past the end is an Err, never a zero-fill.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3541,7 +3503,7 @@
       "kind": "function",
       "signature": "fn get_u32_be(bytes: Vec<u8>) -> Result<i64, errors::Error>",
       "description": "Reads a big-endian u32.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3560,7 +3522,7 @@
       "kind": "function",
       "signature": "fn get_u32_be_at(bytes: Vec<u8>, offset: i64) -> Result<u32, errors::Error>",
       "description": "Reads a big-endian u32 at a byte offset of an existing buffer. An offset plus width past the end is an Err, never a zero-fill.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3579,7 +3541,7 @@
       "kind": "function",
       "signature": "fn get_u32_le(bytes: Vec<u8>) -> Result<i64, errors::Error>",
       "description": "Reads a little-endian u32.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3598,7 +3560,7 @@
       "kind": "function",
       "signature": "fn get_u32_le_at(bytes: Vec<u8>, offset: i64) -> Result<u32, errors::Error>",
       "description": "Reads a little-endian u32 at a byte offset of an existing buffer. An offset plus width past the end is an Err, never a zero-fill.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3617,7 +3579,7 @@
       "kind": "function",
       "signature": "fn get_u64_be(bytes: Vec<u8>) -> Result<i64, errors::Error>",
       "description": "Reads a big-endian u64.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3636,7 +3598,7 @@
       "kind": "function",
       "signature": "fn get_u64_be_at(bytes: Vec<u8>, offset: i64) -> Result<u64, errors::Error>",
       "description": "Reads a big-endian u64 at a byte offset of an existing buffer. An offset plus width past the end is an Err, never a zero-fill.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3655,7 +3617,7 @@
       "kind": "function",
       "signature": "fn get_u64_le(bytes: Vec<u8>) -> Result<i64, errors::Error>",
       "description": "Reads a little-endian u64.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3674,7 +3636,7 @@
       "kind": "function",
       "signature": "fn get_u64_le_at(bytes: Vec<u8>, offset: i64) -> Result<u64, errors::Error>",
       "description": "Reads a little-endian u64 at a byte offset of an existing buffer. An offset plus width past the end is an Err, never a zero-fill.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3693,7 +3655,7 @@
       "kind": "function",
       "signature": "fn get_u8(bytes: Vec<u8>) -> Result<i64, errors::Error>",
       "description": "Reads a single byte.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3712,7 +3674,7 @@
       "kind": "function",
       "signature": "fn put_u16_be(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Writes a big-endian u16.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3731,7 +3693,7 @@
       "kind": "function",
       "signature": "fn put_u16_be_at(buf: &mut Vec<u8>, offset: i64, value: u16) -> Result<(), errors::Error>",
       "description": "Writes a big-endian u16 at a byte offset, in place through the caller's buffer. An offset plus width past the end is an Err.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3750,7 +3712,7 @@
       "kind": "function",
       "signature": "fn put_u16_le(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Writes a little-endian u16.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3769,7 +3731,7 @@
       "kind": "function",
       "signature": "fn put_u16_le_at(buf: &mut Vec<u8>, offset: i64, value: u16) -> Result<(), errors::Error>",
       "description": "Writes a little-endian u16 at a byte offset, in place through the caller's buffer. An offset plus width past the end is an Err.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3788,7 +3750,7 @@
       "kind": "function",
       "signature": "fn put_u32_be(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Writes a big-endian u32.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3807,7 +3769,7 @@
       "kind": "function",
       "signature": "fn put_u32_be_at(buf: &mut Vec<u8>, offset: i64, value: u32) -> Result<(), errors::Error>",
       "description": "Writes a big-endian u32 at a byte offset, in place through the caller's buffer. An offset plus width past the end is an Err.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3826,7 +3788,7 @@
       "kind": "function",
       "signature": "fn put_u32_le(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Writes a little-endian u32.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3845,7 +3807,7 @@
       "kind": "function",
       "signature": "fn put_u32_le_at(buf: &mut Vec<u8>, offset: i64, value: u32) -> Result<(), errors::Error>",
       "description": "Writes a little-endian u32 at a byte offset, in place through the caller's buffer. An offset plus width past the end is an Err.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3864,7 +3826,7 @@
       "kind": "function",
       "signature": "fn put_u64_be(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Writes a big-endian u64.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3883,7 +3845,7 @@
       "kind": "function",
       "signature": "fn put_u64_be_at(buf: &mut Vec<u8>, offset: i64, value: u64) -> Result<(), errors::Error>",
       "description": "Writes a big-endian u64 at a byte offset, in place through the caller's buffer. An offset plus width past the end is an Err.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3902,7 +3864,7 @@
       "kind": "function",
       "signature": "fn put_u64_le(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Writes a little-endian u64.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3921,7 +3883,7 @@
       "kind": "function",
       "signature": "fn put_u64_le_at(buf: &mut Vec<u8>, offset: i64, value: u64) -> Result<(), errors::Error>",
       "description": "Writes a little-endian u64 at a byte offset, in place through the caller's buffer. An offset plus width past the end is an Err.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3940,7 +3902,7 @@
       "kind": "function",
       "signature": "fn put_u8(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Writes a single byte.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3959,7 +3921,7 @@
       "kind": "function",
       "signature": "fn put_uvarint(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Encodes an unsigned varint.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3978,7 +3940,7 @@
       "kind": "function",
       "signature": "fn put_varint(buf: Vec<u8>, value: i64) -> Vec<u8>",
       "description": "Encodes a signed varint (zigzag).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -3997,7 +3959,7 @@
       "kind": "function",
       "signature": "fn uvarint(bytes: Vec<u8>) -> Result<(i64, i64), errors::Error>",
       "description": "Decodes an unsigned varint.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -4016,7 +3978,7 @@
       "kind": "function",
       "signature": "fn varint(bytes: Vec<u8>) -> Result<(i64, i64), errors::Error>",
       "description": "Decodes a signed varint (zigzag).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -4092,7 +4054,7 @@
       "kind": "function",
       "signature": "fn decode(text: String) -> Result<Vec<u8>, errors::Error>",
       "description": "Decodes a hex string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -4111,7 +4073,7 @@
       "kind": "function",
       "signature": "fn encode(data: Vec<u8>) -> String",
       "description": "Encodes bytes to hex.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -4225,25 +4187,6 @@
       "kind": "type",
       "signature": null,
       "description": "Dynamically typed JSON value.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdencodingjson",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-encoding-json---parse-with",
-      "name": "std::encoding::json::__parse_with",
-      "kind": "function",
-      "signature": "fn __parse_with(source: String, duplicate_keys: i64) -> Result<json::Value, errors::Error>",
-      "description": "Internal: `json::parse(text, duplicate_keys: d)`, the policy as its index.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -4700,7 +4643,7 @@
       "kind": "type",
       "signature": null,
       "description": "A decoded PEM block with type label and DER bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -4719,7 +4662,7 @@
       "kind": "function",
       "signature": "fn decode(text: String) -> Result<pem::Block, errors::Error>",
       "description": "Decodes the first PEM block from a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -4738,7 +4681,7 @@
       "kind": "function",
       "signature": "fn decode_all(text: String) -> Result<Vec<pem::Block>, errors::Error>",
       "description": "Decodes all PEM blocks from a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -4757,7 +4700,7 @@
       "kind": "function",
       "signature": "fn encode(block: pem::Block) -> String",
       "description": "Encodes a Block as a PEM string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5056,25 +4999,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-encoding-yaml---parse-with",
-      "name": "std::encoding::yaml::__parse_with",
-      "kind": "function",
-      "signature": "fn __parse_with(source: String, duplicate_keys: i64) -> Result<json::Value, errors::Error>",
-      "description": "Internal: `yaml::parse(text, duplicate_keys: d)`, the policy as its index.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdencodingyaml",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-encoding-yaml-decode",
       "name": "std::encoding::yaml::decode",
       "kind": "function",
@@ -5270,7 +5194,7 @@
       "kind": "function",
       "signature": "fn args() -> Vec<String>",
       "description": "Returns the program's command-line arguments.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5289,7 +5213,7 @@
       "kind": "function",
       "signature": "fn current_dir() -> Result<String, io::Error>",
       "description": "Returns the current working directory.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5308,7 +5232,7 @@
       "kind": "function",
       "signature": "fn current_exe() -> Result<String, io::Error>",
       "description": "Returns the path of the running program's executable.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5327,7 +5251,7 @@
       "kind": "function",
       "signature": "fn home_dir() -> Option<String>",
       "description": "Returns the calling user's home directory if known.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5346,7 +5270,7 @@
       "kind": "function",
       "signature": "fn program_name() -> String",
       "description": "Returns the path used to invoke the program (argv[0]).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5365,7 +5289,7 @@
       "kind": "function",
       "signature": "fn set_current_dir(path: String) -> Result<(), io::Error>",
       "description": "Changes the current working directory.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5384,7 +5308,7 @@
       "kind": "function",
       "signature": "fn set_var(name: String, value: String) -> ()",
       "description": "Sets an environment variable in the current process.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5403,7 +5327,7 @@
       "kind": "function",
       "signature": "fn temp_dir() -> String",
       "description": "Returns the system's temporary directory.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5422,7 +5346,7 @@
       "kind": "function",
       "signature": "fn unset_var(name: String) -> ()",
       "description": "Removes an environment variable from the current process.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5441,7 +5365,7 @@
       "kind": "function",
       "signature": "fn var(name: String) -> Option<String>",
       "description": "Returns the value of an environment variable.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5460,7 +5384,7 @@
       "kind": "function",
       "signature": "fn vars() -> Map<String, String>",
       "description": "vars() -> Map<String, String>. Every environment variable this process has, as a snapshot.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5479,7 +5403,7 @@
       "kind": "type",
       "signature": null,
       "description": "Error value carrying a message, an optional cause, and structured diagnostic fields. Methods: `message() -> String` (top message only), `cause() -> Option<Error>`, `chain() -> Vec<Error>` (self then every ancestor cause), `is(needle) -> bool`, `with_field(key, value) -> Error` (an immutable copy carrying one more field; re-setting a key replaces its value), `field(key) -> Option<String>`, `fields() -> Vec<(String, String)>` in insertion order. `{}` renders the colon-joined chain. Example: `let e = errors::new(\"query failed\").with_field(\"sqlstate\", \"23505\")`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5498,7 +5422,7 @@
       "kind": "function",
       "signature": "fn is(error: errors::Error, needle: T) -> bool",
       "description": "`is(error, needle) -> bool` - true when `needle` matches `error` or any link of its cause chain. Prefer a sentinel error VALUE, which matches by identity so two errors sharing a message stay distinct: `let NOT_FOUND = errors::new(\"not found\")`, then `errors::is(err, NOT_FOUND)`. A String `needle` falls back to a message substring test.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5517,7 +5441,7 @@
       "kind": "function",
       "signature": "fn join(errors: Vec<errors::Error>) -> Option<errors::Error>",
       "description": "Joins a list of errors into one; messages are joined with \"; \" (None for an empty list).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5536,7 +5460,7 @@
       "kind": "function",
       "signature": "fn new(message: String) -> errors::Error",
       "description": "Constructs a fresh error from a message.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5555,7 +5479,7 @@
       "kind": "function",
       "signature": "fn newf(format: String, args: Vec<String>) -> errors::Error",
       "description": "Constructs a fresh error from a format template, e.g. `newf(\"status {}\", code)`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -5574,7 +5498,7 @@
       "kind": "function",
       "signature": "fn wrap(error: errors::Error, context: String) -> errors::Error",
       "description": "Wraps a cause with a higher-level message.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -6676,7 +6600,7 @@
       "kind": "trait",
       "signature": null,
       "description": "How a value renders through `{:?}`. The rendering is synthesized; `impl Debug for T { fn fmt(&self) -> String }` overrides it.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -6695,7 +6619,7 @@
       "kind": "trait",
       "signature": null,
       "description": "How a value renders through `{}`. The rendering is synthesized; `impl Display for T { fn fmt(&self) -> String }` overrides it, and `x.to_string()` reaches the same rendering.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -6714,7 +6638,7 @@
       "kind": "builtin",
       "signature": null,
       "description": "Prints to stderr without a trailing newline.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -6733,7 +6657,7 @@
       "kind": "builtin",
       "signature": null,
       "description": "Prints to stderr followed by a newline.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -6752,7 +6676,7 @@
       "kind": "builtin",
       "signature": null,
       "description": "Formats arguments into an owned `String`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -6771,7 +6695,7 @@
       "kind": "builtin",
       "signature": null,
       "description": "Prints to stdout without a trailing newline.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -6790,7 +6714,7 @@
       "kind": "builtin",
       "signature": null,
       "description": "Prints to stdout followed by a newline.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7683,7 +7607,7 @@
       "kind": "function",
       "signature": "fn checksum(data: Vec<u8>) -> u32",
       "description": "Adler-32 checksum of a byte slice.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7702,7 +7626,7 @@
       "kind": "function",
       "signature": "fn checksum_string(text: String) -> u32",
       "description": "Adler-32 checksum of a String.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7721,7 +7645,7 @@
       "kind": "function",
       "signature": "fn update(seed: u32, data: Vec<u8>) -> u32",
       "description": "Continues an Adler-32 from a running value over more bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7740,7 +7664,7 @@
       "kind": "function",
       "signature": "fn checksum(data: Vec<u8>) -> u32",
       "description": "CRC-32 checksum of a byte slice.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7759,7 +7683,7 @@
       "kind": "function",
       "signature": "fn checksum_string(text: String) -> u32",
       "description": "CRC-32 checksum of a String.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7778,7 +7702,7 @@
       "kind": "function",
       "signature": "fn update(seed: u32, data: Vec<u8>) -> u32",
       "description": "Continues a CRC-32 from a running value over more bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7797,7 +7721,7 @@
       "kind": "function",
       "signature": "fn update_window(seed: u32, data: Vec<u8>, start: i64, end: i64) -> u32",
       "description": "Continues a CRC-32 over `data[start..end]`, checking a record where it lies rather than copying the window out first.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7816,7 +7740,7 @@
       "kind": "function",
       "signature": "fn checksum(data: Vec<u8>) -> u32",
       "description": "CRC-32C checksum of a byte slice.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7835,7 +7759,7 @@
       "kind": "function",
       "signature": "fn checksum_string(text: String) -> u32",
       "description": "CRC-32C checksum of a String.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7854,7 +7778,7 @@
       "kind": "function",
       "signature": "fn update(seed: u32, data: Vec<u8>) -> u32",
       "description": "Continues a CRC-32C from a running value over more bytes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7873,7 +7797,7 @@
       "kind": "function",
       "signature": "fn update_window(seed: u32, data: Vec<u8>, start: i64, end: i64) -> u32",
       "description": "Continues a CRC-32C over `data[start..end]`, checking a record where it lies rather than copying the window out first.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7892,7 +7816,7 @@
       "kind": "function",
       "signature": "fn hash32(data: Vec<u8>) -> u32",
       "description": "32-bit FNV-1a of a byte slice.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7911,7 +7835,7 @@
       "kind": "function",
       "signature": "fn hash64(data: Vec<u8>) -> u64",
       "description": "64-bit FNV-1a of a byte slice.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -7930,7 +7854,7 @@
       "kind": "function",
       "signature": "fn hash_string(text: String) -> u64",
       "description": "64-bit FNV-1a of a String.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -8348,25 +8272,6 @@
       "kind": "type",
       "signature": null,
       "description": "HTTP/2 trailing HEADERS (alias for Headers) - used by `ResponseWriter::write_trailers` and `Request::trailers`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http---serve-tls-live",
-      "name": "std::http::__serve_tls_live",
-      "kind": "function",
-      "signature": "fn __serve_tls_live(addr: String, config_id: i64, handler: http::Handler) -> Result<(), errors::Error>",
-      "description": "Internal: `serve_tls_config(addr, config, handler)` with the configuration's registry id.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -10243,63 +10148,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-io-BufReader",
-      "name": "std::io::BufReader",
-      "kind": "type",
-      "signature": null,
-      "description": "Buffered wrapper around any `Reader`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdio",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-io-BufWriter",
-      "name": "std::io::BufWriter",
-      "kind": "type",
-      "signature": null,
-      "description": "Buffered wrapper around any `Writer`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdio",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-io-Copy",
-      "name": "std::io::Copy",
-      "kind": "function",
-      "signature": "fn Copy(dst: io::Writer, src: io::Reader) -> Result<i64, io::Error>",
-      "description": "Copies all bytes from src to dst; returns the byte count.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdio",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-io-Error",
       "name": "std::io::Error",
       "kind": "type",
@@ -10324,25 +10172,6 @@
       "kind": "type",
       "signature": null,
       "description": "An in-memory reader or writer made by the functions below. Copies of a stream name the same stream, and adapters built on it keep it alive; it is freed with the last of them.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdio",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-io-ReadAll",
-      "name": "std::io::ReadAll",
-      "kind": "function",
-      "signature": "fn ReadAll(reader: io::Reader) -> Result<String, io::Error>",
-      "description": "Drains a reader to a String. Mirrors Go's io.ReadAll.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -10471,6 +10300,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-io-copy",
+      "name": "std::io::copy",
+      "kind": "function",
+      "signature": "fn copy(dst: io::Writer, src: io::Reader) -> i64",
+      "description": "Copies every byte of `src` into `dst` and answers the byte count.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdio",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-io-copy-n",
       "name": "std::io::copy_n",
       "kind": "function",
@@ -10552,6 +10400,25 @@
       "kind": "function",
       "signature": "fn pipe() -> (io::MemoryStream, io::MemoryStream)",
       "description": "`pipe() -> (io::MemoryStream, io::MemoryStream)` - a connected `(reader, writer)` pair sharing one in-memory buffer. Reads return the bytes written so far and never block; `io::close_writer` marks the writer done. Example: `let r, w = io::pipe()`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdio",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-io-read-all",
+      "name": "std::io::read_all",
+      "kind": "function",
+      "signature": "fn read_all(reader: io::Reader) -> Result<String, io::Error>",
+      "description": "Drains a reader to a `String`, answering the I/O error that stopped it.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -12219,63 +12086,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-math-big-int-abs",
-      "name": "std::math::big::int_abs",
-      "kind": "function",
-      "signature": "fn int_abs(value: big::Int) -> big::Int",
-      "description": "Absolute value of an Int.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-add",
-      "name": "std::math::big::int_add",
-      "kind": "function",
-      "signature": "fn int_add(a: big::Int, b: big::Int) -> big::Int",
-      "description": "Sum of two Ints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-cmp",
-      "name": "std::math::big::int_cmp",
-      "kind": "function",
-      "signature": "fn int_cmp(a: big::Int, b: big::Int) -> i64",
-      "description": "Three-way comparison of two Ints (-1, 0, 1).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-math-big-int-div",
       "name": "std::math::big::int_div",
       "kind": "function",
@@ -12333,277 +12143,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-math-big-int-gcd",
-      "name": "std::math::big::int_gcd",
-      "kind": "function",
-      "signature": "fn int_gcd(a: big::Int, b: big::Int) -> big::Int",
-      "description": "Greatest common divisor of two Ints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-is-negative",
-      "name": "std::math::big::int_is_negative",
-      "kind": "function",
-      "signature": "fn int_is_negative(value: big::Int) -> bool",
-      "description": "Reports whether the Int is less than zero.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-is-positive",
-      "name": "std::math::big::int_is_positive",
-      "kind": "function",
-      "signature": "fn int_is_positive(value: big::Int) -> bool",
-      "description": "Reports whether the Int is greater than zero.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-is-zero",
-      "name": "std::math::big::int_is_zero",
-      "kind": "function",
-      "signature": "fn int_is_zero(value: big::Int) -> bool",
-      "description": "Reports whether the Int is zero.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-lcm",
-      "name": "std::math::big::int_lcm",
-      "kind": "function",
-      "signature": "fn int_lcm(a: big::Int, b: big::Int) -> big::Int",
-      "description": "Least common multiple of two Ints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-mul",
-      "name": "std::math::big::int_mul",
-      "kind": "function",
-      "signature": "fn int_mul(a: big::Int, b: big::Int) -> big::Int",
-      "description": "Product of two Ints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-neg",
-      "name": "std::math::big::int_neg",
-      "kind": "function",
-      "signature": "fn int_neg(value: big::Int) -> big::Int",
-      "description": "Negation of an Int.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-pow",
-      "name": "std::math::big::int_pow",
-      "kind": "function",
-      "signature": "fn int_pow(value: big::Int, exp: i64) -> big::Int",
-      "description": "Int raised to a non-negative power.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-math-big-int-rem",
       "name": "std::math::big::int_rem",
       "kind": "function",
       "signature": "fn int_rem(a: big::Int, b: big::Int) -> Result<big::Int, errors::Error>",
       "description": "Remainder of two Ints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-sub",
-      "name": "std::math::big::int_sub",
-      "kind": "function",
-      "signature": "fn int_sub(a: big::Int, b: big::Int) -> big::Int",
-      "description": "Difference of two Ints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-to-hex",
-      "name": "std::math::big::int_to_hex",
-      "kind": "function",
-      "signature": "fn int_to_hex(value: big::Int) -> String",
-      "description": "Hexadecimal string form of an Int.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-to-i64",
-      "name": "std::math::big::int_to_i64",
-      "kind": "function",
-      "signature": "fn int_to_i64(value: big::Int) -> Option<i64>",
-      "description": "Narrows an Int to i64 where it fits.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-int-to-str",
-      "name": "std::math::big::int_to_str",
-      "kind": "function",
-      "signature": "fn int_to_str(value: big::Int) -> String",
-      "description": "Decimal string form of an Int.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-add",
-      "name": "std::math::big::uint_add",
-      "kind": "function",
-      "signature": "fn uint_add(a: big::Uint, b: big::Uint) -> big::Uint",
-      "description": "Sum of two Uints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-bit-len",
-      "name": "std::math::big::uint_bit_len",
-      "kind": "function",
-      "signature": "fn uint_bit_len(value: big::Uint) -> i64",
-      "description": "Number of significant bits in a Uint.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -12656,183 +12200,12 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-math-big-uint-is-zero",
-      "name": "std::math::big::uint_is_zero",
-      "kind": "function",
-      "signature": "fn uint_is_zero(value: big::Uint) -> bool",
-      "description": "Reports whether the Uint is zero.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-mul",
-      "name": "std::math::big::uint_mul",
-      "kind": "function",
-      "signature": "fn uint_mul(a: big::Uint, b: big::Uint) -> big::Uint",
-      "description": "Product of two Uints.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-pow",
-      "name": "std::math::big::uint_pow",
-      "kind": "function",
-      "signature": "fn uint_pow(value: big::Uint, exp: i64) -> big::Uint",
-      "description": "Uint raised to a non-negative power.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-pow-mod",
-      "name": "std::math::big::uint_pow_mod",
-      "kind": "function",
-      "signature": "fn uint_pow_mod(value: big::Uint, exp: big::Uint, modulus: big::Uint) -> big::Uint",
-      "description": "Modular exponentiation of a Uint.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-to-hex",
-      "name": "std::math::big::uint_to_hex",
-      "kind": "function",
-      "signature": "fn uint_to_hex(value: big::Uint) -> String",
-      "description": "Hexadecimal string form of a Uint.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-to-str",
-      "name": "std::math::big::uint_to_str",
-      "kind": "function",
-      "signature": "fn uint_to_str(value: big::Uint) -> String",
-      "description": "Decimal string form of a Uint.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-big-uint-to-u64",
-      "name": "std::math::big::uint_to_u64",
-      "kind": "function",
-      "signature": "fn uint_to_u64(value: big::Uint) -> Option<u64>",
-      "description": "Narrows a Uint to u64 where it fits.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbig",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-math-bits-add",
       "name": "std::math::bits::add",
       "kind": "function",
       "signature": "fn add(x: u64, y: u64, carry: u64) -> (u64, u64)",
       "description": "x + y + carry; returns (sum, carry_out).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbits",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-bits-count-ones",
-      "name": "std::math::bits::count_ones",
-      "kind": "function",
-      "signature": "fn count_ones(x: u64) -> i64",
-      "description": "Number of set bits (popcount).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbits",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-bits-count-zeros",
-      "name": "std::math::bits::count_zeros",
-      "kind": "function",
-      "signature": "fn count_zeros(x: u64) -> i64",
-      "description": "Number of clear bits.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -12851,26 +12224,7 @@
       "kind": "function",
       "signature": "fn div(hi: u64, lo: u64, y: u64) -> (u64, u64)",
       "description": "128-bit dividend / 64-bit divisor; returns (quotient, remainder).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbits",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-bits-leading-zeros",
-      "name": "std::math::bits::leading_zeros",
-      "kind": "function",
-      "signature": "fn leading_zeros(x: u64) -> i64",
-      "description": "Leading zero bit count.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -12889,7 +12243,7 @@
       "kind": "function",
       "signature": "fn len(x: u64) -> i64",
       "description": "Minimum bits required to represent x.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -12908,7 +12262,7 @@
       "kind": "function",
       "signature": "fn mul(x: u64, y: u64) -> (u64, u64)",
       "description": "Full 128-bit product; returns (hi, lo).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -12927,7 +12281,7 @@
       "kind": "function",
       "signature": "fn reverse_bits(x: u64) -> i64",
       "description": "Reverses bit order of x.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -12946,7 +12300,7 @@
       "kind": "function",
       "signature": "fn reverse_bytes(x: u64) -> i64",
       "description": "Reverses byte order of x.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -12965,7 +12319,7 @@
       "kind": "function",
       "signature": "fn rotate_left(x: u64, n: i64) -> u64",
       "description": "Rotates x left by n bits.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -12984,7 +12338,7 @@
       "kind": "function",
       "signature": "fn rotate_right(x: u64, n: i64) -> u64",
       "description": "Rotates x right by n bits.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -13003,26 +12357,7 @@
       "kind": "function",
       "signature": "fn sub(x: u64, y: u64, borrow: u64) -> (u64, u64)",
       "description": "x - y - borrow; returns (diff, borrow_out).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmathbits",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-math-bits-trailing-zeros",
-      "name": "std::math::bits::trailing_zeros",
-      "kind": "function",
-      "signature": "fn trailing_zeros(x: u64) -> i64",
-      "description": "Trailing zero bit count.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -15145,386 +14480,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-option-and-then",
-      "name": "std::option::and_then",
-      "kind": "function",
-      "signature": "fn and_then<T, U>(value: Option<T>, f: Fn(T) -> Option<U>) -> Option<U>",
-      "description": "Chains a fallible step: Some(v) -> f(v), None stays None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-expect",
-      "name": "std::option::expect",
-      "kind": "function",
-      "signature": "fn expect<T>(value: Option<T>, message: String) -> T",
-      "description": "Returns the payload, panicking with the message when the value is None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-filter",
-      "name": "std::option::filter",
-      "kind": "function",
-      "signature": "fn filter<T>(value: Option<T>, predicate: Fn(T) -> bool) -> Option<T>",
-      "description": "Keeps Some(v) only when the predicate holds.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-flatten",
-      "name": "std::option::flatten",
-      "kind": "function",
-      "signature": "fn flatten<T>(value: Option<Option<T>>) -> Option<T>",
-      "description": "Collapses Option<Option<T>> one level.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-is-none",
-      "name": "std::option::is_none",
-      "kind": "function",
-      "signature": "fn is_none<T>(value: Option<T>) -> bool",
-      "description": "True for None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-is-none-or",
-      "name": "std::option::is_none_or",
-      "kind": "function",
-      "signature": "fn is_none_or<T>(value: Option<T>, f: Fn(T) -> bool) -> bool",
-      "description": "Whether the option is None or its payload passes the predicate.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-is-some",
-      "name": "std::option::is_some",
-      "kind": "function",
-      "signature": "fn is_some<T>(value: Option<T>) -> bool",
-      "description": "True for Some.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-is-some-and",
-      "name": "std::option::is_some_and",
-      "kind": "function",
-      "signature": "fn is_some_and<T>(value: Option<T>, f: Fn(T) -> bool) -> bool",
-      "description": "Whether the option is Some and its payload passes the predicate.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-iter",
-      "name": "std::option::iter",
-      "kind": "function",
-      "signature": "fn iter<T>(value: Option<T>) -> Vec<T>",
-      "description": "Zero-or-one element sequence view.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-map",
-      "name": "std::option::map",
-      "kind": "function",
-      "signature": "fn map<T, U>(value: Option<T>, f: Fn(T) -> U) -> Option<U>",
-      "description": "Transforms the Some payload, None stays None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-map-or",
-      "name": "std::option::map_or",
-      "kind": "function",
-      "signature": "fn map_or<T, U>(value: Option<T>, default: U, f: Fn(T) -> U) -> U",
-      "description": "The payload mapped by f, or the default for None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-map-or-else",
-      "name": "std::option::map_or_else",
-      "kind": "function",
-      "signature": "fn map_or_else<T, U>(value: Option<T>, default: Fn() -> U, f: Fn(T) -> U) -> U",
-      "description": "The payload mapped by f, or the default built by a callback for None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-ok-or",
-      "name": "std::option::ok_or",
-      "kind": "function",
-      "signature": "fn ok_or<T, E>(value: Option<T>, err: E) -> Result<T, E>",
-      "description": "Converts Some to Ok, or None to Err with the provided error.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-ok-or-else",
-      "name": "std::option::ok_or_else",
-      "kind": "function",
-      "signature": "fn ok_or_else<T, E>(value: Option<T>, err: Fn() -> E) -> Result<T, E>",
-      "description": "Converts Some to Ok, or None to Err from a fallback closure.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-or",
-      "name": "std::option::or",
-      "kind": "function",
-      "signature": "fn or<T>(value: Option<T>, fallback: Option<T>) -> Option<T>",
-      "description": "First Some of self and the alternative.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-or-else",
-      "name": "std::option::or_else",
-      "kind": "function",
-      "signature": "fn or_else<T>(value: Option<T>, fallback: Fn() -> Option<T>) -> Option<T>",
-      "description": "First Some of self and a lazily built alternative.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-unwrap",
-      "name": "std::option::unwrap",
-      "kind": "function",
-      "signature": "fn unwrap<T>(value: Option<T>) -> T",
-      "description": "Returns the payload, panicking when the value is None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-unwrap-or",
-      "name": "std::option::unwrap_or",
-      "kind": "function",
-      "signature": "fn unwrap_or<T>(value: Option<T>, fallback: T) -> T",
-      "description": "Unwraps with a fallback value for None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-unwrap-or-else",
-      "name": "std::option::unwrap_or_else",
-      "kind": "function",
-      "signature": "fn unwrap_or_else<T>(value: Option<T>, fallback: Fn() -> T) -> T",
-      "description": "Unwraps with a lazily computed fallback for None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-option-zip",
-      "name": "std::option::zip",
-      "kind": "function",
-      "signature": "fn zip<T, U>(value: Option<T>, other: Option<U>) -> Option<(T, U)>",
-      "description": "Pairs two Somes into Some((a, b)).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdoption",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-os-arch",
       "name": "std::os::arch",
       "kind": "function",
@@ -16081,7 +15036,7 @@
       "kind": "function",
       "signature": "fn components(path: String) -> Vec<String>",
       "description": "Returns Rust-like lexical path components.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16100,7 +15055,7 @@
       "kind": "function",
       "signature": "fn extension(path: String) -> Option<String>",
       "description": "Dotted extension as an Option.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16119,7 +15074,7 @@
       "kind": "function",
       "signature": "fn file_name(path: String) -> Option<String>",
       "description": "Final path component, or None.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16138,7 +15093,7 @@
       "kind": "function",
       "signature": "fn file_stem(path: String) -> Option<String>",
       "description": "File name without its extension.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16157,7 +15112,7 @@
       "kind": "function",
       "signature": "fn glob(pattern: String) -> Result<Vec<String>, errors::Error>",
       "description": "`glob(pattern) -> Result<Vec<String>, errors::Error>` - filesystem paths matching a shell glob, sorted so every tier reports the same order. Supports `*`, `?`, `[abc]`, and `**` (this directory and every descendant). Relative patterns resolve against the working directory. Example: `let found = path::glob(\"src/**/*.gos\")?`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16176,7 +15131,7 @@
       "kind": "function",
       "signature": "fn is_absolute(path: String) -> bool",
       "description": "Reports whether the path begins with a root: `/`, a drive (`C:/`), or a UNC share (`//host/share`).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16195,7 +15150,7 @@
       "kind": "function",
       "signature": "fn join(base: String, segment: String) -> String",
       "description": "Joins two path fragments with `/`; an absolute second fragment replaces the first.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16214,7 +15169,7 @@
       "kind": "function",
       "signature": "fn matches(pattern: String, name: String) -> bool",
       "description": "`matches(pattern, name) -> bool` - Go `filepath.Match` shell-glob test over a single path segment: `*` and `?` never cross a `/`, `[abc]` is a character class. Spelled `matches` because `match` is a keyword. Example: `path::matches(\"*.gos\", \"main.gos\")` is true, `path::matches(\"a*c\", \"a/c\")` is false.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16233,7 +15188,7 @@
       "kind": "function",
       "signature": "fn normalize(path: String) -> String",
       "description": "Lexically normalizes the path.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16252,7 +15207,7 @@
       "kind": "function",
       "signature": "fn parent(path: String) -> Option<String>",
       "description": "Parent directory, or None at the root.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16271,7 +15226,7 @@
       "kind": "function",
       "signature": "fn prefixes(path: String) -> Vec<String>",
       "description": "Returns cumulative Rust-like lexical path prefixes.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16290,7 +15245,7 @@
       "kind": "function",
       "signature": "fn split(path: String) -> (String, String)",
       "description": "Returns (dir, file) for the supplied path.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16309,7 +15264,7 @@
       "kind": "function",
       "signature": "fn starts_with(path: String, prefix: String) -> bool",
       "description": "Reports whether the path begins with a prefix component-wise.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16328,7 +15283,7 @@
       "kind": "function",
       "signature": "fn unique_prefixes(text: String) -> Vec<String>",
       "description": "Returns sorted unique prefixes for newline-delimited paths.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16347,7 +15302,7 @@
       "kind": "function",
       "signature": "fn walk(path: String, visit: Fn(fs::DirInfo) -> Result<(), io::Error>) -> Result<(), io::Error>",
       "description": "Recursively visits every descendant entry under a directory, the path-module spelling of fs::walk_dir.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16841,7 +15796,7 @@
       "kind": "type",
       "signature": null,
       "description": "Compiled pattern handle returned by `compile` and `new`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16860,7 +15815,7 @@
       "kind": "function",
       "signature": "fn captures(pattern: regex::Pattern, text: String) -> Option<Vec<Option<String>>>",
       "description": "Returns capture groups for the first match; index 0 is the full match.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16879,7 +15834,7 @@
       "kind": "function",
       "signature": "fn captures_all(pattern: regex::Pattern, text: String) -> Vec<Vec<Option<String>>>",
       "description": "Returns capture groups for every match in the text.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16898,7 +15853,7 @@
       "kind": "function",
       "signature": "fn compile(pattern: String) -> regex::Pattern",
       "description": "Compiles a literal pattern, checked while the program is built, into a `Pattern`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16917,7 +15872,7 @@
       "kind": "function",
       "signature": "fn count(pattern: regex::Pattern, text: String) -> i64",
       "description": "Counts the non-overlapping matches without building them.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16936,7 +15891,7 @@
       "kind": "function",
       "signature": "fn find(pattern: regex::Pattern, text: String) -> Option<(i64, i64, String)>",
       "description": "Returns the first match as `(start, end, text)`, or `None`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16955,7 +15910,7 @@
       "kind": "function",
       "signature": "fn find_all(pattern: regex::Pattern, text: String) -> Vec<(i64, i64, String)>",
       "description": "Returns every non-overlapping match as `(start, end, text)`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16974,7 +15929,7 @@
       "kind": "function",
       "signature": "fn is_match(pattern: regex::Pattern, text: String) -> bool",
       "description": "Returns whether the pattern matches anywhere in the text.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -16993,7 +15948,7 @@
       "kind": "function",
       "signature": "fn new(pattern: String) -> Result<regex::Pattern, errors::Error>",
       "description": "Compiles a pattern built at run time into a `Pattern`, or an `Err` with the reason.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -17012,7 +15967,7 @@
       "kind": "function",
       "signature": "fn replace(pattern: regex::Pattern, text: String, replacement: String) -> String",
       "description": "Replaces the first match with the given replacement (supports `$N`).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -17031,7 +15986,7 @@
       "kind": "function",
       "signature": "fn replace_all(pattern: regex::Pattern, text: String, replacement: String) -> String",
       "description": "Replaces every non-overlapping match.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -17050,7 +16005,7 @@
       "kind": "function",
       "signature": "fn split(pattern: regex::Pattern, text: String) -> Vec<String>",
       "description": "Splits the text on every pattern match.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -17060,272 +16015,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdregex",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-and-then",
-      "name": "std::result::and_then",
-      "kind": "function",
-      "signature": "fn and_then<T, E, U>(value: Result<T, E>, f: Fn(T) -> Result<U, E>) -> Result<U, E>",
-      "description": "Chains a fallible step on the Ok payload.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-err",
-      "name": "std::result::err",
-      "kind": "function",
-      "signature": "fn err<T, E>(value: Result<T, E>) -> Option<E>",
-      "description": "Err payload as an Option.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-is-err",
-      "name": "std::result::is_err",
-      "kind": "function",
-      "signature": "fn is_err<T, E>(value: Result<T, E>) -> bool",
-      "description": "True for Err.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-is-err-and",
-      "name": "std::result::is_err_and",
-      "kind": "function",
-      "signature": "fn is_err_and<T, E>(value: Result<T, E>, f: Fn(E) -> bool) -> bool",
-      "description": "Whether the result is Err and its error passes the predicate.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-is-ok",
-      "name": "std::result::is_ok",
-      "kind": "function",
-      "signature": "fn is_ok<T, E>(value: Result<T, E>) -> bool",
-      "description": "True for Ok.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-is-ok-and",
-      "name": "std::result::is_ok_and",
-      "kind": "function",
-      "signature": "fn is_ok_and<T, E>(value: Result<T, E>, f: Fn(T) -> bool) -> bool",
-      "description": "Whether the result is Ok and its value passes the predicate.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-map",
-      "name": "std::result::map",
-      "kind": "function",
-      "signature": "fn map<T, E, U>(value: Result<T, E>, f: Fn(T) -> U) -> Result<U, E>",
-      "description": "Transforms the Ok payload, Err passes through.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-map-err",
-      "name": "std::result::map_err",
-      "kind": "function",
-      "signature": "fn map_err<T, E, F>(value: Result<T, E>, f: Fn(E) -> F) -> Result<T, F>",
-      "description": "Transforms the Err payload, Ok passes through.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-map-or",
-      "name": "std::result::map_or",
-      "kind": "function",
-      "signature": "fn map_or<T, E, U>(value: Result<T, E>, default: U, f: Fn(T) -> U) -> U",
-      "description": "The Ok value mapped by f, or the default for Err.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-map-or-else",
-      "name": "std::result::map_or_else",
-      "kind": "function",
-      "signature": "fn map_or_else<T, E, U>(value: Result<T, E>, default: Fn(E) -> U, f: Fn(T) -> U) -> U",
-      "description": "The Ok value mapped by f, or the error mapped by the default callback.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-ok",
-      "name": "std::result::ok",
-      "kind": "function",
-      "signature": "fn ok<T, E>(value: Result<T, E>) -> Option<T>",
-      "description": "Ok payload as an Option.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-or-else",
-      "name": "std::result::or_else",
-      "kind": "function",
-      "signature": "fn or_else<T, E, F>(value: Result<T, E>, f: Fn(E) -> Result<T, F>) -> Result<T, F>",
-      "description": "Recovers from Err with a fallback computation.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-unwrap-or",
-      "name": "std::result::unwrap_or",
-      "kind": "function",
-      "signature": "fn unwrap_or<T, E>(value: Result<T, E>, fallback: T) -> T",
-      "description": "Unwraps Ok with a fallback value for Err.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-result-unwrap-or-else",
-      "name": "std::result::unwrap_or_else",
-      "kind": "function",
-      "signature": "fn unwrap_or_else<T, E>(value: Result<T, E>, f: Fn(E) -> T) -> T",
-      "description": "Consumes the result, handling Err with a callback.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdresult",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -17463,63 +16152,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-runtime-cohort-join",
-      "name": "std::runtime::cohort_join",
-      "kind": "function",
-      "signature": "fn cohort_join() -> Result<(), errors::Error>",
-      "description": "Waits for every child of the running goroutine's cohort and answers `Result<(), errors::Error>`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdruntime",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-runtime-cohort-pop",
-      "name": "std::runtime::cohort_pop",
-      "kind": "function",
-      "signature": "fn cohort_pop() -> ()",
-      "description": "Closes the running goroutine's cohort, cancelling and joining anything still running.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdruntime",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-runtime-cohort-push",
-      "name": "std::runtime::cohort_push",
-      "kind": "function",
-      "signature": "fn cohort_push(policy: i64, timeout_ms: i64, isolation: i64, on_error: i64, uncancellable: i64, drain_ms: i64) -> ()",
-      "description": "Opens a cohort on the running goroutine. Written `cohort { }` in source; the block desugars to this plus `cohort_join` and a deferred `cohort_pop`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdruntime",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-runtime-cohorts",
       "name": "std::runtime::cohorts",
       "kind": "function",
@@ -17620,25 +16252,6 @@
       "kind": "function",
       "signature": "fn root() -> String",
       "description": "The root cohort's descriptor line, in the shape `cohorts()` answers, or an empty String when no cohort is open. The root is the one cohort every program has - `main` runs inside it - and the one whose drain bounds process exit.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdruntime",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-runtime-scheduler-stats-json",
-      "name": "std::runtime::scheduler_stats_json",
-      "kind": "function",
-      "signature": "fn scheduler_stats_json() -> String",
-      "description": "Returns a compact JSON snapshot of goroutine scheduler counters.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -17862,101 +16475,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-sort-binary-search",
-      "name": "std::sort::binary_search",
-      "kind": "function",
-      "signature": "fn binary_search(xs: Vec<T>, target: T) -> Option<i64>",
-      "description": "`binary_search(xs: Vec<T>, target: T) -> Option<i64>` - index of a matching element in an already-ascending sequence, `None` when absent. Example: `sort::binary_search(#[1, 3, 5], 3)` is `Some(1)`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdsort",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-sort-partition-point",
-      "name": "std::sort::partition_point",
-      "kind": "function",
-      "signature": "fn partition_point(xs: Vec<T>, pivot: T) -> i64",
-      "description": "`partition_point(xs: Vec<T>, pivot: T) -> i64` - the count of elements strictly less than `pivot` in an already-ascending sequence, which is also the insertion index that keeps it sorted. Example: `sort::partition_point(#[1, 2, 6, 8], 5)` is `2`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdsort",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-sort-sort-stable",
-      "name": "std::sort::sort_stable",
-      "kind": "function",
-      "signature": "fn sort_stable(xs: Vec<T>) -> Vec<T>",
-      "description": "`sort_stable(xs: Vec<T>) -> Vec<T>` - a fresh ascending sequence in which equal elements keep their input order. `xs.sort()` sorts in place and is unstable; this is the spelling that guarantees stability. Example: `let ordered = sort::sort_stable(#[3, 1, 2])`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdsort",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strconv-format-f64",
-      "name": "std::strconv::format_f64",
-      "kind": "function",
-      "signature": "fn format_f64(value: f64) -> String",
-      "description": "Renders an `f64` as a decimal string.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrconv",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strconv-format-i64",
-      "name": "std::strconv::format_i64",
-      "kind": "function",
-      "signature": "fn format_i64(value: i64) -> String",
-      "description": "Renders an `i64` as a decimal string.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrconv",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-strconv-format-i64-radix",
       "name": "std::strconv::format_i64_radix",
       "kind": "function",
@@ -18109,49 +16627,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-strings-byte-at",
-      "name": "std::strings::byte_at",
-      "kind": "function",
-      "signature": "fn byte_at(text: String, index: i64) -> i64",
-      "description": "Returns the UTF-8 byte at a byte offset; an offset outside the string's bytes panics.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-strings-byte-find",
       "name": "std::strings::byte_find",
       "kind": "function",
       "signature": "fn byte_find(text: String, needle: String | char) -> Option<i64>",
       "description": "Byte offset of the first match, in the unit `substring`, `slice`, and `byte_at` take; `find` answers a scalar index instead.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-byte-len",
-      "name": "std::strings::byte_len",
-      "kind": "function",
-      "signature": "fn byte_len(text: String) -> i64",
-      "description": "Returns the UTF-8 byte length.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -18204,391 +16684,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-strings-bytes",
-      "name": "std::strings::bytes",
-      "kind": "function",
-      "signature": "fn bytes(text: String) -> Vec<u8>",
-      "description": "Returns the UTF-8 bytes of the string.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-center",
-      "name": "std::strings::center",
-      "kind": "function",
-      "signature": "fn center(text: String, width: i64, fill: char) -> String",
-      "description": "Symmetric pad to `width` using the given pad character.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-strings-char-index",
       "name": "std::strings::char_index",
       "kind": "function",
       "signature": "fn char_index(text: String, byte_offset: i64) -> Option<i64>",
       "description": "`char_index(text, byte_offset) -> Option<i64>`: the scalar index starting at a byte offset, or `None` inside a scalar or past the end.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-chars",
-      "name": "std::strings::chars",
-      "kind": "function",
-      "signature": "fn chars(text: String) -> Iterator<char>",
-      "description": "Returns a cursor over the string's Unicode scalar values; `collect` materialises it.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-contains",
-      "name": "std::strings::contains",
-      "kind": "function",
-      "signature": "fn contains(text: String, needle: String | char) -> bool",
-      "description": "Returns whether the string contains a substring.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-contains-any",
-      "name": "std::strings::contains_any",
-      "kind": "function",
-      "signature": "fn contains_any(text: String, needle: String | char) -> bool",
-      "description": "Reports whether the string contains any rune in a set.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-count",
-      "name": "std::strings::count",
-      "kind": "function",
-      "signature": "fn count(text: String, needle: String | char) -> i64",
-      "description": "Counts non-overlapping occurrences of `needle`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-ends-with",
-      "name": "std::strings::ends_with",
-      "kind": "function",
-      "signature": "fn ends_with(text: String, needle: String | char) -> bool",
-      "description": "Returns whether the string ends with the given suffix.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-equal-fold",
-      "name": "std::strings::equal_fold",
-      "kind": "function",
-      "signature": "fn equal_fold(text: String, needle: String | char) -> bool",
-      "description": "Case-insensitive Unicode string equality.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-find",
-      "name": "std::strings::find",
-      "kind": "function",
-      "signature": "fn find(text: String, needle: String | char) -> Option<i64>",
-      "description": "Returns the Unicode scalar index of the first match, or None; `byte_find` answers the byte offset `substring` and `slice` take.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-find-any",
-      "name": "std::strings::find_any",
-      "kind": "function",
-      "signature": "fn find_any(text: String, needle: String | char) -> Option<i64>",
-      "description": "Byte index of the first rune in a set, or None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-join",
-      "name": "std::strings::join",
-      "kind": "function",
-      "signature": "fn join(parts: Vec<String>, sep: String) -> String",
-      "description": "Joins string parts with a separator.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-lines",
-      "name": "std::strings::lines",
-      "kind": "function",
-      "signature": "fn lines(text: String) -> Vec<String>",
-      "description": "Splits into lines, dropping line terminators.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-pad-left",
-      "name": "std::strings::pad_left",
-      "kind": "function",
-      "signature": "fn pad_left(text: String, width: i64, fill: char) -> String",
-      "description": "Left-pads to `width` with the given character.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-pad-right",
-      "name": "std::strings::pad_right",
-      "kind": "function",
-      "signature": "fn pad_right(text: String, width: i64, fill: char) -> String",
-      "description": "Right-pads to `width` with the given character.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-repeat",
-      "name": "std::strings::repeat",
-      "kind": "function",
-      "signature": "fn repeat(text: String, count: i64) -> String",
-      "description": "Concatenates n copies of the string.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-replace",
-      "name": "std::strings::replace",
-      "kind": "function",
-      "signature": "fn replace(text: String, from: String | char, to: String | char) -> String",
-      "description": "Replaces every occurrence of `from` with `to`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-replacen",
-      "name": "std::strings::replacen",
-      "kind": "function",
-      "signature": "fn replacen(text: String, from: String | char, to: String | char, n: i64) -> String",
-      "description": "Replaces the first n occurrences of a substring.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-rfind",
-      "name": "std::strings::rfind",
-      "kind": "function",
-      "signature": "fn rfind(text: String, needle: String | char) -> Option<i64>",
-      "description": "Returns the character index of the last match, or None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-rfind-any",
-      "name": "std::strings::rfind_any",
-      "kind": "function",
-      "signature": "fn rfind_any(text: String, needle: String | char) -> Option<i64>",
-      "description": "Byte index of the last rune in a set, or None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-rsplit-once",
-      "name": "std::strings::rsplit_once",
-      "kind": "function",
-      "signature": "fn rsplit_once(text: String, sep: String | char) -> Option<(String, String)>",
-      "description": "Splits on the last occurrence of `sep`; returns Option<(String, String)>.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -18646,443 +16746,6 @@
       "kind": "function",
       "signature": "fn shell_split(text: String) -> Result<Vec<String>, errors::Error>",
       "description": "`shell_split(text) -> Result<Vec<String>, errors::Error>`: splits `text` into words as a POSIX shell does (Python's `shlex.split`): single and double quotes and backslashes; an unclosed quote is an error.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-slice",
-      "name": "std::strings::slice",
-      "kind": "function",
-      "signature": "fn slice(text: String, start: i64, end: i64) -> Result<String, errors::Error>",
-      "description": "Safe byte-range slice returning Result<String, errors::Error>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-split",
-      "name": "std::strings::split",
-      "kind": "function",
-      "signature": "fn split(text: String, sep: String | char) -> Vec<String>",
-      "description": "Splits a string by a delimiter.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-split-once",
-      "name": "std::strings::split_once",
-      "kind": "function",
-      "signature": "fn split_once(text: String, sep: String | char) -> Option<(String, String)>",
-      "description": "Splits on the first occurrence of `sep`; returns Option<(String, String)>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-split-whitespace",
-      "name": "std::strings::split_whitespace",
-      "kind": "function",
-      "signature": "fn split_whitespace(text: String) -> Vec<String>",
-      "description": "Splits on runs of whitespace, dropping empty fields.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-splitn",
-      "name": "std::strings::splitn",
-      "kind": "function",
-      "signature": "fn splitn(text: String, n: i64, sep: String | char) -> Vec<String>",
-      "description": "Splits a string into at most `n` parts.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-starts-with",
-      "name": "std::strings::starts_with",
-      "kind": "function",
-      "signature": "fn starts_with(text: String, needle: String | char) -> bool",
-      "description": "Returns whether the string starts with the given prefix.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-strip-prefix",
-      "name": "std::strings::strip_prefix",
-      "kind": "function",
-      "signature": "fn strip_prefix(text: String, prefix: String | char) -> Option<String>",
-      "description": "Removes a leading prefix if present.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-strip-suffix",
-      "name": "std::strings::strip_suffix",
-      "kind": "function",
-      "signature": "fn strip_suffix(text: String, suffix: String | char) -> Option<String>",
-      "description": "Removes a trailing suffix if present.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-substring",
-      "name": "std::strings::substring",
-      "kind": "function",
-      "signature": "fn substring(text: String, start: i64, end: i64) -> String",
-      "description": "Byte-offset substring returning a String.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-bool",
-      "name": "std::strings::to_bool",
-      "kind": "function",
-      "signature": "fn to_bool(text: String) -> Option<bool>",
-      "description": "Parses exactly `true` / `false` to Option<bool>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-f64",
-      "name": "std::strings::to_f64",
-      "kind": "function",
-      "signature": "fn to_f64(text: String) -> Option<f64>",
-      "description": "Strict full-string parse to Option<f64>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-i128",
-      "name": "std::strings::to_i128",
-      "kind": "function",
-      "signature": "fn to_i128(text: String) -> Option<i128>",
-      "description": "Strict full-string parse to Option<i128>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-i64",
-      "name": "std::strings::to_i64",
-      "kind": "function",
-      "signature": "fn to_i64(text: String) -> Option<i64>",
-      "description": "Strict full-string parse to Option<i64>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-lowercase",
-      "name": "std::strings::to_lowercase",
-      "kind": "function",
-      "signature": "fn to_lowercase(text: String) -> String",
-      "description": "Lowercases every character.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-title",
-      "name": "std::strings::to_title",
-      "kind": "function",
-      "signature": "fn to_title(text: String) -> String",
-      "description": "Title-cases the first letter of each word.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-u128",
-      "name": "std::strings::to_u128",
-      "kind": "function",
-      "signature": "fn to_u128(text: String) -> Option<u128>",
-      "description": "Strict full-string parse to Option<u128>.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-to-uppercase",
-      "name": "std::strings::to_uppercase",
-      "kind": "function",
-      "signature": "fn to_uppercase(text: String) -> String",
-      "description": "Uppercases every character.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-trim",
-      "name": "std::strings::trim",
-      "kind": "function",
-      "signature": "fn trim(text: String) -> String",
-      "description": "Removes leading and trailing whitespace.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-trim-end",
-      "name": "std::strings::trim_end",
-      "kind": "function",
-      "signature": "fn trim_end(text: String) -> String",
-      "description": "Removes trailing whitespace.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-trim-end-matches",
-      "name": "std::strings::trim_end_matches",
-      "kind": "function",
-      "signature": "fn trim_end_matches(text: String, cutset: String | char) -> String",
-      "description": "Removes trailing characters in the given set.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-trim-matches",
-      "name": "std::strings::trim_matches",
-      "kind": "function",
-      "signature": "fn trim_matches(text: String, cutset: String | char) -> String",
-      "description": "Removes characters in the given set from both ends.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-trim-start",
-      "name": "std::strings::trim_start",
-      "kind": "function",
-      "signature": "fn trim_start(text: String) -> String",
-      "description": "Removes leading whitespace.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdstrings",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-strings-trim-start-matches",
-      "name": "std::strings::trim_start_matches",
-      "kind": "function",
-      "signature": "fn trim_start_matches(text: String, cutset: String | char) -> String",
-      "description": "Removes leading characters in the given set.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -19743,25 +17406,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-testing-wait-for-scheduler-idle",
-      "name": "std::testing::wait_for_scheduler_idle",
-      "kind": "function",
-      "signature": "fn wait_for_scheduler_idle(timeout_ms: i64) -> bool",
-      "description": "Waits for the scheduler to become idle within a timeout.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtesting",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-text-template-MissingKey",
       "name": "std::text::template::MissingKey",
       "kind": "type",
@@ -19995,44 +17639,6 @@
       "kind": "type",
       "signature": null,
       "description": "A wall-clock instant with the location it is read in: `now()`, `from_unix` / `from_unix_ms` / `from_unix_nanos`, `parse_rfc3339` (keeps the written offset), `format_rfc3339`, `format(layout)` (strftime directives, as `time::parse` reads them), `civil()`, `in_location` / `utc`, `add_date(years, months, days)` (moves the calendar date and keeps the time of day, refusing a time the change of date skips or repeats), `+` / `-` a `Duration` (elapsed time), and `a - b` answering the `Duration` between two instants.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtime",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-time---sleep-ns",
-      "name": "std::time::__sleep_ns",
-      "kind": "builtin",
-      "signature": null,
-      "description": "Internal: suspends the current goroutine for a nanosecond count; the lowering of `sleep` and `sleep_ctx`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtime",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-time---sleep-ns-ctx",
-      "name": "std::time::__sleep_ns_ctx",
-      "kind": "builtin",
-      "signature": null,
-      "description": "Internal: context-aware nanosecond sleep; the lowering of `sleep_ctx` that wakes early when the context fires.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -20432,7 +18038,7 @@
       "kind": "function",
       "signature": "fn char_width(r: char) -> i64",
       "description": "Terminal columns r occupies: 2 for wide and fullwidth characters, 0 for combining marks, zero-width, and control characters, otherwise 1.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20451,7 +18057,7 @@
       "kind": "function",
       "signature": "fn combining_class(rune: char) -> i64",
       "description": "Canonical combining class (0-254) for r.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20470,7 +18076,7 @@
       "kind": "function",
       "signature": "fn fold_case(text: String) -> String",
       "description": "Case-folded comparison form for a string (Unicode full case folding): two strings fold alike exactly when they match ignoring case, so `Straße` and `STRASSE` both fold to `strasse` and final sigma to sigma.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20489,7 +18095,7 @@
       "kind": "function",
       "signature": "fn grapheme_count(text: String) -> i64",
       "description": "Number of UAX #29 grapheme clusters in a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20508,7 +18114,7 @@
       "kind": "function",
       "signature": "fn graphemes(text: String) -> Vec<String>",
       "description": "UAX #29 extended grapheme clusters of a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20527,7 +18133,7 @@
       "kind": "function",
       "signature": "fn is_assigned(rune: char) -> bool",
       "description": "True if r is an assigned code point (not Cn).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20546,7 +18152,7 @@
       "kind": "function",
       "signature": "fn is_control(rune: char) -> bool",
       "description": "True if r is category Cc.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20565,7 +18171,7 @@
       "kind": "function",
       "signature": "fn is_digit(rune: char) -> bool",
       "description": "True if r is a decimal digit (category Nd).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20584,7 +18190,7 @@
       "kind": "function",
       "signature": "fn is_graphic(rune: char) -> bool",
       "description": "True if r is graphic (printable and not whitespace).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20603,7 +18209,7 @@
       "kind": "function",
       "signature": "fn is_letter(rune: char) -> bool",
       "description": "True if r is in general-category group L.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20622,7 +18228,7 @@
       "kind": "function",
       "signature": "fn is_lower(rune: char) -> bool",
       "description": "True if r is category Ll.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20641,7 +18247,7 @@
       "kind": "function",
       "signature": "fn is_mark(rune: char) -> bool",
       "description": "True if r is in general-category group M.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20660,7 +18266,7 @@
       "kind": "function",
       "signature": "fn is_nfc(text: String) -> bool",
       "description": "True if a string is already in NFC.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20679,7 +18285,7 @@
       "kind": "function",
       "signature": "fn is_nfd(text: String) -> bool",
       "description": "True if a string is already in NFD.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20698,7 +18304,7 @@
       "kind": "function",
       "signature": "fn is_nfkc(text: String) -> bool",
       "description": "True if a string is already in NFKC.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20717,7 +18323,7 @@
       "kind": "function",
       "signature": "fn is_nfkd(text: String) -> bool",
       "description": "True if a string is already in NFKD.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20736,7 +18342,7 @@
       "kind": "function",
       "signature": "fn is_number(rune: char) -> bool",
       "description": "True if r is any numeric (Nd|Nl|No).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20755,7 +18361,7 @@
       "kind": "function",
       "signature": "fn is_print(rune: char) -> bool",
       "description": "True if r is printable (not Cc/Cf/Cs/Co/Cn).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20774,7 +18380,7 @@
       "kind": "function",
       "signature": "fn is_punct(rune: char) -> bool",
       "description": "True if r is in general-category group P.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20793,7 +18399,7 @@
       "kind": "function",
       "signature": "fn is_space(rune: char) -> bool",
       "description": "True if r is whitespace (Z* plus HT/LF/VT/FF/CR/NEL).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20812,7 +18418,7 @@
       "kind": "function",
       "signature": "fn is_symbol(rune: char) -> bool",
       "description": "True if r is in general-category group S.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20831,7 +18437,7 @@
       "kind": "function",
       "signature": "fn is_title(rune: char) -> bool",
       "description": "True if r is category Lt.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20850,7 +18456,7 @@
       "kind": "function",
       "signature": "fn is_upper(rune: char) -> bool",
       "description": "True if r is category Lu.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20869,7 +18475,7 @@
       "kind": "function",
       "signature": "fn is_xid_continue(rune: char) -> bool",
       "description": "True if r may continue an identifier: Unicode XID_Continue (UAX #31).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20888,7 +18494,7 @@
       "kind": "function",
       "signature": "fn is_xid_start(rune: char) -> bool",
       "description": "True if r may begin an identifier: Unicode XID_Start (UAX #31) or `_`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20907,7 +18513,7 @@
       "kind": "function",
       "signature": "fn nfc(text: String) -> String",
       "description": "Normalize a string to NFC (canonical composition).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20926,7 +18532,7 @@
       "kind": "function",
       "signature": "fn nfd(text: String) -> String",
       "description": "Normalize a string to NFD (canonical decomposition).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20945,7 +18551,7 @@
       "kind": "function",
       "signature": "fn nfkc(text: String) -> String",
       "description": "Normalize a string to NFKC (compat composition).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20964,7 +18570,7 @@
       "kind": "function",
       "signature": "fn nfkd(text: String) -> String",
       "description": "Normalize a string to NFKD (compat decomposition).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -20983,7 +18589,7 @@
       "kind": "function",
       "signature": "fn sentence_count(text: String) -> i64",
       "description": "Number of UAX #29 sentences in a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21002,7 +18608,7 @@
       "kind": "function",
       "signature": "fn sentences(text: String) -> Vec<String>",
       "description": "UAX #29 Unicode sentences in a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21021,7 +18627,7 @@
       "kind": "function",
       "signature": "fn simple_fold(rune: char) -> char",
       "description": "Next rune in Unicode case-folding cycle.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21040,7 +18646,7 @@
       "kind": "function",
       "signature": "fn str_width(s: String) -> i64",
       "description": "Terminal columns s occupies, reading emoji and variation sequences as the clusters a terminal draws.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21059,7 +18665,7 @@
       "kind": "function",
       "signature": "fn to_lower(rune: char) -> char",
       "description": "Simple lowercase mapping for one rune.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21078,7 +18684,7 @@
       "kind": "function",
       "signature": "fn to_lower_str(text: String) -> String",
       "description": "Full lowercase mapping for a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21097,7 +18703,7 @@
       "kind": "function",
       "signature": "fn to_title(rune: char) -> char",
       "description": "Simple titlecase mapping for one rune.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21116,7 +18722,7 @@
       "kind": "function",
       "signature": "fn to_upper(rune: char) -> char",
       "description": "Simple uppercase mapping for one rune.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21135,7 +18741,7 @@
       "kind": "function",
       "signature": "fn to_upper_str(text: String) -> String",
       "description": "Full uppercase mapping for a string (ss -> SS).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21154,7 +18760,7 @@
       "kind": "function",
       "signature": "fn word_bounds(text: String) -> Vec<String>",
       "description": "UAX #29 word-boundary segments of a string, punctuation and whitespace runs included.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21173,7 +18779,7 @@
       "kind": "function",
       "signature": "fn word_count(text: String) -> i64",
       "description": "Number of UAX #29 words in a string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21192,7 +18798,7 @@
       "kind": "function",
       "signature": "fn words(text: String) -> Vec<String>",
       "description": "UAX #29 Unicode words in a string (skips punct/whitespace).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21211,7 +18817,7 @@
       "kind": "function",
       "signature": "fn decode_surrogate_pair(high: u16, low: u16) -> Option<char>",
       "description": "The `char` a high and low surrogate pair encode, or `None` when they are not a pair.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21230,7 +18836,7 @@
       "kind": "function",
       "signature": "fn decode_to_string(units: Vec<u16>) -> String",
       "description": "Decodes UTF-16 code units to a String; an unpaired surrogate becomes U+FFFD.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21249,7 +18855,7 @@
       "kind": "function",
       "signature": "fn encode_string(text: String) -> Vec<u16>",
       "description": "Encodes a String directly to Vec<u16>.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21268,7 +18874,7 @@
       "kind": "function",
       "signature": "fn is_surrogate(unit: u16) -> bool",
       "description": "Whether a code unit lies in the surrogate range `0xD800..=0xDFFF`.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21287,7 +18893,7 @@
       "kind": "function",
       "signature": "fn rune_len(rune: char) -> i64",
       "description": "Number of UTF-16 code units a `char` encodes to (1 or 2).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21306,7 +18912,7 @@
       "kind": "function",
       "signature": "fn append_rune(bytes: Vec<u8>, rune: char) -> Vec<u8>",
       "description": "Appends the UTF-8 encoding of a rune to a byte Vec.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21325,7 +18931,7 @@
       "kind": "function",
       "signature": "fn decode_last_rune(bytes: Vec<u8>) -> (char, i64)",
       "description": "Decodes the last rune from bytes, returning (rune, width).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21344,7 +18950,7 @@
       "kind": "function",
       "signature": "fn decode_last_rune_in_string(text: String) -> (char, i64)",
       "description": "Decodes the last rune from a String, returning (rune, width).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21363,7 +18969,7 @@
       "kind": "function",
       "signature": "fn decode_rune(bytes: Vec<u8>) -> (char, i64)",
       "description": "Decodes the first rune from bytes, returning (rune, width).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21382,7 +18988,7 @@
       "kind": "function",
       "signature": "fn decode_rune_in_string(text: String) -> (char, i64)",
       "description": "Decodes the first rune from a String, returning (rune, width).",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21401,7 +19007,7 @@
       "kind": "function",
       "signature": "fn full_rune(bytes: Vec<u8>) -> bool",
       "description": "Reports whether the bytes begin with a full rune.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21420,7 +19026,7 @@
       "kind": "function",
       "signature": "fn full_rune_in_string(text: String) -> bool",
       "description": "Reports whether the String begins with a full rune.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21439,7 +19045,7 @@
       "kind": "function",
       "signature": "fn is_valid(bytes: Vec<u8>) -> bool",
       "description": "Validates a byte slice as UTF-8.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21458,7 +19064,7 @@
       "kind": "function",
       "signature": "fn rune_count(bytes: Vec<u8>) -> i64",
       "description": "Counts Unicode scalar values.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21477,7 +19083,7 @@
       "kind": "function",
       "signature": "fn rune_count_in_string(text: String) -> i64",
       "description": "Counts the runes in a String.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21496,7 +19102,7 @@
       "kind": "function",
       "signature": "fn rune_len(rune: char) -> i64",
       "description": "Number of bytes needed to encode a rune.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21515,7 +19121,7 @@
       "kind": "function",
       "signature": "fn rune_start(byte: u8) -> bool",
       "description": "Reports whether the byte could be the first of a rune.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21534,7 +19140,7 @@
       "kind": "function",
       "signature": "fn valid_rune(rune: char) -> bool",
       "description": "Reports whether a code point can be legally encoded.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21553,7 +19159,7 @@
       "kind": "function",
       "signature": "fn valid_string(text: String) -> bool",
       "description": "Reports whether a String is valid UTF-8.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21572,7 +19178,7 @@
       "kind": "function",
       "signature": "fn is_valid(text: String) -> bool",
       "description": "Return true iff the string parses as a canonical UUID.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21591,7 +19197,7 @@
       "kind": "function",
       "signature": "fn normalize(text: String) -> String",
       "description": "Lowercase canonical UUID form of the input, or empty string on parse failure.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21610,7 +19216,7 @@
       "kind": "function",
       "signature": "fn simple(text: String) -> String",
       "description": "32-character unhyphenated form of the input, or empty string on parse failure.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21629,7 +19235,7 @@
       "kind": "function",
       "signature": "fn v4() -> String",
       "description": "Generate a fresh random v4 UUID as a canonical hyphenated string.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",
@@ -21648,7 +19254,7 @@
       "kind": "function",
       "signature": "fn v7() -> String",
       "description": "Generate a fresh v7 (timestamp-ordered) UUID.",
-      "lifecycle": "experimental",
+      "lifecycle": "stable",
       "tier_support": [
         "not_audited",
         "not_audited",

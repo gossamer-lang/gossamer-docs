@@ -1,7 +1,5 @@
 # `std::encoding::pem`
 
-Status: experimental
-
 PEM block encoder and decoder.
 
 ## Items

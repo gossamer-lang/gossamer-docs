@@ -1,5 +1,7 @@
 # `std::process`
 
+Status: experimental
+
 Process control and child processes.
 
 ## Items

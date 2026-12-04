@@ -1,5 +1,7 @@
 # `lang::doctest`
 
+Status: experimental
+
 Fenced code in `//` doc comments runs under `gos test`.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

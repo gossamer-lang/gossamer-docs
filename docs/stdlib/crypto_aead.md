@@ -1,7 +1,5 @@
 # `std::crypto::aead`
 
-Status: experimental
-
 Authenticated encryption with associated data.
 
 ## Items

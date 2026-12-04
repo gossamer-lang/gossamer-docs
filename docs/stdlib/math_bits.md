@@ -1,17 +1,11 @@
 # `std::math::bits`
 
-Status: experimental
-
 Integer bit-manipulation operations (Go's math/bits shape).
 
 ## Items
 
 | Item | Signature | Description |
 |---|---|---|
-| `count_ones` | `fn count_ones(x: u64) -> i64` | Number of set bits (popcount). |
-| `count_zeros` | `fn count_zeros(x: u64) -> i64` | Number of clear bits. |
-| `leading_zeros` | `fn leading_zeros(x: u64) -> i64` | Leading zero bit count. |
-| `trailing_zeros` | `fn trailing_zeros(x: u64) -> i64` | Trailing zero bit count. |
 | `rotate_left` | `fn rotate_left(x: u64, n: i64) -> u64` | Rotates x left by n bits. |
 | `rotate_right` | `fn rotate_right(x: u64, n: i64) -> u64` | Rotates x right by n bits. |
 | `reverse_bits` | `fn reverse_bits(x: u64) -> i64` | Reverses bit order of x. |

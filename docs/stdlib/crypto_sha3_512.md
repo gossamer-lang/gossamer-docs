@@ -1,7 +1,5 @@
 # `std::crypto::sha3_512`
 
-Status: experimental
-
 SHA3-512 hashing (FIPS 202).
 
 ## Items

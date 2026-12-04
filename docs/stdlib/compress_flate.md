@@ -1,7 +1,5 @@
 # `std::compress::flate`
 
-Status: experimental
-
 Raw DEFLATE (RFC 1951) encoder / decoder.
 
 ## Items

@@ -1,5 +1,7 @@
 # `lang::select`
 
+Status: experimental
+
 Channel multiplex select expression.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

@@ -1,5 +1,7 @@
 # `std::fs`
 
+Status: experimental
+
 Filesystem reading, writing, and traversal (Rust std::fs shape).
 
 ## Items

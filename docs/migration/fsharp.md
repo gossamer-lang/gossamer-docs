@@ -137,9 +137,9 @@ mirroring the method receiver, and a step reads the same when it pipes
 into a function this program declares or a package's.
 
 ```gos
-use std::strings
+use std::math
 
-let parts = "a,b,c" |> |v| strings::split(v, ",")
+let bits = 8.0 |> |v| math::log(v, 2.0)
 ```
 
 The other half of the translation is that Gossamer has methods and F#
@@ -216,11 +216,7 @@ let parsed = input |> Option.bind tryParse |> Option.defaultValue 0
 
 <!-- fragment -->
 ```gos
-use std::option
-
-let parsed = input
-    |> |v| option::and_then(v, try_parse)
-    |> |v| option::unwrap_or(v, 0)
+let parsed = input.and_then(try_parse).unwrap_or(0)
 ```
 
 For fallible work, `?` is usually clearer than a pipeline:

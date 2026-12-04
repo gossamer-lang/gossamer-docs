@@ -1,7 +1,5 @@
 # `std::crypto::sha512`
 
-Status: experimental
-
 SHA-512 hashing.
 
 ## Items

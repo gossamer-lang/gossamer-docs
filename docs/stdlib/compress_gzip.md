@@ -1,7 +1,5 @@
 # `std::compress::gzip`
 
-Status: experimental
-
 gzip encoder / decoder (RFC 1952; flate2-backed).
 
 ## Items

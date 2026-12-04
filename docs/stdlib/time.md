@@ -19,8 +19,6 @@ Wall-clock and monotonic time facilities.
 | `sleep` | `fn sleep(ms: i64) -> ()` | Suspends the current goroutine for a `Duration`, or for an integer count of milliseconds. |
 | `after` | `fn after(d: time::Duration) -> Receiver<i64>` | A `Receiver` that yields once after `Duration`, so a deadline composes with `select` and `while let` the way any other channel does. |
 | `sleep_ctx` | `fn sleep_ctx(ctx: context::Context, ms: i64) -> bool` | Sleeps unless the context fires first; false when it cancelled the wait. |
-| `__sleep_ns` | `builtin __sleep_ns` | Internal: suspends the current goroutine for a nanosecond count; the lowering of `sleep` and `sleep_ctx`. |
-| `__sleep_ns_ctx` | `builtin __sleep_ns_ctx` | Internal: context-aware nanosecond sleep; the lowering of `sleep_ctx` that wakes early when the context fires. |
 | `now` | `fn now() -> i64` | Wall-clock milliseconds since the Unix epoch; `Instant::now()` reads the monotonic clock. |
 | `format_rfc3339` | `fn format_rfc3339(ms: i64) -> Result<String, errors::Error>` | Formats a `SystemTime` in RFC 3339 (`YYYY-MM-DDTHH:MM:SSZ`). |
 | `format_in` | `fn format_in(layout: String, unix_ms: i64, location: time::Location) -> Result<String, errors::Error>` | Formats an instant in an explicit civil-time location. |

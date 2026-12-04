@@ -1,7 +1,5 @@
 # `std::crypto::sha384`
 
-Status: experimental
-
 SHA-384 hashing (FIPS 180-4).
 
 ## Items

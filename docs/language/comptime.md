@@ -1,5 +1,7 @@
 # `lang::comptime`
 
+Status: experimental
+
 Zig-style compile-time evaluation: `comptime { ... }` blocks, `comptime fn` calls, and `comptime` parameters run on the bytecode VM during compilation and fold to a literal, so every tier compiles the identical constant. `typeInfo::<T>()` reflects a struct's fields, a tuple struct's positions, or an enum's variants - substituting the arguments for a generic instantiation - and a `for (name, ty) in typeInfo::<T>()` loop unrolls into native per-field code, and `codegen(...)` splices a `comptime fn`'s `String` back as source. Includes the `regex::compile` / `sql::statement` build-time literal validation.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

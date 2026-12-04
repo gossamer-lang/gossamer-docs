@@ -67,10 +67,10 @@ A step that **writes arguments is a closure**, and its parameter is the
 slot. The parameter may sit anywhere the body reaches:
 
 ```gossamer
-use std::strings
+use std::math
 
 fn main() {
-    println("{:?}", "a,b,c" |> |v| strings::split(v, ","))
+    println("{}", 8.0 |> |v| math::log(v, 2.0))
     println("{}", #[1, 2, 3, 4] |> |v| v.filter(|x| x % 2 == 0).len())
 }
 ```
@@ -100,10 +100,10 @@ convention. Naming the slot means the reader sees which argument the
 value fills without knowing anything about the callee:
 
 ```gossamer
-use std::strings
+use std::math
 
 fn main() {
-    println("{:?}", "a,b,c" |> |v| strings::split(v, ","))
+    println("{}", 8.0 |> |v| math::log(v, 2.0))
     println("{:?}", #[1, 2].map(|v| v * 2))
     println("{}", 3 |> |v| v.clamp(0, 10))
 }

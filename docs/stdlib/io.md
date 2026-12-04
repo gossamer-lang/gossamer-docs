@@ -10,13 +10,11 @@ Stream-oriented I/O abstractions and process standard streams.
 |---|---|---|
 | `Reader` | `trait Reader` | Pull-style byte source. |
 | `Writer` | `trait Writer` | Push-style byte sink. |
-| `BufReader` | `type BufReader` | Buffered wrapper around any `Reader`. |
-| `BufWriter` | `type BufWriter` | Buffered wrapper around any `Writer`. |
 | `stdin` | `fn stdin() -> io::Reader` | Returns a handle to the process's standard input stream. Use read_line(&mut String) for interactive prompts. |
 | `stdout` | `fn stdout() -> io::Writer` | Returns a handle to the process's standard output stream. |
 | `stderr` | `fn stderr() -> io::Writer` | Returns a handle to the process's standard error stream. |
-| `ReadAll` | `fn ReadAll(reader: io::Reader) -> Result<String, io::Error>` | Drains a reader to a String. Mirrors Go's io.ReadAll. |
-| `Copy` | `fn Copy(dst: io::Writer, src: io::Reader) -> Result<i64, io::Error>` | Copies all bytes from src to dst; returns the byte count. |
+| `read_all` | `fn read_all(reader: io::Reader) -> Result<String, io::Error>` | Drains a reader to a `String`, answering the I/O error that stopped it. |
+| `copy` | `fn copy(dst: io::Writer, src: io::Reader) -> i64` | Copies every byte of `src` into `dst` and answers the byte count. |
 | `Error` | `type Error` | Errors raised by I/O operations. |
 | `Stream` | `type Stream` | A process standard stream, from `stdin()`, `stdout()`, or `stderr()`: `write`, `write_str`, `write_byte`, `write_byte_array`, `flush`, `read_line`, and `read_to_string`. |
 | `MemoryStream` | `type MemoryStream` | An in-memory reader or writer made by the functions below. Copies of a stream name the same stream, and adapters built on it keep it alive; it is freed with the last of them. |

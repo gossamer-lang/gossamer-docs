@@ -1,7 +1,5 @@
 # `std::hash::fnv`
 
-Status: experimental
-
 FNV-1a non-cryptographic hash (32-bit, 64-bit).
 
 ## Items

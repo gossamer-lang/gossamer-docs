@@ -1,5 +1,7 @@
 # `std::thread`
 
+Status: experimental
+
 OS-thread scheduling hints and CPU introspection; user concurrency uses goroutines, not thread spawning.
 
 ## Items

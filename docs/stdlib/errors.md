@@ -1,7 +1,5 @@
 # `std::errors`
 
-Status: experimental
-
 Error construction, wrapping, and chain traversal.
 
 ## Items
