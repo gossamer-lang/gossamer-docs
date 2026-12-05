@@ -10,11 +10,11 @@ type, and the caller decides what to do.
 <!-- output: Some(2)\n0\nSome(4) -->
 ```gossamer
 let names = #["ada", "bo", "cy"]
-println(names.position(|n| n == "cy"))
+println("{:?}", names.position(|n| n == "cy"))
 
 let missing: Option<i64> = None
 println(missing.unwrap_or(0))
-println(Some(3).map(|n| n + 1))
+println("{:?}", Some(3).map(|n| n + 1))
 ```
 
 Handle an `Option` with `match`, `if let`, `let ... else`, or one of its
@@ -44,7 +44,7 @@ fn parse_age(text: String) -> Result<i64, errors::Error> {
 }
 
 fn main() {
-    println(parse_age("36"))
+    println("{:?}", parse_age("36"))
     match parse_age("abc") {
         Ok(age) => println(f"age {age}")
         Err(e) => println(f"error: {e}")
@@ -70,8 +70,8 @@ fn add_both(a: String, b: String) -> Result<i64, errors::Error> {
 }
 
 fn main() {
-    println(add_both("3", "4"))
-    println(add_both("3", "x"))
+    println("{:?}", add_both("3", "4"))
+    println("{:?}", add_both("3", "x"))
 }
 ```
 

@@ -101,7 +101,7 @@ fn open(
     parent: Option<String> = None
     tags: Vec<String> = #[]
 ) -> String {
-    f"{title} {size.w}x{size.h} {parent} {tags.len()}"
+    f"{title} {size.w}x{size.h} {parent:?} {tags.len()}"
 }
 
 fn main() {

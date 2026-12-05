@@ -9,7 +9,6 @@ Reverse proxy on top of http::Client. Director-style request mutator + hop-by-ho
 | Item | Signature | Description |
 |---|---|---|
 | `Proxy` | `type Proxy` | Reverse-proxy handler (Rust-side). |
-| `Director` | `type Director` | Fn(&mut Request) request mutator (Rust-side). |
 | `forward` | `fn forward(url: String, method: String, body: Vec<u8>) -> Result<http::Response, errors::Error>` | One-shot upstream forward: `(url, method, body) -> Result<Response, Error>`. Interp tier. |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

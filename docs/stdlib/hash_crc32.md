@@ -1,6 +1,6 @@
 # `std::hash::crc32`
 
-CRC-32 (IEEE) checksums.
+CRC-32 (IEEE) checksums. They catch accidental corruption; anyone can change data and its checksum together, so they prove nothing about tampering (use `crypto::hmac`).
 
 ## Items
 

@@ -8,7 +8,6 @@ Batteries-included CLI argument parsing.
 
 | Item | Signature | Description |
 |---|---|---|
-| `Value` | `type Value` | Parsed command-line flag value. |
 | `Set` | `type Set` | Flag definition + parsing set. |
 | `Error` | `type Error` | Error produced while parsing flags. |
 | `parse` | `fn parse(args: Vec<String>) -> Result<Vec<String>, errors::Error>` | Parses the default flag set against the given args. |

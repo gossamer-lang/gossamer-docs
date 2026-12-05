@@ -2115,7 +2115,7 @@
       "name": "std::crypto::mlkem::encapsulate_1024",
       "kind": "function",
       "signature": "fn encapsulate_1024(encapsulation_key: Vec<u8>) -> Result<(Vec<u8>, mlkem::SharedSecret), errors::Error>",
-      "description": "`encapsulate_1024(encapsulation_key) -> Result<(Vec<u8>, SharedSecret), errors::Error>`: a shared secret for the key's holder and the ciphertext that carries it. Combine it with an X25519 secret through HKDF for a hybrid exchange.",
+      "description": "`encapsulate_1024(encapsulation_key) -> Result<(Vec<u8>, SharedSecret), errors::Error>`: a shared secret for the key's holder and the ciphertext that carries it. `crypto::xwing` combines ML-KEM-768 with X25519 for a hybrid exchange.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -2134,7 +2134,7 @@
       "name": "std::crypto::mlkem::encapsulate_768",
       "kind": "function",
       "signature": "fn encapsulate_768(encapsulation_key: Vec<u8>) -> Result<(Vec<u8>, mlkem::SharedSecret), errors::Error>",
-      "description": "`encapsulate_768(encapsulation_key) -> Result<(Vec<u8>, SharedSecret), errors::Error>`: a shared secret for the key's holder and the ciphertext that carries it. Combine it with an X25519 secret through HKDF for a hybrid exchange.",
+      "description": "`encapsulate_768(encapsulation_key) -> Result<(Vec<u8>, SharedSecret), errors::Error>`: a shared secret for the key's holder and the ciphertext that carries it. `crypto::xwing` combines ML-KEM-768 with X25519 for a hybrid exchange.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -2890,11 +2890,87 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-xwing-SharedSecret",
+      "name": "std::crypto::xwing::SharedSecret",
+      "kind": "type",
+      "signature": null,
+      "description": "A secret a key agreement or an encapsulation produced: `hkdf_sha256(salt, info, length)?` and `hkdf_sha384(salt, info, length)?` derive keys from it, and `raw_bytes()` answers the bytes for a protocol that needs them. Printing one shows no bytes.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoxwing",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-xwing-decapsulate",
+      "name": "std::crypto::xwing::decapsulate",
+      "kind": "function",
+      "signature": "fn decapsulate(decapsulation_key: Vec<u8>, ciphertext: Vec<u8>) -> Result<xwing::SharedSecret, errors::Error>",
+      "description": "`decapsulate(decapsulation_key, ciphertext) -> Result<SharedSecret, errors::Error>`: the secret the ciphertext carries. A key or ciphertext of the wrong length is an `Err`; a tampered ciphertext answers an unrelated secret, not an error, so a peer learns nothing from the failure.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoxwing",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-xwing-encapsulate",
+      "name": "std::crypto::xwing::encapsulate",
+      "kind": "function",
+      "signature": "fn encapsulate(encapsulation_key: Vec<u8>) -> Result<(Vec<u8>, xwing::SharedSecret), errors::Error>",
+      "description": "`encapsulate(encapsulation_key) -> Result<(Vec<u8>, SharedSecret), errors::Error>`: a shared secret for the key's holder and the 1120-byte ciphertext that carries it. A key that is not 1216 bytes, or not a valid ML-KEM-768 key, is an `Err`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoxwing",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
+      "id": "std-crypto-xwing-keypair",
+      "name": "std::crypto::xwing::keypair",
+      "kind": "function",
+      "signature": "fn keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>",
+      "description": "`keypair() -> Result<(Vec<u8>, Vec<u8>), errors::Error>`: a fresh keypair `(decapsulation key, encapsulation key)`. The decapsulation key is its 32-byte seed; the 1216-byte encapsulation key is the one to publish.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptoxwing",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-database-sql-Conn",
       "name": "std::database::sql::Conn",
       "kind": "type",
       "signature": null,
-      "description": "Open database connection. `prepare`, `execute`, `query`, `query_each`, `begin`, `begin_with`, `ping`, `set_busy_timeout`, `interrupt`, `copy_in`, `copy_out`, `listen`, `unlisten`, `poll_notification`, `last_insert_id`, `close` (closing sweeps any cursors still open on the connection). `last_insert_id` answers the row id the most recent execute on the connection assigned, through it or a statement or transaction on it, and `None` once an execute assigns none. `copy_*`, `listen`, `unlisten`, and `poll_notification` answer an error on a driver without them.",
+      "description": "Open database connection. `prepare`, `execute`, `query`, `query_each`, `begin`, `begin_with`, `ping`, `set_busy_timeout`, `interrupt`, `copy_in`, `copy_out`, `listen`, `unlisten`, `poll_notification`, `last_insert_id`, `close` (closing sweeps any cursors still open on the connection). A connection closes when its last reference goes, and the `Rows`, `Tx`, and `Stmt` made from it keep it open while they are in use. `last_insert_id` answers the row id the most recent execute on the connection assigned, through it or a statement or transaction on it, and `None` once an execute assigns none. `copy_*`, `listen`, `unlisten`, and `poll_notification` answer an error on a driver without them.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -2989,45 +3065,7 @@
       "name": "std::database::sql::Pool",
       "kind": "type",
       "signature": null,
-      "description": "Connection pool from `pool_open` / `pool_open_with`. `acquire` (blocks up to the acquire timeout), `live`, `idle`, `close_idle`. Cheap to clone.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stddatabasesql",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-database-sql-PoolConfig",
-      "name": "std::database::sql::PoolConfig",
-      "kind": "type",
-      "signature": null,
-      "description": "Pool tuning: `min`, `max`, `idle_timeout`, `max_lifetime`, `acquire_timeout`, `statement_cache`. Fluent `with_*` builders.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stddatabasesql",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-database-sql-PooledConn",
-      "name": "std::database::sql::PooledConn",
-      "kind": "type",
-      "signature": null,
-      "description": "Connection checked out from a `Pool`; returned on drop.",
+      "description": "Connection pool from `pool_open` / `pool_open_with`. `acquire` (blocks up to the acquire timeout) answers a `Conn` that goes back to the pool at `close()` or when its last reference goes; `live`, `idle`, `close_idle`. Cheap to clone.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -6481,25 +6519,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-flag-Value",
-      "name": "std::flag::Value",
-      "kind": "type",
-      "signature": null,
-      "description": "Parsed command-line flag value.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdflag",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-flag-bool",
       "name": "std::flag::bool",
       "kind": "function",
@@ -7982,49 +8001,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-Headers",
-      "name": "std::http::Headers",
-      "kind": "type",
-      "signature": null,
-      "description": "Case-insensitive header map.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-http-Http2Config",
       "name": "std::http::Http2Config",
       "kind": "type",
       "signature": null,
       "description": "Per-connection HTTP/2 tuning (window sizes, max concurrent streams, frame caps).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-Http2Error",
-      "name": "std::http::Http2Error",
-      "kind": "type",
-      "signature": null,
-      "description": "HTTP/2 server error: Io, Protocol, Handler.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8058,87 +8039,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-Http2ServerHandle",
-      "name": "std::http::Http2ServerHandle",
-      "kind": "type",
-      "signature": null,
-      "description": "Handle to a running HTTP/2 connection for shutdown / in-flight counts.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-http-Http2StreamingHandler",
       "name": "std::http::Http2StreamingHandler",
       "kind": "trait",
       "signature": null,
       "description": "Chunked-body HTTP/2 handler: serve(Request, StreamingResponseWriter) -> Result.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-Method",
-      "name": "std::http::Method",
-      "kind": "type",
-      "signature": null,
-      "description": "HTTP method enumeration.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-PushOptions",
-      "name": "std::http::PushOptions",
-      "kind": "type",
-      "signature": null,
-      "description": "Prioritization knobs for `ResponseWriter::push_promise` (weight, depends_on, exclusive).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-PushStream",
-      "name": "std::http::PushStream",
-      "kind": "type",
-      "signature": null,
-      "description": "Server-initiated push stream returned by `ResponseWriter::push_promise`. Supports send_head / write / write_trailers / end.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8229,63 +8134,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-StatusCode",
-      "name": "std::http::StatusCode",
-      "kind": "type",
-      "signature": null,
-      "description": "HTTP status code.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-StreamingResponseWriter",
-      "name": "std::http::StreamingResponseWriter",
-      "kind": "type",
-      "signature": null,
-      "description": "Streaming HTTP/2 response writer; set_status / header / write_chunk / finish.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-Trailers",
-      "name": "std::http::Trailers",
-      "kind": "type",
-      "signature": null,
-      "description": "HTTP/2 trailing HEADERS (alias for Headers) - used by `ResponseWriter::write_trailers` and `Request::trailers`.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-http-chunked-Reader",
       "name": "std::http::chunked::Reader",
       "kind": "type",
@@ -8362,68 +8210,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-cookie-Cookie",
-      "name": "std::http::cookie::Cookie",
-      "kind": "type",
-      "signature": null,
-      "description": "Parsed cookie with name, value, and Set-Cookie attributes.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcookie",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-cookie-CookieBuilder",
-      "name": "std::http::cookie::CookieBuilder",
-      "kind": "type",
-      "signature": null,
-      "description": "Fluent builder for Set-Cookie response headers.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcookie",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-cookie-SameSite",
-      "name": "std::http::cookie::SameSite",
-      "kind": "type",
-      "signature": null,
-      "description": "SameSite attribute: Strict / Lax / None.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpcookie",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-http-cookie-parse-cookie-header",
       "name": "std::http::cookie::parse_cookie_header",
       "kind": "function",
-      "signature": "fn parse_cookie_header(header: String) -> Vec<http::cookie::Cookie>",
-      "description": "Parse a Cookie request header into (name, value) pairs.",
+      "signature": "fn parse_cookie_header(header: String) -> Vec<(String, String)>",
+      "description": "`parse_cookie_header(header: String) -> Vec<(String, String)>` - the (name, value) pairs of a Cookie request header.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8442,7 +8233,7 @@
       "name": "std::http::cookie::serialize",
       "kind": "function",
       "signature": "fn serialize(name: String, value: String) -> String",
-      "description": "Render a Cookie as a Set-Cookie header value.",
+      "description": "`serialize(name: String, value: String) -> String` - the Set-Cookie header value for one cookie.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8481,25 +8272,6 @@
       "kind": "type",
       "signature": null,
       "description": "Parsed url-encoded body, queryable by field name.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpform",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-form-FormBuilder",
-      "name": "std::http::form::FormBuilder",
-      "kind": "type",
-      "signature": null,
-      "description": "Builder for url-encoded request bodies.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8557,25 +8329,6 @@
       "kind": "type",
       "signature": null,
       "description": "Cache-Control policy. `CacheControl::no_store()` never caches; `CacheControl::immutable_for(seconds)` marks a content-hashed asset immutable.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpmiddleware",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-middleware-Chain",
-      "name": "std::http::middleware::Chain",
-      "kind": "type",
-      "signature": null,
-      "description": "Helper for composing middleware in a single value.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -9065,44 +8818,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-multipart-Config",
-      "name": "std::http::multipart::Config",
-      "kind": "type",
-      "signature": null,
-      "description": "Per-form size, part-count, and disk-spill limits.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpmultipart",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-multipart-Form",
-      "name": "std::http::multipart::Form",
-      "kind": "type",
-      "signature": null,
-      "description": "Parsed multipart envelope: fields + file parts.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpmultipart",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-http-multipart-Part",
       "name": "std::http::multipart::Part",
       "kind": "type",
@@ -9122,11 +8837,11 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-multipart-PartData",
-      "name": "std::http::multipart::PartData",
-      "kind": "type",
-      "signature": null,
-      "description": "In-memory bytes or spilled-to-disk path for a part.",
+      "id": "std-http-multipart-boundary",
+      "name": "std::http::multipart::boundary",
+      "kind": "function",
+      "signature": "fn boundary(content_type: String) -> String",
+      "description": "`boundary(content_type: String) -> String` - the boundary a multipart Content-Type header names, for `parse`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -9144,8 +8859,8 @@
       "id": "std-http-multipart-parse",
       "name": "std::http::multipart::parse",
       "kind": "function",
-      "signature": "fn parse(request: http::Request) -> Result<http::multipart::Form, errors::Error>",
-      "description": "Stream-parse from any Read source into a Form.",
+      "signature": "fn parse(body: [u8], boundary: String) -> Vec<http::multipart::Part>",
+      "description": "`parse(body: [u8], boundary: String) -> Vec<Part>` - the parts of a multipart body, each with its `name`, `filename`, `content_type`, and `content`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -9156,25 +8871,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdhttpmultipart",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-native-client-Client",
-      "name": "std::http::native_client::Client",
-      "kind": "type",
-      "signature": null,
-      "description": "Native h1 client (Rust-side; full builder surface).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpnative_client",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -9308,25 +9004,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdhttp",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-proxy-Director",
-      "name": "std::http::proxy::Director",
-      "kind": "type",
-      "signature": null,
-      "description": "Fn(&mut Request) request mutator (Rust-side).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpproxy",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -9616,44 +9293,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-http-sse-Event",
-      "name": "std::http::sse::Event",
-      "kind": "type",
-      "signature": null,
-      "description": "One SSE event (id, event, data, retry).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpsse",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-sse-Stream",
-      "name": "std::http::sse::Stream",
-      "kind": "type",
-      "signature": null,
-      "description": "Active SSE stream - handler writes events through it (Rust-side).",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpsse",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-http-sse-encode-comment",
       "name": "std::http::sse::encode_comment",
       "kind": "function",
@@ -9811,44 +9450,6 @@
       "kind": "type",
       "signature": null,
       "description": "Io / Protocol / BadHandshake.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpwebsocket",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-websocket-Message",
-      "name": "std::http::websocket::Message",
-      "kind": "type",
-      "signature": null,
-      "description": "Text / Binary / Ping / Pong / Close.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdhttpwebsocket",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-http-websocket-WebSocket",
-      "name": "std::http::websocket::WebSocket",
-      "kind": "type",
-      "signature": null,
-      "description": "Accepted WebSocket connection (Rust-side framing).",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -13435,25 +13036,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-metrics-Metric",
-      "name": "std::metrics::Metric",
-      "kind": "type",
-      "signature": null,
-      "description": "Enum holding any of the three primitives for registry storage.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdmetrics",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-metrics-Registry",
       "name": "std::metrics::Registry",
       "kind": "type",
@@ -14381,25 +13963,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdnetnetip",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-net-url-Url",
-      "name": "std::net::url::Url",
-      "kind": "type",
-      "signature": null,
-      "description": "Parsed URL.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdneturl",
       "example_id": null,
       "reference_status": "catalog_only"
     },
@@ -16323,82 +15886,6 @@
       "reference_status": "catalog_only"
     },
     {
-      "id": "std-slog-Field",
-      "name": "std::slog::Field",
-      "kind": "type",
-      "signature": null,
-      "description": "Key/value pair threaded through a logger.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdslog",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-slog-JsonHandler",
-      "name": "std::slog::JsonHandler",
-      "kind": "type",
-      "signature": null,
-      "description": "JSON-lines handler.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdslog",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-slog-Logger",
-      "name": "std::slog::Logger",
-      "kind": "type",
-      "signature": null,
-      "description": "Logger handle.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdslog",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-slog-TextHandler",
-      "name": "std::slog::TextHandler",
-      "kind": "type",
-      "signature": null,
-      "description": "Line-oriented handler.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdslog",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
       "id": "std-slog-debug",
       "name": "std::slog::debug",
       "kind": "function",
@@ -17326,25 +16813,6 @@
       "limits": [],
       "cookbook_tags": [],
       "doc_anchor": "stdlib.md#stdterm",
-      "example_id": null,
-      "reference_status": "catalog_only"
-    },
-    {
-      "id": "std-testing-Runner",
-      "name": "std::testing::Runner",
-      "kind": "type",
-      "signature": null,
-      "description": "Sub-test collector.",
-      "lifecycle": "experimental",
-      "tier_support": [
-        "not_audited",
-        "not_audited",
-        "not_audited"
-      ],
-      "platform_support": "not_audited",
-      "limits": [],
-      "cookbook_tags": [],
-      "doc_anchor": "stdlib.md#stdtesting",
       "example_id": null,
       "reference_status": "catalog_only"
     },

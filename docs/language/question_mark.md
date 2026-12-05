@@ -21,8 +21,8 @@ fn add_both(a: String, b: String) -> Result<i64, errors::Error> {
 }
 
 fn main() {
-    println(add_both("3", "4"))
-    println(add_both("3", "x"))
+    println("{:?}", add_both("3", "4"))
+    println("{:?}", add_both("3", "x"))
 }
 ```
 

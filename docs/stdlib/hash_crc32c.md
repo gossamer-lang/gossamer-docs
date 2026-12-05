@@ -1,6 +1,6 @@
 # `std::hash::crc32c`
 
-CRC-32C (Castagnoli) checksums, computed with the CPU's CRC instruction where there is one.
+CRC-32C (Castagnoli) checksums, computed with the CPU's CRC instruction where there is one. They catch accidental corruption; anyone can change data and its checksum together, so they prove nothing about tampering (use `crypto::hmac`).
 
 ## Items
 

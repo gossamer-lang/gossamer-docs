@@ -21,7 +21,7 @@ fn first_even(xs: [i64]) -> Option<i64> {
 }
 
 fn main() {
-    println(first_even(#[3, 5, 8]))
+    println("{:?}", first_even(#[3, 5, 8]))
 }
 ```
 

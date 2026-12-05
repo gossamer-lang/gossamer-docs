@@ -13,7 +13,7 @@ Driver-pluggable SQL database access. No driver ships in the box; bring your own
 | `ExecResult` | `type ExecResult` | What `Driver::execute` answers: `rows_affected`, and `last_insert_id` (`None` by default) for the row id the statement assigned. |
 | `drivers` | `fn drivers() -> Vec<String>` | Lists every currently-registered driver name. |
 | `open` | `fn open(driver: String, url: String) -> Result<database::sql::Conn, errors::Error>` | Opens a database connection by driver name + URL. |
-| `Conn` | `type Conn` | Open database connection. `prepare`, `execute`, `query`, `query_each`, `begin`, `begin_with`, `ping`, `set_busy_timeout`, `interrupt`, `copy_in`, `copy_out`, `listen`, `unlisten`, `poll_notification`, `last_insert_id`, `close` (closing sweeps any cursors still open on the connection). `last_insert_id` answers the row id the most recent execute on the connection assigned, through it or a statement or transaction on it, and `None` once an execute assigns none. `copy_*`, `listen`, `unlisten`, and `poll_notification` answer an error on a driver without them. |
+| `Conn` | `type Conn` | Open database connection. `prepare`, `execute`, `query`, `query_each`, `begin`, `begin_with`, `ping`, `set_busy_timeout`, `interrupt`, `copy_in`, `copy_out`, `listen`, `unlisten`, `poll_notification`, `last_insert_id`, `close` (closing sweeps any cursors still open on the connection). A connection closes when its last reference goes, and the `Rows`, `Tx`, and `Stmt` made from it keep it open while they are in use. `last_insert_id` answers the row id the most recent execute on the connection assigned, through it or a statement or transaction on it, and `None` once an execute assigns none. `copy_*`, `listen`, `unlisten`, and `poll_notification` answer an error on a driver without them. |
 | `Tx` | `type Tx` | Active transaction. `commit`, `rollback`, `execute`, `execute_params`, `query`, `savepoint`, `release_savepoint`, `rollback_to_savepoint`, and `last_insert_id`, the connection's. |
 | `Stmt` | `type Stmt` | Prepared statement. `execute`, `query`, `close`. |
 | `Rows` | `type Rows` | Result-set cursor. `next_row`, `columns`, `close` (idempotent). Advancing frees the previous Row; a full drain reclaims everything. For early exits, `defer rows.close()`. |
@@ -21,9 +21,7 @@ Driver-pluggable SQL database access. No driver ships in the box; bring your own
 | `Value` | `type Value` | Bound or fetched value. Null / Bool / Int / Float / Text / Blob. |
 | `IsolationLevel` | `type IsolationLevel` | Default / ReadUncommitted / ReadCommitted / RepeatableRead / Serializable. Passed to `Conn::begin_with`. |
 | `Error` | `type Error` | Driver error. `Error::driver(driver, msg)` builds one; `Error::PoolExhausted` and `Error::Cancelled` are variants. |
-| `Pool` | `type Pool` | Connection pool from `pool_open` / `pool_open_with`. `acquire` (blocks up to the acquire timeout), `live`, `idle`, `close_idle`. Cheap to clone. |
-| `PoolConfig` | `type PoolConfig` | Pool tuning: `min`, `max`, `idle_timeout`, `max_lifetime`, `acquire_timeout`, `statement_cache`. Fluent `with_*` builders. |
-| `PooledConn` | `type PooledConn` | Connection checked out from a `Pool`; returned on drop. |
+| `Pool` | `type Pool` | Connection pool from `pool_open` / `pool_open_with`. `acquire` (blocks up to the acquire timeout) answers a `Conn` that goes back to the pool at `close()` or when its last reference goes; `live`, `idle`, `close_idle`. Cheap to clone. |
 | `Select` | `type Select` | Fluent SELECT builder. `Select::new(table).columns([..]).where_eq(col, sql::Value::Int(...))...render() -> String`; `.params()` returns the bound parameters. Emits Postgres-style `$N` placeholders. |
 | `migrate_up` | `fn migrate_up(conn: database::sql::Conn, dir: String) -> Result<i64, errors::Error>` | Applies pending forward-only schema migrations from a directory of `<version>_<slug>.sql` files. `migrate::up(&mut conn, dir)` is an equivalent namespaced spelling. |
 

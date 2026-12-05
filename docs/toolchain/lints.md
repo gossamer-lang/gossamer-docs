@@ -82,10 +82,10 @@ overwritten on the next run of `cargo xtask docs-lints`.
 | `GL0064` | [`signed_remainder`](#signed_remainder) | deny |
 | `GL0066` | [`split_cell_update`](#split_cell_update) | warn |
 | `GL0070` | [`mutex_around_cell`](#mutex_around_cell) | warn |
+| `GL0080` | [`panic_under_lock`](#panic_under_lock) | warn |
 | `GL0069` | [`day_duration`](#day_duration) | warn |
 | `GL0068` | [`unwrap_used`](#unwrap_used) | warn |
 | `GL0055` | [`undeclared_return_value`](#undeclared_return_value) | warn |
-| `GL0067` | [`option_rendered`](#option_rendered) | warn |
 
 ## `unused_variable`
 
@@ -570,6 +570,17 @@ order, to stay clear of a deadlock. Do the whole change in one
 `counter.update(|value| ..)` and drop the `Mutex`. A section that
 also does other work, such as writing a file, is not reported.
 
+## `panic_under_lock`
+
+A panic that can run while a `sync::Mutex` is held, after one
+`sync::MutexCell` was written and before the section writes another:
+`let g = lock.lock()`, `debits.update(..)`, a `panic(..)`, then
+`credits.update(..)`. The panic leaves `debits` changed and
+`credits` not, and poisons the lock. Keep both values in one
+`MutexCell` of a struct and change them in one `update`, which
+stores nothing when its closure panics. A panic after the guard's
+`unlock()`, or before any write, is not reported.
+
 ## `day_duration`
 
 A whole number of days, as a `Duration`, added to or taken from a
@@ -592,14 +603,4 @@ A signature with no return type answers a unit, so the value the
 body's tail expression produces is discarded and the caller reads
 the unit the signature promises. Return it with `-> T`, or write
 `-> ()` to say the discard is deliberate.
-
-## `option_rendered`
-
-An `Option` is rendered with `{}` alongside other text, in an f-string
-or a `println` / `format` template. When the value is `None`, the
-output contains the word `None`; when it is present, it contains
-`Some(..)`. An `Option` printed by itself, as in `println(opt)`, is
-not flagged. Choose a user-facing value with `name.unwrap_or("guest")`,
-`if let Some(n) = name`, or `match name`. Use `{name:?}` to show the
-explicit `Some(...)` or `None` form.
 

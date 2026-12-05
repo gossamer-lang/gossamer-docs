@@ -1,6 +1,6 @@
 # `std::hash::adler32`
 
-Adler-32 checksums.
+Adler-32 checksums. They catch accidental corruption; anyone can change data and its checksum together, so they prove nothing about tampering (use `crypto::hmac`).
 
 ## Items
 

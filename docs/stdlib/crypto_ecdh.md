@@ -2,7 +2,7 @@
 
 Status: experimental
 
-Key agreement over X25519 (RFC 7748), P-256, and P-384 with static or ephemeral keys, answering a `SharedSecret` meant for HKDF.
+Key agreement over X25519 (RFC 7748), P-256, and P-384 with static or ephemeral keys, answering a `SharedSecret` meant for HKDF. A future quantum computer could recover a secret agreed this way from a recorded exchange; `crypto::xwing` agrees one that stays secret.
 
 ## Items
 

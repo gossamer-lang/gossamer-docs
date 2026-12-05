@@ -54,14 +54,16 @@ To write a literal brace, double it: `{{` and `}}`.
 
 ## Printing any value
 
-`{}` prints any value, including collections, structs, enums, and `Option`s,
-in the same form you would write to build it:
+`{}` prints any value but an `Option` or a `Result`, including collections,
+structs, and enums, in the same form you would write to build it. An `Option`
+inside a collection keeps that form; one on its own has no `{}` text, so take
+the value out first, or write `{x:?}` to show `Some(..)` or `None`:
 
-<!-- output: #[1, 2] {"ada": 1} Some("x") (3, 4) -->
+<!-- output: #[1, 2] {"ada": 1} #[Some("x")] (3, 4) -->
 ```gossamer
 let scores = { "ada": 1 }
 let point = (3, 4)
-println(f"{#[1, 2]} {scores} {Some("x")} {point}")
+println(f"{#[1, 2]} {scores} {#[Some("x")]} {point}")
 ```
 
 ## Multi-line strings
@@ -123,8 +125,8 @@ text is not a valid number:
 
 <!-- output: Some(42)\nNone\n0 -->
 ```gossamer
-println("42".to_i64())
-println("forty".to_i64())
+println("{:?}", "42".to_i64())
+println("{:?}", "forty".to_i64())
 println("forty".to_i64().unwrap_or(0))
 ```
 

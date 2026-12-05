@@ -9,8 +9,6 @@ RFC 6455 WebSocket support. Server-side accept + send_text / send_binary / ping 
 | Item | Signature | Description |
 |---|---|---|
 | `Conn` | `type Conn` | An open connection, from `connect` or handed to a `serve` handler's `fn handle(&self, ws: Conn)`. Every copy shares the one connection, which closes at `close` or with the last copy. |
-| `WebSocket` | `type WebSocket` | Accepted WebSocket connection (Rust-side framing). |
-| `Message` | `type Message` | Text / Binary / Ping / Pong / Close. |
 | `accept` | `fn accept(request: http::Request) -> Result<http::Response, errors::Error>` | Validate a WebSocket upgrade request and answer the 101 Switching Protocols response that completes the handshake. |
 | `Error` | `type Error` | Io / Protocol / BadHandshake. |
 | `accept_key` | `fn accept_key(key: String) -> String` | Compute RFC 6455 Sec-WebSocket-Accept from a client nonce. Available in interp + compiled. |

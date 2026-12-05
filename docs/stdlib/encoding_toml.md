@@ -45,7 +45,7 @@ fn main() -> Result<(), errors::Error> {
     let config = toml::decode::<Config>("name = \"billing\"\n[database]\nurl = \"pg://db\"\npool = 16\n")?
     print(toml::encode(config)?)                 // owner is None, so it is left out
     let doc = toml::parse("b = 1\na = [true]\n")?
-    println(f"{json::keys(doc)}")
+    println(f"{json::keys(doc):?}")
     Ok(())
 }
 ```

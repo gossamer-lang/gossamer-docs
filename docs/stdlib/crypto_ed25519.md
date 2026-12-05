@@ -1,6 +1,6 @@
 # `std::crypto::ed25519`
 
-Ed25519 digital signatures.
+Ed25519 digital signatures. A classical signature, sound today; a large quantum computer could forge one, so a signature that must stay valid for decades calls for ML-DSA (FIPS 204), which std does not offer yet.
 
 ## Items
 

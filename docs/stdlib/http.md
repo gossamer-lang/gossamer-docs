@@ -10,9 +10,6 @@ HTTP/1.1 and HTTP/2 client and server. HTTP/2 negotiates via ALPN over TLS autom
 |---|---|---|
 | `Request` | `type Request` | HTTP request value passed to a handler. Fields: `method`, `path`, `query`, `query_pairs`, `headers`, `body`, `raw_body`, `peer_addr`. |
 | `Response` | `type Response` | HTTP response value returned from a handler. |
-| `Method` | `type Method` | HTTP method enumeration. |
-| `StatusCode` | `type StatusCode` | HTTP status code. |
-| `Headers` | `type Headers` | Case-insensitive header map. |
 | `Server` | `type Server` | A configured server. `http::serve(addr, handler)` keeps every default; build a `Server` when a deployment needs its own budgets, its bound address read back, or a shutdown it drives. Setters chain and answer the server: `read_header_timeout_ms`, `read_body_timeout_ms`, `write_timeout_ms`, `idle_timeout_ms`, `request_timeout_ms`, `max_header_bytes`, `max_body_bytes`, `max_connections`, `server_name`. Then `listen(addr) -> Result<(), Error>` binds - so `addr() -> String` reads back a port-0 assignment before `serve(handler)` blocks - and `shutdown(deadline_ms) -> bool` stops accepting and waits for in-flight requests, answering whether the drain finished. |
 | `serve` | `fn serve(addr: String, handler: http::Handler) -> Result<(), errors::Error>` | Convenience: bind and serve an HTTP handler. `Result<(), Error>` - a bind failure is an Err value. |
 | `serve_tls_config` | `fn serve_tls_config(addr: String, config: tls::ServerConfig, handler: http::Handler) -> Result<(), errors::Error>` | TLS-terminating server over a live `tls::ServerConfig`: `serve_tls_config(addr, config, handler) -> Result<(), Error>`. Client-certificate authentication, SNI certificates, and certificate reloads apply as the configuration says, each new connection reading its current state. |
@@ -30,14 +27,8 @@ HTTP/1.1 and HTTP/2 client and server. HTTP/2 negotiates via ALPN over TLS autom
 | `options` | `fn options(url: String, headers: Vec<(String, String)>) -> Result<http::Response, errors::Error>` | One-shot OPTIONS: `(url, headers) -> Result<Response, Error>`. |
 | `Http2Handler` | `trait Http2Handler` | Bounded-body HTTP/2 handler: serve(Request) -> Response. |
 | `Http2StreamingHandler` | `trait Http2StreamingHandler` | Chunked-body HTTP/2 handler: serve(Request, StreamingResponseWriter) -> Result. |
-| `StreamingResponseWriter` | `type StreamingResponseWriter` | Streaming HTTP/2 response writer; set_status / header / write_chunk / finish. |
 | `Http2Config` | `type Http2Config` | Per-connection HTTP/2 tuning (window sizes, max concurrent streams, frame caps). |
-| `Http2ServerHandle` | `type Http2ServerHandle` | Handle to a running HTTP/2 connection for shutdown / in-flight counts. |
-| `Http2Error` | `type Http2Error` | HTTP/2 server error: Io, Protocol, Handler. |
 | `serve_h2c` | `fn serve_h2c(addr: String, handler: http::Handler) -> Result<(), errors::Error>` | Bind a plain-TCP listener and serve h2c (HTTP/2 cleartext). |
-| `Trailers` | `type Trailers` | HTTP/2 trailing HEADERS (alias for Headers) - used by `ResponseWriter::write_trailers` and `Request::trailers`. |
-| `PushOptions` | `type PushOptions` | Prioritization knobs for `ResponseWriter::push_promise` (weight, depends_on, exclusive). |
-| `PushStream` | `type PushStream` | Server-initiated push stream returned by `ResponseWriter::push_promise`. Supports send_head / write / write_trailers / end. |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->
 

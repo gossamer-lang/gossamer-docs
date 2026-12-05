@@ -42,7 +42,7 @@ fn main() -> Result<(), errors::Error> {
     let steps = yaml::decode::<Vec<Step>>("- name: build\n  run: make\n")?
     print(yaml::encode(steps[0])?)
     let docs = yaml::parse_all("kind: a\n---\nkind: b\n")?
-    println(f"{json::get(docs[1], "kind")}")
+    println(f"{json::get(docs[1], "kind"):?}")
     print(yaml::encode_all(docs)?)
     Ok(())
 }

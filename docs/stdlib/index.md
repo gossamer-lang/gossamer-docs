@@ -20,13 +20,13 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::context`](context.md) | Request-scoped cancellation, deadlines, and timeouts. |
 | [`std::crypto::aead`](crypto_aead.md) | Authenticated encryption with associated data. |
 | [`std::crypto::blake3`](crypto_blake3.md) | BLAKE3 hashing. |
-| [`std::crypto::ecdh`](crypto_ecdh.md) | Key agreement over X25519 (RFC 7748), P-256, and P-384 with static or ephemeral keys, answering a `SharedSecret` meant for HKDF. |
+| [`std::crypto::ecdh`](crypto_ecdh.md) | Key agreement over X25519 (RFC 7748), P-256, and P-384 with static or ephemeral keys, answering a `SharedSecret` meant for HKDF. A future quantum computer could recover a secret agreed this way from a recorded exchange; `crypto::xwing` agrees one that stays secret. |
 | [`std::crypto::ecdsa`](crypto_ecdsa.md) | ECDSA over the NIST P-256 curve. |
-| [`std::crypto::ed25519`](crypto_ed25519.md) | Ed25519 digital signatures. |
+| [`std::crypto::ed25519`](crypto_ed25519.md) | Ed25519 digital signatures. A classical signature, sound today; a large quantum computer could forge one, so a signature that must stay valid for decades calls for ML-DSA (FIPS 204), which std does not offer yet. |
 | [`std::crypto::hmac`](crypto_hmac.md) | HMAC-SHA-256 keyed MACs. |
 | [`std::crypto::insecure`](crypto_insecure.md) | Legacy / broken hashes (MD5, SHA-1). Compat only - never use for new code. |
 | [`std::crypto::kdf`](crypto_kdf.md) | Password-based key-derivation functions. |
-| [`std::crypto::mlkem`](crypto_mlkem.md) | ML-KEM-768 and ML-KEM-1024 key encapsulation (FIPS 203), answering a `SharedSecret` meant for HKDF. |
+| [`std::crypto::mlkem`](crypto_mlkem.md) | ML-KEM-768 and ML-KEM-1024 key encapsulation (FIPS 203), answering a `SharedSecret` meant for HKDF. For a key exchange, `crypto::xwing` combines ML-KEM-768 with X25519. |
 | [`std::crypto::password`](crypto_password.md) | Argon2id password hashing facade: PHC-string hash / verify / re-hash policy. |
 | [`std::crypto::rand`](crypto_rand.md) | Secure random bytes from the host CSPRNG. |
 | [`std::crypto::rsa`](crypto_rsa.md) | RSA signatures over SHA-256: PKCS#1 v1.5 (`RS256`) and PSS (`PS256`), with keys in PEM. Keys are imported, not generated. |
@@ -37,6 +37,7 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::crypto::sha512`](crypto_sha512.md) | SHA-512 hashing. |
 | [`std::crypto::subtle`](crypto_subtle.md) | Constant-time comparison helpers. |
 | [`std::crypto::x509`](crypto_x509.md) | X.509 certificate parsing. |
+| [`std::crypto::xwing`](crypto_xwing.md) | Post-quantum hybrid key encapsulation: X-Wing, ML-KEM-768 combined with X25519, secure while either holds. The way to agree a key that must stay secret against a future quantum computer. |
 | [`std::database::sql`](database_sql.md) | Driver-pluggable SQL database access. No driver ships in the box; bring your own (Postgres, MySQL, SQLite, ...) by registering one at startup. |
 | [`std::encoding::ascii85`](encoding_ascii85.md) | ASCII85 / base85 encode / decode. |
 | [`std::encoding::base32`](encoding_base32.md) | RFC 4648 base32 (uppercase) encode / decode. |
@@ -55,19 +56,19 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::flag`](flag.md) | Batteries-included CLI argument parsing. |
 | [`std::fmt`](fmt.md) | Formatted printing and string interpolation. |
 | [`std::fs`](fs.md) | Filesystem reading, writing, and traversal (Rust std::fs shape). |
-| [`std::hash::adler32`](hash_adler32.md) | Adler-32 checksums. |
-| [`std::hash::crc32`](hash_crc32.md) | CRC-32 (IEEE) checksums. |
-| [`std::hash::crc32c`](hash_crc32c.md) | CRC-32C (Castagnoli) checksums, computed with the CPU's CRC instruction where there is one. |
-| [`std::hash::fnv`](hash_fnv.md) | FNV-1a non-cryptographic hash (32-bit, 64-bit). |
+| [`std::hash::adler32`](hash_adler32.md) | Adler-32 checksums. They catch accidental corruption; anyone can change data and its checksum together, so they prove nothing about tampering (use `crypto::hmac`). |
+| [`std::hash::crc32`](hash_crc32.md) | CRC-32 (IEEE) checksums. They catch accidental corruption; anyone can change data and its checksum together, so they prove nothing about tampering (use `crypto::hmac`). |
+| [`std::hash::crc32c`](hash_crc32c.md) | CRC-32C (Castagnoli) checksums, computed with the CPU's CRC instruction where there is one. They catch accidental corruption; anyone can change data and its checksum together, so they prove nothing about tampering (use `crypto::hmac`). |
+| [`std::hash::fnv`](hash_fnv.md) | FNV-1a non-cryptographic hash (32-bit, 64-bit). It spreads keys and catches accidental changes; anyone can craft input with a chosen hash, so it proves nothing about tampering (use `crypto::hmac`). |
 | [`std::html`](html.md) | HTML escaping, and parsing into a document tree, CSS selection, and tokens. |
 | [`std::html::template`](html_template.md) | Context-aware HTML templates with auto-escape (text/attr/URL/JS). The context classifier is heuristic - sound for typical server-rendered responses but NOT a content-security-policy substitute; sanitize untrusted HTML fragments with a dedicated sanitizer. |
 | [`std::http`](http.md) | HTTP/1.1 and HTTP/2 client and server. HTTP/2 negotiates via ALPN over TLS automatically (Go-style); h2c entry points are explicit. Write a handler as a cohort and an arena: `cohort { }` joins or cancels every goroutine the request spawned before the response is written, and its first child failure becomes the block's `Err` for the handler to turn into a status; `arena { }` bump-allocates what the request builds and frees it wholesale on every exit path, with escape checked at compile time. Dependency injection is closure capture - build the router from closures capturing the pool and the configuration. |
 | [`std::http::chunked`](http_chunked.md) | RFC 7230 §4.1 chunked transfer-encoding reader and writer. |
-| [`std::http::cookie`](http_cookie.md) | RFC 6265 cookie parser and Set-Cookie builder. |
+| [`std::http::cookie`](http_cookie.md) | RFC 6265 Cookie header parsing and Set-Cookie values. |
 | [`std::http::form`](http_form.md) | application/x-www-form-urlencoded parser and builder. |
 | [`std::http::health`](http_health.md) | Liveness and readiness endpoints are ordinary handlers over `std::lifecycle`: answer 200 from a liveness route, and 200/503 from `lifecycle::is_ready()` on a readiness route, which drops to false on its own when shutdown begins. A probe registry with per-check timeouts belongs in an application package. |
 | [`std::http::middleware`](http_middleware.md) | Composable middleware: request_id, cors, security_headers, hsts, cache_control, etag, rate_limit, body_limit, timeout, compress_gzip, logger, recoverer, basic_auth, bearer_auth, safe_defaults. |
-| [`std::http::multipart`](http_multipart.md) | RFC 7578 multipart/form-data streaming parser. |
+| [`std::http::multipart`](http_multipart.md) | RFC 7578 multipart/form-data parser. |
 | [`std::http::native_client`](http_native_client.md) | Goroutine-driven HTTP/1.1 client over std::net (no ureq, no blocking pool). |
 | [`std::http::proxy`](http_proxy.md) | Reverse proxy on top of http::Client. Director-style request mutator + hop-by-hop strip + error handler. |
 | [`std::http::query`](http_query.md) | A request's query string is already parsed: read `request.query` for the raw text and `request.query_pairs` for the decoded name/value pairs. |

@@ -26,7 +26,7 @@ which may be none.
 let mut m: BTreeMap<String, i64> = { "cy": 3, "ana": 9, "bo": 5 }
 let middle: Vec<(String, i64)> = m.range("b".."d").collect()
 println(middle)
-println(m.pop_first())
+println("{:?}", m.pop_first())
 ```
 
 A key or element type that writes its own `cmp` is ordered by that body
@@ -41,7 +41,7 @@ impl Ord for Ranked {
 let mut best: BTreeMap<Ranked, String> = BTreeMap::new()
 best.insert(Ranked { x: 1 }, "one")
 best.insert(Ranked { x: 3 }, "three")
-println(best.first_key_value())
+println("{:?}", best.first_key_value())
 ```
 
 Every tier runs the same tree, so the order and every range answer the same

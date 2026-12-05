@@ -28,7 +28,7 @@ use {std::encoding::xml, std::errors}
 
 fn main() -> Result<(), errors::Error> {
     let tree = xml::parse("<note id=\"7\"><to>Tove</to></note>")?
-    println(f"{tree.get("name")}")                 // Some("note")
+    println(f"{tree.get("name"):?}")                 // Some("note")
     println(xml::encode(tree)?)
     println(f"{xml::is_valid("<a>")}")             // false
     Ok(())

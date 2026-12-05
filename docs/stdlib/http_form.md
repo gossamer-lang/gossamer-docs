@@ -9,6 +9,5 @@ application/x-www-form-urlencoded parser and builder.
 | Item | Signature | Description |
 |---|---|---|
 | `Form` | `type Form` | Parsed url-encoded body, queryable by field name. |
-| `FormBuilder` | `type FormBuilder` | Builder for url-encoded request bodies. |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->

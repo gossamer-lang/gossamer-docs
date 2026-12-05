@@ -1,6 +1,6 @@
 # `std::hash::fnv`
 
-FNV-1a non-cryptographic hash (32-bit, 64-bit).
+FNV-1a non-cryptographic hash (32-bit, 64-bit). It spreads keys and catches accidental changes; anyone can craft input with a chosen hash, so it proves nothing about tampering (use `crypto::hmac`).
 
 ## Items
 

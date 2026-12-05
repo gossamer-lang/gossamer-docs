@@ -169,7 +169,7 @@ prints the same text. This page is generated from
 | [`GT0064`](#gt0064) | Types | A value from a `#[must_use]` function, or of a `#[must_use]` type, was used as a statement and discarded. |
 | [`GT0065`](#gt0065) | Types | A struct field was read or written from outside the module that declares the struct, and the field is not `pub`. |
 | [`GT0066`](#gt0066) | Types | `.into()` was written between two types with no conversion behind it. |
-| [`GT0067`](#gt0067) | Types | A `for` loop's subject was a `Result` or an `Option`. |
+| [`GT0067`](#gt0067) | Types | A `for` loop's subject is not a sequence. |
 | [`GT0068`](#gt0068) | Types | A `Deque`, `Queue`, `Stack`, `MaxHeap`, or `MinHeap` named an element it cannot hold. |
 | [`GT0069`](#gt0069) | Types | A parameter wrote `&` in its pattern rather than in its type. |
 | [`GT0070`](#gt0070) | Types | An `impl` header named a trait nothing declares. |
@@ -250,6 +250,9 @@ prints the same text. This page is generated from
 | [`GT0148`](#gt0148) | Types | A negative index the compiler can evaluate (a literal, a `const`, an immutable binding a constant initializes, or arithmetic on them) on a `Vec`, a slice, or a `String`: `xs[-1]`. |
 | [`GT0149`](#gt0149) | Types | An index of a `Vec`, a slice, an array, or a `String` that is not an integer: `xs[1.5]`, `xs[true]`, `xs["a"]`. |
 | [`GT0150`](#gt0150) | Types | A variant's discriminant (`A = 5`) that is not an integer constant, that repeats another variant's value, or that sits on an enum whose variants carry fields. |
+| [`GT0151`](#gt0151) | Types | A standard-library name written as a type that is not one: a constant such as `math::PI`, or a name from the runtime's own API that no Gossamer value has. |
+| [`GT0152`](#gt0152) | Types | An `Option` or a `Result` rendered as text: a `{}` placeholder, `println(x)`, `format("{}", x)`, or `x.to_string()`. |
+| [`GT0153`](#gt0153) | Types | A call passes `&mut` to an element of a binding (`&mut grid[i]`, `&mut grid[i].cells`, a mutating method on `grid[i]`) and, in the same call, something that uses the binding while the callee holds the element: a closure argument that captures it, or another `&mut` into it. |
 | [`GX0001`](#gx0001) | Runtime | An operation received a value of an incompatible type. |
 | [`GX0002`](#gx0002) | Runtime | A name resolved at parse/resolve time to nothing callable at runtime. |
 | [`GX0003`](#gx0003) | Runtime | A call supplied the wrong number of arguments for the callee's declared arity. |
@@ -1695,11 +1698,14 @@ it.
 
 **Types**
 
-A `for` loop's subject was a `Result` or an `Option`. Neither is a
-sequence: it holds at most one value and carries no element type,
-so the loop binds nothing and its body runs zero times. Take the
-value out first - with `?`, a `match`, `if let Some(v) = ..`, or
-`unwrap_or(..)` - and iterate that.
+A `for` loop's subject is not a sequence. A `Result` or an `Option`
+holds at most one value and carries no element type: take the value
+out first - with `?`, a `match`, `if let Some(v) = ..`, or
+`unwrap_or(..)` - and iterate that. A `Deque`, `Queue`, `Stack`,
+`MaxHeap`, or `MinHeap` is walked by taking its elements in turn:
+`while let Some(x) = q.pop() { .. }` (`pop_front` on a `Deque`). Any
+other type is walked through its `next`: implement `Iterator` for
+it, or loop over one of its fields.
 
 ## `GT0068` <a id="gt0068"></a>
 
@@ -2591,6 +2597,50 @@ variants carry fields. A discriminant is the number `as` converts
 the variant to; a variant without one takes the value after the
 variant before it, counting from 0. Give each variant a distinct
 constant, or drop the discriminants and match on the variants.
+
+## `GT0151` <a id="gt0151"></a>
+
+**Types**
+
+A standard-library name written as a type that is not one: a
+constant such as `math::PI`, or a name from the runtime's own API
+that no Gossamer value has. Write the type the value has instead:
+`i64` for a signal or a `time::SystemTime`, `json::Value` for a
+parsed YAML document, `String` for a middleware configuration,
+and `(Sender<T>, Receiver<T>)` for a channel.
+
+## `GT0152` <a id="gt0152"></a>
+
+**Types**
+
+An `Option` or a `Result` rendered as text: a `{}` placeholder,
+`println(x)`, `format("{}", x)`, or `x.to_string()`. Neither has text of
+its own, since `None` or `Err(..)` would print as those words in
+the middle of the output. Take the value out first with
+`x.unwrap_or(..)`, `if let Some(v) = x`, `match x`, or `x?`, or write
+`{x:?}` to show `Some(..)`, `None`, `Ok(..)`, or `Err(..)` on purpose;
+`gos check --fix` writes `{x:?}` when no type inside the value has an
+`impl Display` of its own. A value inside a collection or a struct
+keeps printing as it is built (`#[Some(1), None]`). A generic
+function that renders its type parameter with `{}` is checked at
+each call: the call that makes the parameter an `Option` or a
+`Result` is reported, with the line that renders it.
+
+## `GT0153` <a id="gt0153"></a>
+
+**Types**
+
+A call passes `&mut` to an element of a binding (`&mut grid[i]`,
+`&mut grid[i].cells`, a mutating method on `grid[i]`) and, in the
+same call, something that uses the binding while the callee holds
+the element: a closure argument that captures it, or another `&mut`
+into it. The element is the callee's alone until the call returns,
+so the binding may not be read, written, resized, or borrowed again
+through anything else during it. A plain argument such as
+`grid.len()` is read before the call starts and is allowed. Read what
+the call needs into a binding first, or split it into two calls. A
+use only execution can show, through a closure stored earlier,
+stops the program with the same message.
 
 ## `GX0001` <a id="gx0001"></a>
 

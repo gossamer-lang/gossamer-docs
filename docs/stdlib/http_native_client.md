@@ -8,7 +8,6 @@ Goroutine-driven HTTP/1.1 client over std::net (no ureq, no blocking pool).
 
 | Item | Signature | Description |
 |---|---|---|
-| `Client` | `type Client` | Native h1 client (Rust-side; full builder surface). |
 | `Error` | `type Error` | Connect / Tls / Http / Redirect / Timeout / Io. |
 | `get` | `fn get(url: String) -> Result<http::Response, errors::Error>` | One-shot GET → Result<Response, Error>. Interp tier (compiled tier shares http::get). |
 | `post` | `fn post(url: String, body: Vec<u8>, content_type: String) -> Result<http::Response, errors::Error>` | One-shot POST: `(url, body, content_type)`. Interp tier. |

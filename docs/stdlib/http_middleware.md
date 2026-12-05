@@ -9,7 +9,6 @@ Composable middleware: request_id, cors, security_headers, hsts, cache_control, 
 | Item | Signature | Description |
 |---|---|---|
 | `Handler` | `trait Handler` | Anything serving (Request, Params) -> Response. |
-| `Chain` | `type Chain` | Helper for composing middleware in a single value. |
 | `new_request_id` | `fn new_request_id() -> String` | Generate a process-monotonic request id string. Available in interp + compiled. |
 | `tag` | `fn tag(handler: http::Handler) -> http::Handler` | Wrap a handler (`tag(inner) -> Handler`), prepending `mw:` to each response body. Deterministic composition primitive; available in interp + compiled. |
 | `accepts_gzip` | `fn accepts_gzip(request: http::Request) -> bool` | Check an Accept-Encoding header for a gzip token. Available in interp + compiled. |

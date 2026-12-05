@@ -41,7 +41,7 @@ Write a map with `{key: value, ...}`. `{}` is an empty map.
 let mut ages = { "ada": 36, "bob": 25 }
 ages["cy"] = 41
 println(ages["ada"])
-println(ages.get("zed"))
+println("{:?}", ages.get("zed"))
 println(ages.len())
 ```
 

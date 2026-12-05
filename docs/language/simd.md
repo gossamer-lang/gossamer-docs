@@ -121,7 +121,7 @@ fn find_byte(hay: [u8], needle: u8) -> Option<i64> {
 
 fn main() {
     let text = "find the comma, past sixteen bytes"
-    println(find_byte(text.bytes(), 44))  // Some(14)
+    println("{:?}", find_byte(text.bytes(), 44))  // Some(14)
 }
 ```
 
