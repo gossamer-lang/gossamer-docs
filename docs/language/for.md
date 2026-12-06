@@ -14,9 +14,8 @@ visits:
 fn main() {
     let mut xs = #[1, 2, 2, 3]
     for x in xs {
-        if x == 2 {
-            let at = xs.iter().position(|y| y == x).unwrap()
-            xs.remove(at).unwrap()
+        if x == 2 && let Some(at) = xs.iter().position(|y| y == x) {
+            let _ = xs.remove(at)
         }
     }
     println(xs)  // #[1, 3]

@@ -128,7 +128,7 @@ anywhere in the argument list, not a fixed end.
 ```
 
 ```gos
-#[1, 2, 3, 4].filter(|n: i64| n % 2 == 0).sum_by(|n: i64| n * n)
+#[1, 2, 3, 4].filter(|n| n % 2 == 0).sum_by(|n| n * n)
 ```
 
 Naming the slot is what lets one operator serve any callee, whatever
@@ -324,7 +324,7 @@ wrapping is written where it is intended.
 | --- | --- |
 | `a + b`, `a - b`, `a * b` (unchecked) | `a +% b`, `a -% b`, `a *% b` |
 | `Checked.(+)` / `open Checked` | `a + b` (panics on overflow) |
-| `hash <- hash * 16777619u` | `hash *%= 16777619` |
+| `hash <- hash * 16777619u` | `hash *%= 16_777_619` |
 | `^^^`, `<<<`, `>>>` | `^`, `<<`, `>>` |
 | `uint32 b`, `2166136261u` | `b as u32`, a `u32` binding |
 
@@ -340,16 +340,16 @@ let nextSeed (seed: int64) = seed * 6364136223846793005L + 1442695040888963407L
 
 ```gos
 fn fnv1a(data: String) -> u32 {
-    let mut hash: u32 = 2166136261
+    let mut hash: u32 = 2_166_136_261
     for b in data.bytes() {
         hash ^= b as u32
-        hash *%= 16777619
+        hash *%= 16_777_619
     }
     hash
 }
 
 fn next_seed(seed: i64) -> i64 {
-    seed *% 6364136223846793005 +% 1442695040888963407
+    seed *% 6_364_136_223_846_793_005 +% 1_442_695_040_888_963_407
 }
 ```
 

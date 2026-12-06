@@ -422,10 +422,10 @@ fn fnv1a(data: &[u8]) -> u32 {
 
 ```gos
 fn fnv1a(data: String) -> u32 {
-    let mut hash: u32 = 2166136261
+    let mut hash: u32 = 2_166_136_261
     for b in data.bytes() {
         hash ^= b as u32
-        hash *%= 16777619
+        hash *%= 16_777_619
     }
     hash
 }

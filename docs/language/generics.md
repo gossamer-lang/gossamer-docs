@@ -2,7 +2,7 @@
 
 Status: experimental
 
-Type and const parameters on functions, impls, structs, and enums. A const parameter is a value inside the item that declares it (`N as i64`, `[0; N]`), taken from an array argument's length, a turbofish, an array field or payload, or the type the context expects.
+Type and const parameters on functions, impls, structs, and enums. A const parameter is a value inside the item that declares it (`N`, `[0; N]`), taken from an array argument's length, a turbofish, an array field or payload, or the type the context expects.
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->
 
@@ -69,7 +69,7 @@ structs, and arrays of generic structs all work.
 ## Const generic parameters
 
 A `const N: usize` parameter is a value inside the item that declares it. A
-function reads it (`N as i64`), builds a fixed array from it (`[0; N]`), and
+function reads it (`N`), builds a fixed array from it (`[0; N]`), and
 answers one (`-> [i64; N]`):
 
 ```gossamer
@@ -84,7 +84,7 @@ fn zeros<const N: usize>() -> [i64; N] {
 }
 
 fn describe<const N: usize>(xs: [i64; N]) -> String {
-    format("{} values summing to {}", N as i64, sum(xs))
+    format("{} values summing to {}", N, sum(xs))
 }
 
 fn main() {
@@ -124,13 +124,13 @@ struct Ring<const N: usize> {
 }
 
 impl<const N: usize> Ring<N> {
-    fn capacity(&self) -> i64 {
-        N as i64
+    fn capacity(&self) -> usize {
+        N
     }
 
     fn push(&mut self, value: i64) {
         self.items[self.head] = value
-        self.head = (self.head + 1) % (N as i64)
+        self.head = (self.head + 1) % self.items.len()
     }
 }
 

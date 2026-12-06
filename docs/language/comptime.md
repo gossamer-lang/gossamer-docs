@@ -252,3 +252,23 @@ reflection-driven `autoderive` shape yourself, but the built-in
 `json::encode` / `json::decode` serializers remain built in (not yet
 re-expressed as comptime library code); `comptime { json::encode(value) }`
 runs them at build time. See `SPEC.md` section 14.
+
+## Embedding a file
+
+A `comptime` block can read a file, which puts its contents in the program as
+a constant. The path is relative to the source file that names it, so the
+program finds it wherever it is built from. This is how an HTML page or a SQL
+schema lives in its own file:
+
+<!-- fragment -->
+```gossamer
+use std::{errors, fs, html::template}
+
+const PAGE: String = comptime { fs::read_to_string("page.html").unwrap() }
+
+fn render(items: Vec<String>) -> Result<String, errors::Error> {
+    template::render(PAGE, items)
+}
+```
+
+A missing file stops the build with the read error.

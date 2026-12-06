@@ -13,16 +13,17 @@ program calls. Each call sits in an `unsafe { }` block, which is where the
 program says it vouches for what native code does with its arguments.
 
 ```gossamer
-use std::ffi
+use std::{errors, ffi}
 
 unsafe extern "C" {
     fn abs(x: ffi::c_int) -> ffi::c_int
     fn strlen(text: [u8]) -> ffi::size_t
 }
 
-fn main() {
-    let text = ffi::cstring("hello").unwrap()
+fn main() -> Result<(), errors::Error> {
+    let text = ffi::cstring("hello")?
     println(f"{unsafe { abs(-3) }} {unsafe { strlen(text) }}")  // 3 5
+    Ok(())
 }
 ```
 

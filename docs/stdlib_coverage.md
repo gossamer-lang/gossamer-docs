@@ -13,10 +13,10 @@ evidence visible.
 
 | Module | Lifecycle | Items | Interp evidence | Compiled evidence | Test evidence | Notes |
 |--------|-----------|------:|-----------------|-------------------|---------------|-------|
-| `std::fmt` | stable | 7 | module-only | module-only | module-only | println / print / eprintln / eprint / format / write / writeln. |
-| `std::io` | experimental | 21 | module-only | module-only | module-only | stdout, stderr, stdin, write, write_byte, write_byte_array, flush, read_line, read_to_string. |
-| `std::os` | experimental | 3 | module-only | module-only | module-only | args, env, exit, read_file, write_file, mkdir, mkdir_all, read_dir. |
-| `std::os::signal` | experimental | 15 | module-only | module-only | module-only | on(signum) + Notifier::wait/try_wait. Wired through interp builtins, MIR lower, and C ABI. |
+| `std::fmt` | stable | 7 | module-only | module-only | module-only | println, print, eprintln, eprint, format, and the Display and Debug traits. |
+| `std::io` | experimental | 21 | module-only | module-only | module-only | stdin, stdout, stderr, Reader and Writer, read_all, copy, pipes, and in-memory streams. |
+| `std::os` | experimental | 3 | module-only | module-only | module-only | family, arch, hostname. |
+| `std::os::signal` | experimental | 15 | module-only | module-only | module-only | on(signal), and Notifier wait, try_wait, and stop. |
 | `std::os::fd` | experimental | 4 | none | none | none | No module-level evidence record. |
 | `std::ffi` | experimental | 49 | none | none | none | No module-level evidence record. |
 | `std::term` | experimental | 10 | none | none | none | No module-level evidence record. |
@@ -26,38 +26,38 @@ evidence visible.
 | `std::strings` | experimental | 7 | module-only | module-only | module-only | shell_split, shell_quote, shell_join, and the byte-offset searches byte_find, byte_rfind, byte_offset, char_index. |
 | `std::strconv` | experimental | 8 | module-only | module-only | module-only | parse_i64, parse_u64, parse_f64, parse_bool, radix parsing and formatting, quote, unquote. |
 | `std::collections` | experimental | 12 | module-only | module-only | module-only | Vec, Map, Set, Deque, Queue, Stack, heaps, and ordered maps/sets. |
-| `std::net` | experimental | 13 | module-only | module-only | module-only | TcpListener, TcpStream. UdpSocket partial. |
-| `std::http` | experimental | 21 | module-only | module-only | module-only | HTTP/1.1 + HTTP/2 server + client (push + trailers). |
-| `std::encoding::json` | experimental | 29 | module-only | module-only | module-only | encode + decode + Value. |
-| `std::sync` | experimental | 20 | module-only | module-only | module-only | Mutex, WaitGroup, AtomicI64. RwLock, Once partial. |
-| `std::time` | experimental | 27 | module-only | module-only | module-only | now, sleep, format_rfc3339, parse_rfc3339. |
-| `std::panic` | experimental | 1 | module-only | module-only | module-only | panic + catch_unwind. |
+| `std::net` | experimental | 13 | module-only | module-only | module-only | TcpListener, TcpStream, UnixListener, UnixStream, UdpSocket (partial), and DNS lookups. |
+| `std::http` | experimental | 21 | module-only | module-only | module-only | HTTP/1.1 and HTTP/2 server and client, TLS, streaming responses, push, and trailers. |
+| `std::encoding::json` | experimental | 29 | module-only | module-only | module-only | encode, decode, parse, Value, pointer, and the streaming Decoder. |
+| `std::sync` | experimental | 20 | module-only | module-only | module-only | MutexCell, Mutex, RwLock, Once, WaitGroup, Barrier, Semaphore, atomics, and channels. |
+| `std::time` | experimental | 27 | module-only | module-only | module-only | now, sleep, Instant, Duration, Time with locations, formatting and parsing, Ticker, and a frozen test clock. |
+| `std::panic` | experimental | 1 | module-only | module-only | module-only | panic, which ends the goroutine it runs in. |
 | `std::errors` | stable | 6 | module-only | module-only | module-only | new, newf, wrap, is, join. |
-| `std::flag` | experimental | 7 | module-only | module-only | module-only | Set with string/int/uint/float/bool/duration/string_list, --help, equals form. Subcommands deferred to v1.x. |
-| `std::path` | stable | 15 | module-only | module-only | module-only | join, split, base, dir, ext, clean. |
-| `std::fs` | experimental | 46 | module-only | module-only | module-only | read_dir, walk_dir, mkdir_all, remove_all, copy, rename. |
+| `std::flag` | experimental | 7 | module-only | module-only | module-only | Set with string, int, uint, float, bool, duration, and string_list flags, --help, and the equals form. |
+| `std::path` | stable | 15 | module-only | module-only | module-only | join, split, parent, file_name, file_stem, extension, normalize, components, matches, glob, walk. |
+| `std::fs` | experimental | 46 | module-only | module-only | module-only | open, read, write, read_dir, walk_dir, create_dir_all, remove_dir_all, copy, rename, metadata, permissions, File, TempDir, TempFile. |
 | `std::bytes` | experimental | 5 | module-only | module-only | module-only | Buffer, Builder, index_of, split, replace. |
-| `std::bufio` | experimental | 4 | module-only | module-only | module-only | Reader, Writer, Scanner with split_lines / split_words. |
-| `std::net::url` | experimental | 4 | module-only | module-only | module-only | Url, query_escape, query_unescape. |
+| `std::bufio` | experimental | 4 | module-only | module-only | module-only | Reader, Writer, Scanner, read_lines. |
+| `std::net::url` | experimental | 4 | module-only | module-only | module-only | query_escape, query_unescape, path_escape, path_unescape. |
 | `std::net::mail` | experimental | 3 | none | none | none | No module-level evidence record. |
-| `std::slog` | experimental | 4 | module-only | module-only | module-only | Logger, Field, TextHandler, JsonHandler with escape coverage. |
+| `std::slog` | experimental | 4 | module-only | module-only | module-only | info, warn, error, debug. |
 | `std::encoding::base64` | stable | 2 | module-only | module-only | module-only | encode + decode. |
 | `std::encoding::hex` | stable | 2 | module-only | module-only | module-only | encode + decode. |
-| `std::encoding::binary` | stable | 30 | module-only | module-only | module-only | put_u16/u32/u64/i16/i32/i64 and get_u16/u32/u64/i16/i32/i64, both be and le variants. |
-| `std::context` | stable | 1 | module-only | module-only | module-only | background, with_cancel, with_deadline, with_timeout. |
-| `std::crypto::rand` | experimental | 1 | module-only | module-only | module-only | fill, bytes. |
+| `std::encoding::binary` | stable | 30 | module-only | module-only | module-only | get_ and put_ for u8 to u64 in both byte orders, at offsets, and varints. |
+| `std::context` | stable | 1 | module-only | module-only | module-only | Context::background, with_cancel, with_timeout, is_cancelled. |
+| `std::crypto::rand` | experimental | 1 | module-only | module-only | module-only | bytes. |
 | `std::crypto::sha256` | stable | 2 | module-only | module-only | module-only | digest, hex. |
-| `std::crypto::hmac` | stable | 15 | module-only | module-only | module-only | sha256_mac. |
+| `std::crypto::hmac` | stable | 15 | module-only | module-only | module-only | HMAC over SHA-256, SHA-384, SHA-512, SHA3-256, and SHA3-512, with constant-time verify_ functions. |
 | `std::crypto::subtle` | stable | 1 | module-only | module-only | module-only | constant_time_eq. |
-| `std::utf8` | stable | 14 | module-only | module-only | module-only | is_valid, rune_count. |
-| `std::math::rand` | experimental | 11 | module-only | module-only | module-only | Rng (SplitMix64). |
-| `std::testing` | experimental | 3 | module-only | module-only | module-only | Runner, check, check_eq, check_ok. |
+| `std::utf8` | stable | 14 | module-only | module-only | module-only | is_valid, rune_count, rune_len, decode_rune, decode_last_rune, append_rune. |
+| `std::math::rand` | experimental | 11 | module-only | module-only | module-only | Rng (SplitMix64), range, choose, shuffle, sample, weighted, normal. |
+| `std::testing` | experimental | 3 | module-only | module-only | module-only | check, check_eq, check_ok. |
 | `std::httptest` | experimental | 2 | none | none | none | No module-level evidence record. |
 | `std::image` | experimental | 4 | none | none | none | No module-level evidence record. |
-| `std::runtime` | experimental | 16 | module-only | module-only | module-only | max_procs, set_max_procs, num_cpus, caller, stack, set_finalizer. |
-| `std::tls` | experimental | 1 | module-only | module-only | module-only | rustls-backed; ServerConfig, ClientConfig. |
-| `std::regex` | stable | 12 | module-only | module-only | module-only | compile, is_match, count, find, find_all, captures, replace, split. |
-| `std::compress::gzip` | stable | 3 | module-only | module-only | module-only | encode/decode + Level. Wired through builtins, MIR lower, and C ABI. |
+| `std::runtime` | experimental | 16 | module-only | module-only | module-only | max_procs, set_max_procs, backtrace, version, at_exit, set_panic_hook, collect_cycles, cohort_cancelled, Guard. |
+| `std::tls` | experimental | 1 | module-only | module-only | module-only | ServerConfig, backed by rustls. |
+| `std::regex` | stable | 12 | module-only | module-only | module-only | compile, is_match, find, find_all, count, captures, captures_all, replace, replace_all, split. |
+| `std::compress::gzip` | stable | 3 | module-only | module-only | module-only | encode, decode, decode_limited. |
 | `std::crypto::sha512` | stable | 2 | none | none | none | No module-level evidence record. |
 | `std::crypto::sha3_256` | stable | 2 | none | none | none | No module-level evidence record. |
 | `std::crypto::sha3_512` | stable | 2 | none | none | none | No module-level evidence record. |

@@ -151,7 +151,7 @@ struct Button {
 fn main() {
     let mut b = Button { clicks: 3, on_click: None }
     b.on_click = Some([weak b] || match b {
-        Some(b) => b.clicks
+        Some(button) => button.clicks
         None => 0
     })
     if let Some(f) = b.on_click {

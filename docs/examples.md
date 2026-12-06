@@ -71,7 +71,7 @@ fn is_prime(n: i64) -> bool {
 }
 
 fn main() {
-    let primes = (0..100_000).par_filter(|n| is_prime(n))
+    let primes = (0..100_000).par_filter(is_prime)
     println(f"{primes.len()} primes below 100000")
 }
 ```

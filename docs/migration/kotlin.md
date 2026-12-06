@@ -129,7 +129,7 @@ Gossamer:
 
 <!-- fragment -->
 ```gos
-let len = name.map(|s: String| s.len())
+let len = name.map(|s| s.len())
 let display = name.unwrap_or("anonymous")
 let forced = name.unwrap().to_uppercase()
 
@@ -250,7 +250,7 @@ callable takes the value as its only argument, and a closure names the slot
 it fills.
 
 ```gos
-let total = #[1, 2, 3, 4].filter(|n: i64| n % 2 == 0).sum_by(|n: i64| n * n)
+let total = #[1, 2, 3, 4].filter(|n| n % 2 == 0).sum_by(|n| n * n)
 ```
 
 Mutating operations stay method-shaped:
@@ -376,7 +376,7 @@ fun stringHash(bytes: ByteArray): Int {
 
 ```gos
 fn next_seed(seed: i64) -> i64 {
-    seed *% 6364136223846793005 +% 1442695040888963407
+    seed *% 6_364_136_223_846_793_005 +% 1_442_695_040_888_963_407
 }
 
 fn string_hash(text: String) -> i32 {

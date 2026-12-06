@@ -226,7 +226,7 @@ Collecting into `Option<Vec<T>>` or `Result<Vec<T>, E>` stops at the first
 generator pipeline is a method chain:
 
 ```gos
-let total = (1..=10).filter(|n: i64| n % 2 == 0).sum_by(|n: i64| n * n)
+let total = (1..=10).filter(|n| n % 2 == 0).sum_by(|n| n * n)
 ```
 
 For stateful code, ordinary loops are still idiomatic:
@@ -317,7 +317,7 @@ on every tier and in every profile. The wrapping operators `+%`, `-%`, and
 
 | Python | Gossamer |
 | --- | --- |
-| `(h * 16777619) & 0xFFFFFFFF` | `h *% 16777619` with `h: u32` |
+| `(h * 16777619) & 0xFFFFFFFF` | `h *% 16_777_619` with `h: u32` |
 | `(a + b) & 0xFFFFFFFFFFFFFFFF` | `a +% b` with `a, b: u64` |
 | `h = (h * 31 + c) & 0xFFFFFFFF` | `h = h *% 31 +% c` (also `+%=`, `-%=`, `*%=`) |
 | unbounded `int` arithmetic | `std::math::big` |
@@ -332,10 +332,10 @@ def fnv1a(data: bytes) -> int:
 
 ```gos
 fn fnv1a(data: String) -> u32 {
-    let mut hash: u32 = 2166136261
+    let mut hash: u32 = 2_166_136_261
     for b in data.bytes() {
         hash ^= b as u32
-        hash *%= 16777619
+        hash *%= 16_777_619
     }
     hash
 }

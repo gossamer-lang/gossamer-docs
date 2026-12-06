@@ -38,3 +38,41 @@ clear(&mut value)
 `clear(value)` is rejected even when `value` is a mutable binding. If a
 parameter or local already has type `&mut T`, pass that reference directly:
 `fn forward(value: &mut i64) { clear(value) }`.
+
+## An element and its collection
+
+`&mut grid[i]` gives the callee one element of `grid` for the length of the
+call. While it does, nothing else in that call may use `grid`. A closure
+argument that captures `grid` is rejected:
+
+<!-- compile_fail GT0153 -->
+```gossamer
+fn bump(cell: &mut i64, size: Fn() -> i64) {
+    *cell += size()
+}
+
+fn main() {
+    let mut grid = #[1, 2, 3]
+    bump(&mut grid[0], || grid.len())
+    println(grid)
+}
+```
+
+A plain argument that reads `grid` is fine, since it is read before the call
+starts:
+
+<!-- output: #[4, 2, 3] -->
+```gossamer
+fn bump(cell: &mut i64, by: i64) {
+    *cell += by
+}
+
+fn main() {
+    let mut grid = #[1, 2, 3]
+    bump(&mut grid[0], grid.len())
+    println(grid)
+}
+```
+
+The same holds for a mutating method on an element, such as
+`grid[i].push(x)`.

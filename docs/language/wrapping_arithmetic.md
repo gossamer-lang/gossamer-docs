@@ -69,6 +69,20 @@ panic (for a float: NaN, an infinity, or a truncation the target cannot
 hold). The `lossy_cast` lint
 (`GL0062`) marks each plain `as` that can panic and names these spellings.
 
+## Division
+
+`/` and `%` panic when the divisor is zero. On a signed type, `MIN / -1` and
+`MIN % -1` panic too, because the result does not fit. `x.checked_div(y)` and
+`x.checked_rem(y)` answer `None` in each of those cases:
+
+<!-- output: None None None Some(3) -->
+```gossamer
+fn main() {
+    let min = i64::MIN
+    println(f"{7.checked_div(0):?} {min.checked_div(-1):?} {min.checked_rem(-1):?} {7.checked_div(2):?}")
+}
+```
+
 ## No wrapping methods
 
 `x.wrapping_add(y)` and `x.wrapping_mul(y)` are not integer methods. A call

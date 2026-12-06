@@ -117,12 +117,11 @@ fn count(counter: MutexCell<i64>) -> Result<(), errors::Error> {
     }
 }
 
-fn main() {
+fn main() -> Result<(), errors::Error> {
     let counter = MutexCell::new(0)
-    if let Err(e) = count(counter) {
-        panic(f"{e}")
-    }
+    count(counter)?
     println(counter.get())
+    Ok(())
 }
 ```
 

@@ -310,7 +310,7 @@ sequence transformation that would be a loop with an accumulator in Go is a
 method chain:
 
 ```gos
-let total = #[1, 2, 3, 4, 5].filter(|n: i64| n % 2 == 0).sum_by(|n: i64| n * n)
+let total = #[1, 2, 3, 4, 5].filter(|n| n % 2 == 0).sum_by(|n| n * n)
 ```
 
 ## Integer Overflow And Wrapping Arithmetic
@@ -326,7 +326,7 @@ intended.
 | Go | Gossamer |
 | --- | --- |
 | `a + b`, `a - b`, `a * b` (wrapping) | `a +% b`, `a -% b`, `a *% b` |
-| `h *= 16777619` | `h *%= 16777619` (also `+%=`, `-%=`) |
+| `h *= 16777619` | `h *%= 16_777_619` (also `+%=`, `-%=`) |
 | `counter++` on a `uint8` at 255 | `counter +%= 1` |
 | `uint32(b)` | `b as u32` |
 
@@ -343,10 +343,10 @@ func fnv1a(data []byte) uint32 {
 
 ```gos
 fn fnv1a(data: String) -> u32 {
-    let mut hash: u32 = 2166136261
+    let mut hash: u32 = 2_166_136_261
     for b in data.bytes() {
         hash ^= b as u32
-        hash *%= 16777619
+        hash *%= 16_777_619
     }
     hash
 }

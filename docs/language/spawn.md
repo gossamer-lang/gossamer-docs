@@ -12,9 +12,10 @@ it panicked:
 
 <!-- output: 5050 -->
 ```gossamer
-fn main() {
+fn main() -> Result<(), String> {
     let task = spawn(|| (1..=100).sum())
-    println(task.join().unwrap())
+    println(task.join()?)
+    Ok(())
 }
 ```
 
