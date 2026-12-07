@@ -254,7 +254,7 @@ fn check_fences(scratch: String, failures: &mut Vec<String>) -> i64 {
                 _ => ()
             }
             match fence.expect {
-                Expect::Checks => if out.code != 0 { failures.push(f"{fence.place}: {first_error(report)}") }
+                Expect::Checks => if out.code != 0 { failures.push(f"{fence.place}:\n{report.trim()}") }
                 Expect::Rejected(code) => if !report.contains(f"error[{code}]") {
                     failures.push(f"{fence.place}: expected {code}, got: {report.trim()}")
                 }
