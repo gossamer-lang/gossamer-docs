@@ -30,8 +30,13 @@ again, the writable copy takes over its storage instead (see
 
 `&mut x` gives exclusive access to `x`. A parameter of type `&mut T` writes
 through to the caller, and the call site writes `&mut` too:
-`sort_in_place(&mut items)`. A parameter is `T` or `&mut T`; a shared `&T`
-parameter is rejected (`GP0054`), and so is a `&` argument (`GP0055`).
+`sort_in_place(&mut items)`. `&mut` is the only reference. A
+`&T` type is an error (`GP0054`), and so is `&x` in an expression
+(`GP0055`). Passing or binding a value does not copy it, so write `T` and
+`x`. `*x` reads through a `&mut` reference; on a value it is `GT0154`.
+`gos check --fix` removes the `&` and the `*`, except where removing a `&`
+would change the output: in `let b = &a`, if the code then changes `a` and
+uses `b`, `b` would keep the old value.
 
 A named `&mut` reference lasts until the end of its block. While it is
 active, reach the value only through the reference:

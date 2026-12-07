@@ -2833,6 +2833,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-crypto-x509-revocation-list",
+      "name": "std::crypto::x509::revocation_list",
+      "kind": "function",
+      "signature": "fn revocation_list(ca_cert_pem: String, ca_key_pem: String, revoked: Vec<String>, days: i64 = 7) -> Result<String, errors::Error>",
+      "description": "A certificate revocation list the CA signs, naming each certificate in `revoked` (PEM), valid for `days`.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdcryptox509",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-crypto-x509-self-signed",
       "name": "std::crypto::x509::self_signed",
       "kind": "function",

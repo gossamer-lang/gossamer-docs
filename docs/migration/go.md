@@ -245,7 +245,7 @@ struct App { }
 
 impl http::Handler for App {
     fn serve(&self, r: http::Request) -> Result<http::Response, http::Error> {
-        if r.path() == "/bytes" {
+        if r.path == "/bytes" {
             return Ok(http::Response {
                 status: 200
                 body: [65, 0, 66]

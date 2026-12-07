@@ -66,8 +66,8 @@ prints the same text. This page is generated from
 | [`GP0051`](#gp0051) | Parser | `regex!` or `sql!` was written. |
 | [`GP0052`](#gp0052) | Parser | A build-time validated call was handed something other than a literal. |
 | [`GP0053`](#gp0053) | Parser | A `Display` implementation declared its rendering as `to_string`. |
-| [`GP0054`](#gp0054) | Parser | A parameter was declared with a shared reference type. |
-| [`GP0055`](#gp0055) | Parser | A call argument or a binary operand was written as a shared reference. |
+| [`GP0054`](#gp0054) | Parser | A type was written as `&T`. |
+| [`GP0055`](#gp0055) | Parser | An expression was written as `&x`. |
 | [`GP0056`](#gp0056) | Parser | A cohort header used the retired `context:` isolation spelling. |
 | [`GP0057`](#gp0057) | Parser | A string literal handed to `regex::compile` is not a pattern the regex engine compiles. |
 | [`GP0058`](#gp0058) | Parser | A string literal handed to `sql::statement` is not a well-formed statement: it is empty, or its parentheses do not balance. |
@@ -138,7 +138,7 @@ prints the same text. This page is generated from
 | [`GT0028`](#gt0028) | Types | `.downgrade()` was called on a by-value type with no runtime RC header - a scalar (`i64` / `bool` / ...), an `Option` / `Result`, or another packed value. |
 | [`GT0029`](#gt0029) | Types | An `option::*` or `result::*` combinator received its data argument in the wrong position. |
 | [`GT0030`](#gt0030) | Types | An assignment targeted a binding that was not declared `mut`. |
-| [`GT0031`](#gt0031) | Types | An assignment targeted a place through a shared `&T` reference. |
+| [`GT0031`](#gt0031) | Types | An assignment targeted a place reached through a read-only reference. |
 | [`GT0032`](#gt0032) | Types | A mutable reference was requested for a place rooted at an immutable binding. |
 | [`GT0033`](#gt0033) | Types | A nominal struct or enum value was destructured without naming its declared struct or variant. |
 | [`GT0034`](#gt0034) | Types | A struct constructor used syntax that does not match its declaration. |
@@ -153,7 +153,7 @@ prints the same text. This page is generated from
 | [`GT0046`](#gt0046) | Types | A call omitted `&mut` for a parameter that can modify its argument. |
 | [`GT0047`](#gt0047) | Types | A plain `let` used an irrefutable assignment position with a literal or another pattern that may fail. |
 | [`GT0048`](#gt0048) | Types | A `let &...` or `let &mut ...` pattern was applied to a non-reference initializer. |
-| [`GT0049`](#gt0049) | Types | A bare `[T]` names an unsized slice and cannot be stored as an owned local, field, parameter, or return value. |
+| [`GT0049`](#gt0049) | Types | A bare `[T]` names an unsized slice and cannot be stored as a local, field, or return value. |
 | [`GT0050`](#gt0050) | Types | A method that changes sequence length or capacity was called on a fixed array or slice. |
 | [`GT0051`](#gt0051) | Types | A fixed array length was not known at compile time. |
 | [`GT0052`](#gt0052) | Types | A reference would escape the lexical storage boundary that keeps its referent valid, such as a return, aggregate field, closure, channel, or goroutine. |
@@ -253,6 +253,11 @@ prints the same text. This page is generated from
 | [`GT0151`](#gt0151) | Types | A standard-library name written as a type that is not one: a constant such as `math::PI`, or a name from the runtime's own API that no Gossamer value has. |
 | [`GT0152`](#gt0152) | Types | An `Option` or a `Result` rendered as text: a `{}` placeholder, `println(x)`, `format("{}", x)`, or `x.to_string()`. |
 | [`GT0153`](#gt0153) | Types | A call passes `&mut` to an element of a binding (`&mut grid[i]`, `&mut grid[i].cells`, a mutating method on `grid[i]`) and, in the same call, something that uses the binding while the callee holds the element: a closure argument that captures it, or another `&mut` into it. |
+| [`GT0154`](#gt0154) | Types | `*` was used on a value, such as `*x` where `x` is a binding or a closure parameter. |
+| [`GT0155`](#gt0155) | Types | A struct or enum contains itself with nothing in between, so every value of it would need another value of the same type and none can be built. |
+| [`GT0156`](#gt0156) | Types | `fn main` returns something other than `()` or `Result<(), E>`. |
+| [`GT0157`](#gt0157) | Types | A value was assigned to a `&mut` reference binding, as in `r = v` where `r: &mut T`. |
+| [`GT0158`](#gt0158) | Types | `&mut r` was written where `r` is already a `&mut` reference, such as a list tail bound by matching on a `&mut` list. |
 | [`GX0001`](#gx0001) | Runtime | An operation received a value of an incompatible type. |
 | [`GX0002`](#gx0002) | Runtime | A name resolved at parse/resolve time to nothing callable at runtime. |
 | [`GX0003`](#gx0003) | Runtime | A call supplied the wrong number of arguments for the callee's declared arity. |
@@ -723,24 +728,25 @@ decides which channel a value reaches, `{}` taking `Display` and
 
 **Parser**
 
-A parameter was declared with a shared reference type. An argument
-is passed without copying whatever its type, and a callee cannot
-write to the caller's variable unless the parameter says `&mut`,
-so `f(m: &Map)` and `f(m: Map)` have the same cost and the same
-guarantee. A sequence view is written `[T]`, and `&mut [T]` is
-the form that writes through. `--fix` drops the `&`.
+A type was written as `&T`. Gossamer has no shared references, so
+write `T`. Passing a value does not copy it, and a function changes
+the caller's variable only through a `&mut T` parameter. For example,
+`fn f(m: &Map)` becomes `fn f(m: Map)`. `--fix` removes the `&`. On a
+`let`, it removes a `: &[T]` annotation, since a local cannot be a
+slice.
 
 ## `GP0055` <a id="gp0055"></a>
 
 **Parser**
 
-A call argument or a binary operand was written as a shared
-reference. There is no shared-reference type left for the sigil
-to name: an argument and an operand are both read without
-copying either way, and a callee writes to the caller's variable
-only through a `&mut` parameter, which is spelled `&mut` at the
-call too. `--fix` drops the `&`, except where dropping it would
-let the argument bind as a call on the one before it.
+An expression was written as `&x`. Gossamer has no shared
+references, so write `x`. `let b = a` and `f(a)` do not copy `a`, and
+`b` does not change when `a` does. A function changes the caller's
+variable only through `&mut`, written `f(&mut a)` at the call. `--fix`
+removes the `&` except in two cases. On a line that starts with `&(`
+or `&[`, removing it would join the line to the one above. In
+`let b = &a`, if the code then changes `a` and uses `b`, `b` would
+keep the old value, so that change is left to you.
 
 ## `GP0056` <a id="gp0056"></a>
 
@@ -1412,21 +1418,23 @@ closure first and the `Option` or `Result` value last.
 **Types**
 
 An assignment targeted a binding that was not declared `mut`.
-`let` and parameter bindings are immutable by default, so a
-place rooted at one cannot be written with `=` or a compound
-`+=` / `-=` / ... . Declare it `let mut name` (or `mut name`
-in the parameter list). Writing through a `&mut T` reference
-stays allowed regardless of the pointer binding's own
-mutability.
+Bindings are immutable by default, so a place rooted at one
+cannot be written with `=` or a compound `+=` / `-=` / ... .
+Declare it `let mut name`, or `mut name` in a parameter list or
+pattern. A number, `bool`, or `char` that a `match` takes out of
+a `&mut` value is a copy, so `mut` would change only the copy:
+replace the part that holds it through the reference instead.
+Writing through a `&mut T` reference stays allowed regardless of
+the pointer binding's own mutability.
 
 ## `GT0031` <a id="gt0031"></a>
 
 **Types**
 
-An assignment targeted a place through a shared `&T` reference.
-Shared references permit reads but not writes, regardless of
-whether the reference binding itself is declared `mut`. Create
-the reference with `&mut` from a mutable place to write through it.
+An assignment targeted a place reached through a read-only
+reference. Source code has no shared `&` (GP0055), so only a
+reference the toolchain makes is read-only; write through a
+`&mut` reference to a mutable place instead.
 
 ## `GT0032` <a id="gt0032"></a>
 
@@ -1539,7 +1547,11 @@ reference marker to bind the value directly.
 
 **Types**
 
-A bare `[T]` names an unsized slice and cannot be stored as an owned local, field, parameter, or return value. Use `[T; N]` for an owned fixed-size array, `Vec<T>` for an owned growable sequence, or borrow a sequence as `&[T]` or `&mut [T]`.
+A bare `[T]` names an unsized slice and cannot be stored as a local,
+field, or return value. A parameter takes `[T]` directly, and
+`&mut [T]` writes through to the sequence it views. For a local,
+drop the annotation, or write `[T; N]` for a fixed-size array or
+`Vec<T>` for a growable one.
 
 ## `GT0050` <a id="gt0050"></a>
 
@@ -1814,10 +1826,10 @@ strips the wrapper.
 
 **Types**
 
-`String::parse` was called. The parse surface is `to_i64`,
-`to_f64`, and `to_bool`: each parses the whole string and answers
-an `Option<T>`. Add `.ok_or(..)` where a `Result` is wanted.
-`--fix` rewrites the call.
+`String::parse` was called. The parse surface is one method per
+type, such as `to_i64`, `to_u8`, `to_f64`, and `to_bool`: each
+parses the whole string and returns an `Option<T>`. Add
+`.ok_or(..)` where a `Result` is wanted. `--fix` rewrites the call.
 
 ## `GT0081` <a id="gt0081"></a>
 
@@ -2641,6 +2653,48 @@ through anything else during it. A plain argument such as
 the call needs into a binding first, or split it into two calls. A
 use only execution can show, through a closure stored earlier,
 stops the program with the same message.
+
+## `GT0154` <a id="gt0154"></a>
+
+**Types**
+
+`*` was used on a value, such as `*x` where `x` is a binding or a
+closure parameter. `*` only reads through a `&mut` reference. On a
+value it does nothing, so remove it. `--fix` removes the `*`.
+
+## `GT0155` <a id="gt0155"></a>
+
+**Types**
+
+A struct or enum contains itself with nothing in between, so every
+value of it would need another value of the same type and none can
+be built. Hold the inner value in an `Option`, a `Vec`, or an enum
+with a variant that does not contain it.
+
+## `GT0156` <a id="gt0156"></a>
+
+**Types**
+
+`fn main` returns something other than `()` or `Result<(), E>`.
+When `main` returns, the program exits with status 0, or 1 if it
+returned `Err`. To exit with another status, call `process::exit(n)`.
+
+## `GT0157` <a id="gt0157"></a>
+
+**Types**
+
+A value was assigned to a `&mut` reference binding, as in `r = v`
+where `r: &mut T`. Writing through the reference is `*r = v`, which
+replaces the value `r` refers to. Pointing `r` at another place is
+`r = &mut other`. `--fix` writes the `*`.
+
+## `GT0158` <a id="gt0158"></a>
+
+**Types**
+
+`&mut r` was written where `r` is already a `&mut` reference, such as
+a list tail bound by matching on a `&mut` list. Pass `r` itself.
+`--fix` drops the `&mut`.
 
 ## `GX0001` <a id="gx0001"></a>
 

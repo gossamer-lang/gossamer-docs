@@ -37,8 +37,7 @@ write-through semantics only when their type is `&mut Vec<T>` or `&mut [T]`.
 
 GT0052 rejects a reference that would:
 
-- return from a function, except a shared `&str` proven to contain only static
-  string literals;
+- return from a function;
 - enter an owned field, tuple, array, Vec, map, channel, or inferred container;
 - borrow a temporary into a named local;
 - be captured or returned by a closure;

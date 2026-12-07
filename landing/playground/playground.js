@@ -69,7 +69,7 @@ const editorTheme = EditorView.theme(
     ".cm-content": {
       fontFamily:
         '"JetBrains Mono", "Fira Code", Menlo, Consolas, monospace',
-      caretColor: "#38bdf8",
+      caretColor: "#8aa9cf",
       padding: "0.7rem 0",
     },
     ".cm-scroller": {
@@ -77,9 +77,9 @@ const editorTheme = EditorView.theme(
         '"JetBrains Mono", "Fira Code", Menlo, Consolas, monospace',
       lineHeight: "1.6",
     },
-    ".cm-cursor, .cm-dropCursor": { borderLeftColor: "#38bdf8" },
+    ".cm-cursor, .cm-dropCursor": { borderLeftColor: "#8aa9cf" },
     "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
-      { backgroundColor: "rgba(56, 189, 248, 0.25)" },
+      { backgroundColor: "rgba(138, 169, 207, 0.25)" },
     ".cm-gutters": {
       backgroundColor: "#0b0d11",
       color: "#4b5563",
@@ -87,18 +87,18 @@ const editorTheme = EditorView.theme(
       borderRight: "1px solid #1f2937",
     },
     ".cm-activeLineGutter": {
-      backgroundColor: "rgba(56, 189, 248, 0.07)",
+      backgroundColor: "rgba(138, 169, 207, 0.07)",
       color: "#9ca3af",
     },
-    ".cm-activeLine": { backgroundColor: "rgba(56, 189, 248, 0.04)" },
+    ".cm-activeLine": { backgroundColor: "rgba(138, 169, 207, 0.04)" },
     ".cm-lineNumbers .cm-gutterElement": {
       padding: "0 0.5rem 0 0.85rem",
     },
     ".cm-matchingBracket": {
-      backgroundColor: "rgba(56, 189, 248, 0.18)",
-      outline: "1px solid rgba(56, 189, 248, 0.4)",
+      backgroundColor: "rgba(138, 169, 207, 0.18)",
+      outline: "1px solid rgba(138, 169, 207, 0.4)",
     },
-    ".cm-selectionMatch": { backgroundColor: "rgba(125, 211, 252, 0.12)" },
+    ".cm-selectionMatch": { backgroundColor: "rgba(163, 191, 220, 0.12)" },
   },
   { dark: true },
 );

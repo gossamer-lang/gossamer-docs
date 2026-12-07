@@ -1,12 +1,13 @@
-/* Refined-dark palette for the Material theme, matched to the
- * gossamer-lang.org landing page (true black + cyan accent). */
+/* Palette for the Material theme, matched to the gossamer-lang.org landing
+ * page: true black, with a muted steel-blue accent. */
 
 :root {
-  --md-accent-fg-color: #38bdf8;
+  --md-accent-fg-color: #3b6390;
+  --md-accent-fg-color--transparent: rgba(59, 99, 144, 0.1);
+  --md-typeset-a-color: #2f5a88;
 }
 
-/* Dark scheme (default) - pull the slate background to true black and
- * key the accents to the landing page's cyan. */
+/* Dark scheme (default): true black background, steel-blue accent. */
 [data-md-color-scheme="slate"] {
   --md-default-bg-color: #000000;
   --md-default-fg-color: #f3f4f6;
@@ -18,11 +19,44 @@
   --md-code-fg-color: #e6e9ef;
 
   --md-primary-fg-color: #000000;
-  --md-accent-fg-color: #38bdf8;
-  --md-typeset-a-color: #7dd3fc;
+  --md-accent-fg-color: #a3bfdc;
+  --md-accent-fg-color--transparent: rgba(163, 191, 220, 0.1);
+  --md-typeset-a-color: #a3bfdc;
 
   --md-footer-bg-color: #0b0d11;
   --md-footer-bg-color--dark: #07090c;
+}
+
+/* Material keys its link color to the primary color, so these name both. */
+[data-md-color-scheme="default"][data-md-color-primary] {
+  --md-typeset-a-color: #2f5a88;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-typeset-a-color: #a3bfdc;
+}
+
+/* Code tokens in muted tones of the same palette. */
+[data-md-color-scheme="default"] {
+  --md-code-hl-color: #3b6390;
+  --md-code-hl-color--light: rgba(59, 99, 144, 0.1);
+  --md-code-hl-number-color: #8a5636;
+  --md-code-hl-special-color: #964b52;
+  --md-code-hl-function-color: #65588c;
+  --md-code-hl-constant-color: #85662b;
+  --md-code-hl-keyword-color: #3f5f94;
+  --md-code-hl-string-color: #3d7558;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-code-hl-color: #8aa9cf;
+  --md-code-hl-color--light: rgba(138, 169, 207, 0.1);
+  --md-code-hl-number-color: #d2a882;
+  --md-code-hl-special-color: #cf9a9a;
+  --md-code-hl-function-color: #b4aad3;
+  --md-code-hl-constant-color: #d6b378;
+  --md-code-hl-keyword-color: #8aa9cf;
+  --md-code-hl-string-color: #a8c9a3;
 }
 
 /* True-black header with a hairline divider, echoing the landing. */
@@ -141,43 +175,43 @@
 
 /* Standard library comparison (stdlib_comparison.md). */
 :root {
-  --cov-y-fg: #0d6b34;
-  --cov-y-bg: #d4f1df;
-  --cov-y-bar: #1e8e4e;
-  --cov-p-fg: #3f6b12;
-  --cov-p-bg: #ecf7d9;
-  --cov-p-bar: #96d36f;
-  --cov-k-fg: #8a4500;
-  --cov-k-bg: #fde4c9;
-  --cov-k-bar: #f08c2e;
-  --cov-n-fg: #8f1d1d;
-  --cov-n-bg: #f9dddd;
-  --cov-n-bar: #d64545;
+  --cov-y-fg: #2f6446;
+  --cov-y-bg: #e1eee6;
+  --cov-y-bar: #5b9474;
+  --cov-p-fg: #4f6331;
+  --cov-p-bg: #eef2e3;
+  --cov-p-bar: #9bb27a;
+  --cov-k-fg: #7a5326;
+  --cov-k-bg: #f5eadc;
+  --cov-k-bar: #c89a63;
+  --cov-n-fg: #7f3434;
+  --cov-n-bg: #f4e3e3;
+  --cov-n-bar: #b97272;
   --cov-d-fg: #555d68;
   --cov-d-bg: #e6e8eb;
   --cov-d-bar: #9aa3ad;
   --cov-card-border: #d8dde4;
-  --cov-gos-tint: rgba(0, 172, 193, 0.07);
+  --cov-gos-tint: rgba(59, 99, 144, 0.06);
 }
 
 [data-md-color-scheme="slate"] {
-  --cov-y-fg: #7fe0a4;
-  --cov-y-bg: rgba(46, 160, 90, 0.22);
-  --cov-y-bar: #2fae62;
-  --cov-p-fg: #c8ee9e;
-  --cov-p-bg: rgba(150, 210, 100, 0.14);
-  --cov-p-bar: #a8de82;
-  --cov-k-fg: #f7b46e;
-  --cov-k-bg: rgba(240, 140, 46, 0.18);
-  --cov-k-bar: #e8892f;
-  --cov-n-fg: #f29a9a;
-  --cov-n-bg: rgba(210, 70, 70, 0.2);
-  --cov-n-bar: #d65555;
+  --cov-y-fg: #9fcbb0;
+  --cov-y-bg: rgba(95, 150, 118, 0.18);
+  --cov-y-bar: #6a9e80;
+  --cov-p-fg: #bccb9f;
+  --cov-p-bg: rgba(150, 170, 115, 0.15);
+  --cov-p-bar: #98ad78;
+  --cov-k-fg: #d8b78f;
+  --cov-k-bg: rgba(190, 145, 95, 0.16);
+  --cov-k-bar: #b58d61;
+  --cov-n-fg: #d9a3a3;
+  --cov-n-bg: rgba(175, 105, 105, 0.18);
+  --cov-n-bar: #a86f6f;
   --cov-d-fg: #aab2bd;
   --cov-d-bg: rgba(150, 160, 175, 0.18);
   --cov-d-bar: #7d8691;
   --cov-card-border: #1f2937;
-  --cov-gos-tint: rgba(0, 229, 255, 0.06);
+  --cov-gos-tint: rgba(163, 191, 220, 0.06);
 }
 
 .md-main__inner.md-grid:has(.cov-matrix) {
@@ -216,7 +250,7 @@
 }
 
 .md-typeset .cov-card--gos {
-  border-color: var(--md-accent-fg-color);
+  border-color: color-mix(in srgb, var(--md-accent-fg-color) 45%, var(--cov-card-border));
   background: var(--cov-gos-tint);
 }
 
@@ -302,7 +336,6 @@
 
 .md-typeset .cov-only__group {
   border: 1px solid var(--cov-card-border);
-  border-left: 3px solid var(--cov-y-bar);
   border-radius: 0.3rem;
   padding: 0.55rem 0.8rem 0.6rem;
   margin-bottom: 0.75rem;
@@ -343,34 +376,34 @@
 }
 
 /* ---------------------------------------------------------------------
- * Sections. Each top-level nav section has its own accent color. The
+ * Sections. Each top-level nav section has its own muted color. The
  * build hook opens every article with a `.gos-eyebrow` label naming the
  * section; `:has()` reads it so the accent follows instant navigation.
  * ------------------------------------------------------------------- */
 
 :root {
-  --gos-start: #0284c7;
-  --gos-learn: #059669;
-  --gos-coming-from: #7c3aed;
-  --gos-guides: #b45309;
-  --gos-reference: #2563eb;
-  --gos-toolchain: #e11d48;
-  --gos-ecosystem: #c2410c;
-  --gos-project: #475569;
+  --gos-start: #3b6a8c;
+  --gos-learn: #3d7558;
+  --gos-coming-from: #65588c;
+  --gos-guides: #85662b;
+  --gos-reference: #3f5f94;
+  --gos-toolchain: #964b52;
+  --gos-ecosystem: #8a5636;
+  --gos-project: #56606b;
   --gos-section: var(--md-accent-fg-color);
   --gos-hairline: #e5e7eb;
   --gos-panel: #f8fafc;
 }
 
 [data-md-color-scheme="slate"] {
-  --gos-start: #38bdf8;
-  --gos-learn: #34d399;
-  --gos-coming-from: #a78bfa;
-  --gos-guides: #fbbf24;
-  --gos-reference: #60a5fa;
-  --gos-toolchain: #fb7185;
-  --gos-ecosystem: #fb923c;
-  --gos-project: #94a3b8;
+  --gos-start: #8fb2cf;
+  --gos-learn: #8fbfa3;
+  --gos-coming-from: #ab9fc9;
+  --gos-guides: #cdb27e;
+  --gos-reference: #93a9d6;
+  --gos-toolchain: #cf9a9a;
+  --gos-ecosystem: #cba287;
+  --gos-project: #9aa3ad;
   --gos-hairline: #1f2937;
   --gos-panel: #0b0d11;
 }
@@ -420,21 +453,10 @@
   text-transform: none;
 }
 
-/* Page title: a short bar in the section color underneath. */
 .md-typeset h1 {
   color: var(--md-default-fg-color);
   font-weight: 700;
   margin-bottom: 1.2rem;
-}
-
-.md-typeset .gos-eyebrow + h1::after {
-  background: var(--gos-section);
-  border-radius: 2px;
-  content: "";
-  display: block;
-  height: 3px;
-  margin-top: 0.6rem;
-  width: 2.5rem;
 }
 
 /* Section headings get room to breathe and a hairline above. */
@@ -451,18 +473,18 @@
   padding-top: 0;
 }
 
-/* ---- Tabs: one per section, each tinted with its color. ----------- */
+/* ---- Tabs: one per section, each marked with its color. ----------- */
 
-/* The header is dark in both schemes, so the tabs use the bright set. */
+/* The header is dark in both schemes, so the tabs use the dark-scheme set. */
 .md-tabs {
-  --gos-start: #38bdf8;
-  --gos-learn: #34d399;
-  --gos-coming-from: #a78bfa;
-  --gos-guides: #fbbf24;
-  --gos-reference: #60a5fa;
-  --gos-toolchain: #fb7185;
-  --gos-ecosystem: #fb923c;
-  --gos-project: #94a3b8;
+  --gos-start: #8fb2cf;
+  --gos-learn: #8fbfa3;
+  --gos-coming-from: #ab9fc9;
+  --gos-guides: #cdb27e;
+  --gos-reference: #93a9d6;
+  --gos-toolchain: #cf9a9a;
+  --gos-ecosystem: #cba287;
+  --gos-project: #9aa3ad;
 }
 
 .md-tabs__link {
@@ -473,7 +495,7 @@
 }
 
 .md-tabs__item {
-  --gos-tab: var(--md-accent-fg-color);
+  --gos-tab: #a3bfdc;
 }
 
 .md-tabs__item:has(> .md-tabs__link[href$="install/"]) { --gos-tab: var(--gos-start); }
@@ -507,10 +529,6 @@
   opacity: 1;
 }
 
-.md-tabs__item--active {
-  box-shadow: inset 0 -2px 0 var(--gos-tab);
-}
-
 [data-md-color-scheme="slate"] .md-tabs {
   border-bottom: 1px solid #1f2937;
 }
@@ -531,16 +549,8 @@
   color: var(--gos-section);
 }
 
-@media screen and (min-width: 76.25em) {
-  .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link {
-    border-left: 2px solid transparent;
-    margin-left: -0.6rem;
-    padding-left: 0.5rem;
-  }
-
-  .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link--active {
-    border-left-color: var(--gos-section);
-  }
+.md-nav--primary .md-nav__link--active {
+  font-weight: 600;
 }
 
 /* ---- Content ------------------------------------------------------- */
@@ -580,7 +590,7 @@
 }
 
 .md-footer__link:is(:hover, :focus-visible) {
-  border-color: var(--gos-section);
+  border-color: color-mix(in srgb, var(--gos-section) 45%, #1f2937);
   opacity: 1;
 }
 
@@ -643,7 +653,6 @@
   background: var(--gos-panel);
   border: 1px solid var(--gos-hairline);
   border-radius: 0.7rem;
-  border-top: 3px solid var(--gos-card);
   color: var(--md-default-fg-color);
   display: block;
   padding: 0.9rem 1rem 1rem;
@@ -651,7 +660,7 @@
 }
 
 .md-typeset .gos-card:is(:hover, :focus-visible) {
-  border-color: var(--gos-card);
+  border-color: color-mix(in srgb, var(--gos-card) 45%, var(--gos-hairline));
   color: var(--md-default-fg-color);
   transform: translateY(-1px);
 }
@@ -661,10 +670,22 @@
 }
 
 .md-typeset .gos-card strong {
-  color: var(--gos-card);
+  color: var(--md-default-fg-color);
   display: block;
   font-size: 0.85rem;
   margin-bottom: 0.25rem;
+}
+
+/* A dot in the section's color, as on the tabs. */
+.md-typeset .gos-card strong::before {
+  background: var(--gos-card);
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  vertical-align: 0.1em;
+  width: 0.45rem;
 }
 
 .md-typeset .gos-card span {
@@ -737,4 +758,54 @@
 .md-typeset ol.gos-steps > li > span {
   color: var(--md-default-fg-color--light);
   font-size: 0.72rem;
+}
+
+/* ---- Admonitions: the section palette in place of Material's bright
+ * per-type colors. ---------------------------------------------------- */
+
+:root {
+  --gos-adm-note: #3b6390;
+  --gos-adm-tip: #3d7558;
+  --gos-adm-warning: #85662b;
+  --gos-adm-danger: #964b52;
+  --gos-adm-example: #65588c;
+  --gos-adm-quote: #56606b;
+}
+
+[data-md-color-scheme="slate"] {
+  --gos-adm-note: #8fb2cf;
+  --gos-adm-tip: #8fbfa3;
+  --gos-adm-warning: #cdb27e;
+  --gos-adm-danger: #cf9a9a;
+  --gos-adm-example: #ab9fc9;
+  --gos-adm-quote: #9aa3ad;
+}
+
+.md-typeset :is(.admonition, details) { --gos-adm: var(--gos-adm-note); }
+.md-typeset :is(.admonition, details):is(.tip, .hint, .important, .success, .check, .done, .question, .help, .faq) {
+  --gos-adm: var(--gos-adm-tip);
+}
+.md-typeset :is(.admonition, details):is(.warning, .caution, .attention) {
+  --gos-adm: var(--gos-adm-warning);
+}
+.md-typeset :is(.admonition, details):is(.failure, .fail, .missing, .danger, .error, .bug) {
+  --gos-adm: var(--gos-adm-danger);
+}
+.md-typeset :is(.admonition, details).example { --gos-adm: var(--gos-adm-example); }
+.md-typeset :is(.admonition, details):is(.quote, .cite) { --gos-adm: var(--gos-adm-quote); }
+
+.md-typeset .admonition.admonition,
+.md-typeset details.admonition,
+.md-typeset details {
+  border-color: color-mix(in srgb, var(--gos-adm) 30%, var(--gos-hairline));
+}
+
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
+  background-color: color-mix(in srgb, var(--gos-adm) 8%, transparent);
+}
+
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  background-color: var(--gos-adm);
 }

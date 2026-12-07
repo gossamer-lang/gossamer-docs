@@ -8,11 +8,11 @@
   --gp-code-bg: #0f1115;
   --gp-text: #f3f4f6;
   --gp-muted: #9ca3af;
-  --gp-accent: #38bdf8;
-  --gp-accent-light: #7dd3fc;
+  --gp-accent: #8aa9cf;
+  --gp-accent-light: #a3bfdc;
   --gp-border: #1f2937;
-  --gp-amber: #fbbf24;
-  --gp-red: #f87171;
+  --gp-amber: #d6b378;
+  --gp-red: #d99393;
 
   display: flex;
   flex-direction: column;
@@ -107,7 +107,7 @@
 .gp-reset:hover:not(:disabled) {
   color: var(--gp-accent);
   border-color: var(--gp-accent);
-  background: rgba(56, 189, 248, 0.08);
+  background: rgba(138, 169, 207, 0.08);
 }
 
 /* ---- Editor host ---- */
@@ -210,19 +210,19 @@
   line-height: 1.45;
   padding: 0.35rem 0.6rem;
   border-radius: 6px;
-  border-left: 3px solid var(--gp-border);
+  border: 1px solid var(--gp-border);
   background: var(--gp-code-bg);
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .gp-diag-error {
-  border-left-color: var(--gp-red);
+  border-color: color-mix(in srgb, var(--gp-red) 30%, var(--gp-border));
   color: var(--gp-red);
 }
 
 .gp-diag-warning {
-  border-left-color: var(--gp-amber);
+  border-color: color-mix(in srgb, var(--gp-amber) 30%, var(--gp-border));
   color: var(--gp-amber);
 }
 

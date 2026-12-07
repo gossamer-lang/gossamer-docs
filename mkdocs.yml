@@ -23,13 +23,13 @@ theme:
   palette:
     - scheme: slate
       primary: black
-      accent: cyan
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
     - scheme: default
       primary: black
-      accent: cyan
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
@@ -115,6 +115,7 @@ nav:
               - continue: language/continue.md
               - return: language/return.md
               - "The ? operator": language/question_mark.md
+              - defer: language/defer.md
           - Functions:
               - fn: language/fn.md
               - Keyword arguments: language/keyword_arguments.md
@@ -149,6 +150,7 @@ nav:
           - Memory:
               - arena: language/arena.md
               - Weak references: language/weak_references.md
+              - Packed enums: language/packed_enum.md
           - Compile time:
               - comptime: language/comptime.md
               - Attributes: language/attribute.md

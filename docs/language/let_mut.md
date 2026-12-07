@@ -12,10 +12,6 @@ let mut value = [1, 2]
     let reference = &mut value
     reference[0] = 0       // writes value
 }
-
-let other = [3, 4]
-let mut shared = &value
-shared = &other        // rebinds shared; it remains read-only
 ```
 
 The left side of `=` is a pattern and the right side is an expression.
@@ -41,10 +37,6 @@ Declaring a binding `mut` does not let a call infer mutable access. Pass the
 place explicitly as `change(&mut value)`. `change(value)` is rejected when the
 parameter is `&mut T`. A value already typed as `&mut T` can be forwarded
 directly.
-
-Implicit dereferencing does not weaken this rule. If an access path contains
-any shared `&T` layer, indexing, field assignment, and mutating method calls
-through that path are rejected even when every outer reference is `&mut`.
 
 A named reference has an implicit lexical lifetime ending at the closing
 brace. While `let reference = &mut value` remains active, `value` cannot be

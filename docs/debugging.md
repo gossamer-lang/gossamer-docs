@@ -77,7 +77,7 @@ length gets the same proof for its own `xs[i]`.
 
 `GOS_ARENA_TRACE=1` reports which loop and closure bodies were given an
 automatic arena region, and why an allocating one was not; see
-[Automatic arenas](language/arena.md#automatic-arenas-no-annotation-needed).
+[`lang::arena`](language/arena.md).
 
 ## Arena memory after its block
 

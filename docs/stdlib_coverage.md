@@ -70,7 +70,7 @@ evidence visible.
 | `std::crypto::aead` | stable | 4 | none | none | none | No module-level evidence record. |
 | `std::crypto::ed25519` | stable | 3 | none | none | none | No module-level evidence record. |
 | `std::crypto::ecdsa` | experimental | 14 | none | none | none | No module-level evidence record. |
-| `std::crypto::x509` | experimental | 14 | none | none | none | No module-level evidence record. |
+| `std::crypto::x509` | experimental | 15 | none | none | none | No module-level evidence record. |
 | `std::crypto::kdf` | stable | 7 | none | none | none | No module-level evidence record. |
 | `std::encoding::yaml` | experimental | 12 | none | none | none | No module-level evidence record. |
 | `std::html::template` | experimental | 3 | none | none | none | No module-level evidence record. |
@@ -282,6 +282,7 @@ evidence is linked to that canonical item path yet.
 | `std::crypto::x509::private_key_pkcs8` | Function | experimental | `feature-testing-examples/crypto_interop.gos`, `feature-testing-examples/crypto_x509_keys.gos`, `feature-testing-examples/stdlib_x509.gos` |
 | `std::crypto::x509::public_key_der` | Function | experimental | `feature-testing-examples/crypto_interop.gos`, `feature-testing-examples/crypto_x509_keys.gos`, `feature-testing-examples/stdlib_x509.gos` |
 | `std::crypto::x509::public_key_spki` | Function | experimental | `feature-testing-examples/crypto_interop.gos`, `feature-testing-examples/crypto_x509_keys.gos`, `feature-testing-examples/stdlib_x509.gos` |
+| `std::crypto::x509::revocation_list` | Function | experimental | `feature-testing-examples/crypto_interop.gos`, `feature-testing-examples/crypto_x509_keys.gos`, `feature-testing-examples/stdlib_x509.gos` |
 | `std::crypto::x509::self_signed` | Function | experimental | `feature-testing-examples/crypto_interop.gos`, `feature-testing-examples/crypto_x509_keys.gos`, `feature-testing-examples/stdlib_x509.gos` |
 | `std::crypto::x509::sign_csr` | Function | experimental | `feature-testing-examples/crypto_interop.gos`, `feature-testing-examples/crypto_x509_keys.gos`, `feature-testing-examples/stdlib_x509.gos` |
 | `std::crypto::x509::verify_server_certificate_with_crls` | Function | experimental | `feature-testing-examples/crypto_interop.gos`, `feature-testing-examples/crypto_x509_keys.gos`, `feature-testing-examples/stdlib_x509.gos` |

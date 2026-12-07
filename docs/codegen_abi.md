@@ -18,8 +18,8 @@ backend - for:
 
 - All integer types up to 64 bits (`i8` … `i64`, `u8` … `u64`,
   `isize`, `usize`), `f32` / `f64`, `bool`, `char`.
-- `&T` and `&mut T` references - pointers, 64 bits on every shipped
-  platform - for any `T`.
+- `&mut T` references and `&self` receivers - pointers, 64 bits on every
+  shipped platform - for any `T`.
 - Heap-managed aggregate handles: `String`, `Vec<T>`,
   `Map<K, V>`, map-backed `BTreeMap<K, V>`, channel halves,
   `Mutex<T>`, `WaitGroup`, atomics. Each is a 64-bit handle to

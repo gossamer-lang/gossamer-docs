@@ -128,8 +128,8 @@ println(f"pi is about {pi:.2}, tau about {pi * 2.0:.2}")
 // \`match\` is exhaustive and yields a value - every variant is handled.
 fn area(shape: Shape) -> f64 {
     match shape {
-        Shape::Circle(r) => 3.14159 * *r * *r
-        Shape::Rect { w, h } => *w * *h
+        Shape::Circle(r) => 3.14159 * r * r
+        Shape::Rect { w, h } => w * h
         Shape::Line => 0.0
     }
 }
@@ -575,7 +575,7 @@ enum Expr {
 
 fn eval(e: Expr) -> i64 {
     match e {
-        Expr::Num(n) => *n
+        Expr::Num(n) => n
         Expr::Add(a, b) => eval(a) + eval(b)
         Expr::Mul(a, b) => eval(a) * eval(b)
     }
@@ -601,7 +601,7 @@ println(f"(2 + 3) * 4 = {eval(tree)}")
     code: `// \`?\` propagates \`None\` inside an Option-returning function.
 fn first_even(xs: [i64]) -> Option<i64> {
     for x in xs {
-        if *x % 2 == 0 { return Some(*x) }
+        if x % 2 == 0 { return Some(x) }
     }
     None
 }
