@@ -195,6 +195,12 @@ The default convention is still: `src/main.gos` ⇒ binary,
 path, rename the output, or ship multiple binaries from one
 project.
 
+A package can ship a library and its commands together: `[lib] name = "kit"`
+plus one `[[bin]]` table per program, each at `src/bin/<name>.gos` unless
+`path` says otherwise. Programs and integration tests under `tests/` import
+the library with `use kit`. `gos build` builds each program into
+`target/<profile>/<name>`, and `gos run --bin tool args` runs one.
+
 ## Selecting the entry file
 
 For a single-binary project, the optional `[project] entry` key names

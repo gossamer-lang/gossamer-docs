@@ -149,6 +149,7 @@ nav:
               - select: language/select.md
           - Memory:
               - arena: language/arena.md
+              - Frozen values: language/frozen_values.md
               - Weak references: language/weak_references.md
               - Packed enums: language/packed_enum.md
           - Compile time:

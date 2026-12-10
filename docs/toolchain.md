@@ -61,6 +61,7 @@ the field's default.
 |---|---|
 | `gos test [PATH]` | Run `#[test]` functions and examples in doc comments |
 | `gos test --run PATTERN` | Run only matching tests |
+| `gos test --native` | Run the tests as native executables, built like `gos build` |
 | `gos bench [PATH]` | Time `#[bench]` functions |
 
 A test that makes no assertion fails, unless it returns a `Result` and reaches

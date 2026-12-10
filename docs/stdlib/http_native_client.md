@@ -9,10 +9,10 @@ Goroutine-driven HTTP/1.1 client over std::net (no ureq, no blocking pool).
 | Item | Signature | Description |
 |---|---|---|
 | `Error` | `type Error` | Connect / Tls / Http / Redirect / Timeout / Io. |
-| `get` | `fn get(url: String) -> Result<http::Response, errors::Error>` | One-shot GET → Result<Response, Error>. Interp tier (compiled tier shares http::get). |
-| `post` | `fn post(url: String, body: Vec<u8>, content_type: String) -> Result<http::Response, errors::Error>` | One-shot POST: `(url, body, content_type)`. Interp tier. |
-| `put` | `fn put(url: String, body: Vec<u8>, content_type: String) -> Result<http::Response, errors::Error>` | One-shot PUT: `(url, body, content_type)`. Interp tier. |
-| `delete` | `fn delete(url: String) -> Result<http::Response, errors::Error>` | One-shot DELETE → Result<Response, Error>. Interp tier. |
+| `get` | `fn get(url: String) -> Result<http::Response, errors::Error>` | One-shot GET → Result<Response, Error>. |
+| `post` | `fn post(url: String, body: Vec<u8>, content_type: String) -> Result<http::Response, errors::Error>` | One-shot POST: `(url, body, content_type)`. |
+| `put` | `fn put(url: String, body: Vec<u8>, content_type: String) -> Result<http::Response, errors::Error>` | One-shot PUT: `(url, body, content_type)`. |
+| `delete` | `fn delete(url: String) -> Result<http::Response, errors::Error>` | One-shot DELETE → Result<Response, Error>. |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->
 

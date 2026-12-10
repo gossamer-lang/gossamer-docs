@@ -11,9 +11,10 @@ RFC 6455 WebSocket support. Server-side accept + send_text / send_binary / ping 
 | `Conn` | `type Conn` | An open connection, from `connect` or handed to a `serve` handler's `fn handle(&self, ws: Conn)`. Every copy shares the one connection, which closes at `close` or with the last copy. |
 | `accept` | `fn accept(request: http::Request) -> Result<http::Response, errors::Error>` | Validate a WebSocket upgrade request and answer the 101 Switching Protocols response that completes the handshake. |
 | `Error` | `type Error` | Io / Protocol / BadHandshake. |
-| `accept_key` | `fn accept_key(key: String) -> String` | Compute RFC 6455 Sec-WebSocket-Accept from a client nonce. Available in interp + compiled. |
-| `is_websocket_upgrade` | `fn is_websocket_upgrade(request: http::Request) -> bool` | Test whether an incoming Request carries a WebSocket upgrade handshake. Interp tier. |
+| `accept_key` | `fn accept_key(key: String) -> String` | Compute RFC 6455 Sec-WebSocket-Accept from a client nonce. |
+| `is_websocket_upgrade` | `fn is_websocket_upgrade(request: http::Request) -> bool` | Test whether an incoming Request carries a WebSocket upgrade handshake. |
 | `serve` | `fn serve<H>(addr: String, handler: H) -> Result<(), errors::Error>` | serve(addr, handler) -> Result<(), Error>: bind, upgrade each connection, dispatch the handler's handle(self, ws) per connection. |
+| `upgrade` | `fn upgrade<H>(request: http::Request, handler: H) -> Result<http::Response, errors::Error>` | upgrade(request, handler) -> Result<Response, Error>: answer the 101 that switches the request's connection to a WebSocket, then run the handler's handle(self, ws) with it. The server's other connections keep serving HTTP. |
 | `connect` | `fn connect(url: String) -> Result<http::websocket::Conn, errors::Error>` | connect(url) -> Result<Conn, Error>: client TCP connect + RFC 6455 upgrade; returns the connection. |
 | `send_text` | `fn send_text(conn: http::websocket::Conn, text: String) -> Result<(), errors::Error>` | send_text(ws, s) -> Result<(), Error>: send one text frame. |
 | `send_binary` | `fn send_binary(conn: http::websocket::Conn, data: Vec<u8>) -> Result<(), errors::Error>` | send_binary(ws, data) -> Result<(), Error>: send one binary frame. |

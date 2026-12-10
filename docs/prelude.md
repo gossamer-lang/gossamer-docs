@@ -139,7 +139,7 @@ twins) without an import; those are second spellings of the calls above,
 | Family | Names | Description |
 |---|---|---|
 | Primitives | `bool`, `char`, signed and unsigned integers, `isize`, `usize`, `f32`, `f64`, `String`, `str` | Scalar and text types. |
-| Wrappers | `Option`, `Result`, `Weak` | Sum types, and the non-owning reference into an RC allocation. |
+| Wrappers | `Option`, `Result`, `Weak`, `Frozen` | Sum types, the non-owning reference into an RC allocation, and a counted, read-only share of a value ([`Frozen`](language/frozen_values.md)). |
 | Collections | `Vec`, `Map`, `Set`, `BTreeSet`, `BTreeMap`, `Deque`, `Queue`, `Stack`, `MaxHeap`, `MinHeap`, `Range`, `Iterator` | Core collection and sequence types. |
 | Concurrency | `Sender`, `Receiver`, `Mutex`, `WaitGroup`, `JoinHandle` | Channel, lock, wait, and goroutine-handle types. |
 | Lane vectors | `Simd`, `Mask` | Fixed-width vectors of `N` lanes of one scalar type, and their `bool` form; see [lane vectors](language/simd.md). |

@@ -16,6 +16,7 @@ absence of F# metaprogramming features.
 | `if c then a else b` | `if c { a } else { b }` | Braces required. |
 | `match x with | A -> ...` | `match x { A => ... }` | Exhaustive. |
 | record | `struct` | Construct with braces. |
+| an immutable record shared by many holders | `Frozen<T>` | `Frozen::new(r)`. For `{ r with x = 1 }`, write `let mut c = f.get()`, `c.x = 1`, `Frozen::new(c)`. |
 | discriminated union | `enum` | Tuple variants use parentheses. |
 | `async { ... }` | `spawn(|| { ... })` | Goroutine, inside a `cohort { }` outside `main`. |
 | `Task` result | `spawn(..).join()`, a channel, or a direct `Result` | Blocking calls are acceptable. |

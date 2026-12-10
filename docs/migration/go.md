@@ -14,6 +14,7 @@ more explicit types and errors.
 | `type Point struct { X int; Y int }` | `struct Point { x: i64, y: i64 }` | Named structs are constructed with braces. |
 | `Point{X: 1, Y: 2}` | `Point { x: 1, y: 2 }` | Named fields. |
 | `Point{1, 2}` | `Point { x: 1, y: 2 }` | Named structs require keyed fields. |
+| `*Config` shared by every handler, never written | `Frozen<Config>` | `Frozen::new(cfg)`. Copies cost one count; writing through one is a compile error. |
 | tuple-like constructor | `enum Msg { Data(String) }` then `Msg::Data("x")` | Parentheses are for enum variants and tuple structs, not named structs. |
 | `func (p Point) Norm() int` | `impl Point { fn norm(&self) -> i64 { ... } }` | Methods live in `impl` blocks. |
 | `type Reader interface { Read([]byte) int }` | `trait Reader { fn read(&self, buf: &mut [u8]) -> i64 }` | Traits are nominal. |

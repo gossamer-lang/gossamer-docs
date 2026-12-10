@@ -48,6 +48,10 @@ gos test src/geometry.gos
 gos test --run area
 ```
 
+`gos test --native` runs the same tests, doc tests included, as native
+executables built like `gos build` builds them. That tests the code you ship,
+not just the code `gos run` runs.
+
 ```
   PASS area_multiplies_the_sides (1 assertion, 3ms)
   PASS square_area_is_side_squared (1 assertion, 3ms)

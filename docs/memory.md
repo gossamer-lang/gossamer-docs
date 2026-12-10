@@ -12,7 +12,8 @@ borrowing rule is the lexical rule for `&mut` described below.
 
 Every assignment and every argument gives the receiver a value of its own.
 After `let b = a`, changing `b` never changes `a`. This holds for every type
-except the shared handles described under [Drop](#drop-and-shared-handles).
+except the shared handles described under [Drop](#drop-and-shared-handles),
+and [`Frozen`](#frozen-values) values, which all copies share read-only.
 
 Scalars (`bool`, `char`, the integers, the floats) are stored inline. So is a
 non-recursive enum: its tag sits beside its fields, with no heap node and no
@@ -25,6 +26,18 @@ as `let mut b = a` or a `mut` parameter, gets storage of its own, nested
 collections included. When the compiler proves that the original is not used
 again, the writable copy takes over its storage instead (see
 [Uniqueness](#uniqueness)).
+
+A `Vec`, map, or set copies on write: a copy shares the storage until one side
+writes. Copying one costs the same whatever its size. Copying a struct costs
+one count per counted field, never the fields' contents.
+
+## Frozen values
+
+`Frozen<T>` holds one value that many places read and nothing writes. Copying
+it costs one count, however big the value. Use it for configuration every
+request holds or a table goroutines read. Read fields and call `&self` methods
+directly; `.get()` copies the value out. Writing through it is `GT0159`. See
+[Frozen values](language/frozen_values.md).
 
 ## &mut references
 
@@ -81,7 +94,9 @@ goroutine.
 
 A struct that implements `Drop` is a shared handle. `let b = a` shares one
 value instead of copying it, a write through either name shows through both,
-and `drop` runs once, when the last reference goes. A binding holding a handle
+and `drop` runs once, when the last reference goes. Copying one costs one
+count. Use `Drop` for cleanup; to share a value that doesn't change, use
+[`Frozen`](#frozen-values). A binding holding a handle
 lives to the end of its block. `let _guard = lock()` keeps the handle for the
 block, and `let _ = lock()` releases it at once. Cloning a handle is
 `GT0146`.

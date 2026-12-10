@@ -107,7 +107,7 @@ prints the same text. This page is generated from
 | [`GR0020`](#gr0020) | Resolve | A `fn` or a binding was declared under one of the compiler-known call names - `println`, `format`, `matches`, and the rest of the fixed set. |
 | [`GR0021`](#gr0021) | Resolve | A std free function was called with its data argument in the slot it occupied before every module took its data first. |
 | [`GR0022`](#gr0022) | Resolve | A `match` arm's pattern is a single name that no variant, struct, or const in scope answers, and it is one or two edits from a variant's name. |
-| [`GR0023`](#gr0023) | Resolve | A function whose body walks `typeInfo::<T>()` over its own type parameter is specialised once per type it is called with, and the call is what names that type. |
+| [`GR0023`](#gr0023) | Resolve | A function whose body walks `typeInfo::<T>()` over its own type parameter, codes it through a typed serde turbofish (`json::decode::<T>`), or calls such a function with it is specialised once per type it is called with, and the call is what names that type. |
 | [`GR0024`](#gr0024) | Resolve | A `use path::*` whose path names no enum of this program. |
 | [`GR0025`](#gr0025) | Resolve | An or-pattern's alternatives bind different names. |
 | [`GR0026`](#gr0026) | Resolve | A field default reads `self` or another field of its struct. |
@@ -258,6 +258,7 @@ prints the same text. This page is generated from
 | [`GT0156`](#gt0156) | Types | `fn main` returns something other than `()` or `Result<(), E>`. |
 | [`GT0157`](#gt0157) | Types | A value was assigned to a `&mut` reference binding, as in `r = v` where `r: &mut T`. |
 | [`GT0158`](#gt0158) | Types | `&mut r` was written where `r` is already a `&mut` reference, such as a list tail bound by matching on a `&mut` list. |
+| [`GT0159`](#gt0159) | Types | Code wrote through a `Frozen<T>`: it assigned a field, called a mutating method on it or a field, or took `&mut` of a field. |
 | [`GX0001`](#gx0001) | Runtime | An operation received a value of an incompatible type. |
 | [`GX0002`](#gx0002) | Runtime | A name resolved at parse/resolve time to nothing callable at runtime. |
 | [`GX0003`](#gx0003) | Runtime | A call supplied the wrong number of arguments for the callee's declared arity. |
@@ -583,7 +584,11 @@ A codec is synthesized per concrete struct or enum whose fields the
 synthesizer can classify, so a generic type, or a name that is not
 a declared struct or enum, has none. Exchange a concrete type, read
 the document dynamically with `json::parse`, or hand-write the
-function.
+function. A free function may code its type parameters
+(`fn decode<T>(s: String) -> Result<T, errors::Error> {
+json::decode::<T>(s) }`): each call names every type in a turbofish
+and runs a copy made for them. A method's type parameter, or a
+function's with a const parameter beside its types, is this error.
 
 ## `GP0040` <a id="gp0040"></a>
 
@@ -1135,8 +1140,10 @@ to match it, or a lowercase name to bind the value.
 **Resolve**
 
 A function whose body walks `typeInfo::<T>()` over its own type
-parameter is specialised once per type it is called with, and the
-call is what names that type. A call without a turbofish names
+parameter, codes it through a typed serde turbofish
+(`json::decode::<T>`), or calls such a function with it is
+specialised once per type it is called with, and the call is what
+names that type. A call without a turbofish names
 none, so there is no specialisation for it to reach. Write the type
 at the call: `describe::<Point>(p)`.
 
@@ -2327,8 +2334,10 @@ An encode names a value whose type is, or holds, a type parameter.
 `json::encode`, `json::encode_pretty`, `json::to_value`, `yaml::encode`,
 and `toml::encode` write a value through a walk generated for one
 concrete type, as `json::encode::<T>` does, so `fn text<T>(v: T) {
-json::encode(v) }` has no walk to run. Call the encoder where the
-type is concrete, in the caller that names it, and pass the text in.
+json::encode(v) }` has no walk to run. Name the parameter in a
+turbofish, `json::encode::<T>(v)`, and the function is specialised
+for each type its callers name (`text::<User>(u)`); or call the
+encoder where the type is concrete and pass the text in.
 
 ## `GT0127` <a id="gt0127"></a>
 
@@ -2695,6 +2704,15 @@ replaces the value `r` refers to. Pointing `r` at another place is
 `&mut r` was written where `r` is already a `&mut` reference, such as
 a list tail bound by matching on a `&mut` list. Pass `r` itself.
 `--fix` drops the `&mut`.
+
+## `GT0159` <a id="gt0159"></a>
+
+**Types**
+
+Code wrote through a `Frozen<T>`: it assigned a field, called a
+mutating method on it or a field, or took `&mut` of a field. A
+`Frozen` value is read-only. To change it, call `.get()`, change the
+copy, and freeze it with `Frozen::new`.
 
 ## `GX0001` <a id="gx0001"></a>
 

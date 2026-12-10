@@ -28,6 +28,32 @@ even that is skipped when the original is never used again.
 `clone()` exists for the rare case where you want a second value from one you
 still plan to change. Passing a value twice never needs it.
 
+## Sharing one value
+
+Put a value that many places read and nothing changes, like a server's
+settings, in a `Frozen`. All copies read the same value, and each copy costs
+one count:
+
+<!-- output: 8080 8080 -->
+```gossamer
+struct Settings {
+    port: i64
+    hosts: Vec<String>
+}
+
+fn port_of(settings: Frozen<Settings>) -> i64 {
+    settings.port
+}
+
+let settings = Frozen::new(Settings { port: 8080, hosts: #["a", "b"] })
+let copy = settings
+println(f"{port_of(copy)} {settings.port}")
+```
+
+You can't write through a `Frozen` value. To change one, call `.get()`,
+change the copy, and freeze it again. See
+[Frozen values](../language/frozen_values.md).
+
 ## Changing the caller's value
 
 `&mut` is the one way for a function to change a value it was given. You

@@ -16,6 +16,7 @@ JVM-hosted and does not use exceptions or `suspend`; it uses explicit
 | `if (c) a else b` | `if c { a } else { b }` |
 | `when (x) { ... }` | `match x { ... }` |
 | `data class User(...)` | `struct User { ... }` |
+| an immutable object every caller shares | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count. |
 | `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
 | `sealed class` | `enum` |
 | `T?` | `Option<T>` |

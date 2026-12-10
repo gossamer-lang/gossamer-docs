@@ -13,6 +13,7 @@ are returned as `Result<T, E>` instead of raised as exceptions.
 | `def f(x): return x + 1` | `fn f(x: i64) -> i64 { x + 1 }` |
 | `class User: ...` for data | `struct User { name: String, age: i64 }` |
 | `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
+| `@dataclass(frozen=True)` shared everywhere | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count; writes are compile errors. |
 | `None` | `Option<T>` with `Some(v)` or `None` |
 | `try` / `except` | `Result<T, E>` with `?` or `match` |
 | `isinstance` dispatch | `enum` plus `match`, or traits |
