@@ -4,9 +4,10 @@ Libraries built for Gossamer that live outside the standard library. Each
 is its own package with its own release, and each page here is that
 package's documentation.
 
-## Desktop applications
+## GUI
 
-Three packages stack to build native desktop programs:
+Native desktop programs. [GUI libraries](gui-libraries/index.md) shows how the
+packages, their Rust cores and SDL 3 fit together.
 
 | Package | Import | What it is |
 |---|---|---|
@@ -14,22 +15,19 @@ Three packages stack to build native desktop programs:
 | [GUI engine](gui-engine/index.md) (`gui-engine-gos`) | `use gui_engine` | The toolkit's engine, written in Rust: layout, text shaping, painting, the widget state and the platform services `gui` calls. Applications reach it through `gui`. |
 | [Windowing](windowing/index.md) (`windowing-gos`) | `use windowing` | Native windows, input, the event loop and desktop services over SDL 3. It is usable on its own by programs that draw for themselves. |
 
-An application depends on `gui`; `gui` brings in the engine and windowing.
-A program that only needs windows and input depends on `windowing` alone.
-[GUI libraries](gui-libraries/index.md) diagrams how the packages, their
-Rust cores, SDL 3 and the Gossamer toolchain fit together.
-
 ## Web
+
+Web programs beyond `std::http`. [Web libraries](web-libraries/index.md) shows
+how `web`, `trace` and Gossamer Wings fit together.
 
 | Package | Import | What it is |
 |---|---|---|
-| [Web](web/index.md) (`web-gos`) | `use web` | The web-application layer over `std::http`: sessions, CSRF checks, JSON Web Tokens, validation, MCP servers for agents, languages, uploads, feeds, Markdown, request tracing and HTTP/3. |
-
-[Gossamer Wings](https://gossamer-lang.github.io/gossamer-wings/), a web
-framework in the shape of Django, is built on `web` and `sqlx`, with terndb or
-PostgreSQL underneath.
+| [Web](web/index.md) (`web-gos`) | `use web` | The web-application layer: sessions, CSRF checks, JSON Web Tokens, validation, MCP servers for agents, languages, uploads, feeds, Markdown, request tracing and HTTP/3. |
 
 ## Data
+
+Databases through `std::database::sql`. [Data libraries](data-libraries/index.md)
+shows how sqlx, its drivers and the databases fit together.
 
 | Package | Import | What it is |
 |---|---|---|
@@ -38,6 +36,9 @@ PostgreSQL underneath.
 
 ## Utility
 
+Packages any program can use. [Utility libraries](utility-libraries/index.md)
+says where each is used.
+
 | Package | Import | What it is |
 |---|---|---|
-| [trace](trace/index.md) (`trace-gos`) | `use trace` | Distributed tracing for any program: spans, the W3C `traceparent` header that joins services into one trace, and OTLP JSON for a collector. `web` uses it to trace requests. |
+| [trace](trace/index.md) (`trace-gos`) | `use trace` | Distributed tracing: spans, the W3C `traceparent` header that joins services into one trace, and OTLP JSON for a collector. `web` uses it to trace requests. |

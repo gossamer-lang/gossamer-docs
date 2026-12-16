@@ -182,7 +182,7 @@ nav:
       - Codegen ABI: codegen_abi.md
   - Ecosystem:
       - ecosystem/index.md
-      - GUI libraries:
+      - GUI:
           - ecosystem/gui-libraries/index.md
           - Windowing:
               - ecosystem/windowing/index.md
@@ -211,11 +211,15 @@ nav:
               - Dependencies: ecosystem/gui/dependencies.md
               - Testing: ecosystem/gui/testing.md
               - Toolkit platform: ecosystem/gui/toolkit-platform.md
-      - Web: ecosystem/web/index.md
+      - Web:
+          - ecosystem/web-libraries/index.md
+          - Web: ecosystem/web/index.md
       - Data:
+          - ecosystem/data-libraries/index.md
           - sqlx: ecosystem/sqlx/index.md
           - pgsql: ecosystem/pgsql/index.md
       - Utility:
+          - ecosystem/utility-libraries/index.md
           - trace: ecosystem/trace/index.md
   - Project:
       - Security: security.md
