@@ -82,6 +82,46 @@ object's members are always written by key. Each encoder writes through a walk
 generated for the value's concrete type, so encode where the type is known:
 inside `fn text<T>(v: T)`, `json::encode(v)` is GT0126.
 
+A generic function names the type it codes with a turbofish, and each call
+names that type: `json::encode::<T>(v)` and `json::decode::<T>(text)` inside
+`fn encode<T>` are coded for the type a call gives. That type may itself hold
+generic structs, such as a page of results:
+
+<!-- output: {"posts":{"items":[{"title":"a"}],"number":1}}\na -->
+```gossamer
+use std::encoding::json
+use std::errors
+
+struct Page<T> {
+    items: Vec<T>
+    number: i64
+}
+
+struct Post {
+    title: String
+}
+
+struct Listing {
+    posts: Page<Post>
+}
+
+fn encode<T>(value: T) -> Result<String, errors::Error> {
+    json::encode::<T>(value)
+}
+
+fn decode<T>(text: String) -> Result<T, errors::Error> {
+    json::decode::<T>(text)
+}
+
+fn main() {
+    let listing = Listing { posts: Page { items: #[Post { title: "a" }], number: 1 } }
+    let text = encode::<Listing>(listing).unwrap()
+    println(text)
+    let back = decode::<Listing>(text).unwrap()
+    println(back.posts.items[0].title)
+}
+```
+
 Decoding is strict: every member a struct declares must be present
 (unless it is an `Option`, carries `#[default]`, or declares a
 [field default](../language/struct.md#field-defaults), which a missing member

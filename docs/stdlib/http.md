@@ -10,7 +10,8 @@ HTTP/1.1 and HTTP/2 client and server. HTTP/2 negotiates via ALPN over TLS autom
 |---|---|---|
 | `Request` | `type Request` | HTTP request value passed to a handler. Fields: `method`, `path`, `query`, `query_pairs`, `headers`, `body`, `raw_body`, `peer_addr`. |
 | `Response` | `type Response` | HTTP response value returned from a handler. |
-| `Server` | `type Server` | A configured server. `http::serve(addr, handler)` keeps every default; build a `Server` when a deployment needs its own budgets, its bound address read back, or a shutdown it drives. Setters chain and answer the server: `read_header_timeout_ms`, `read_body_timeout_ms`, `write_timeout_ms`, `idle_timeout_ms`, `request_timeout_ms`, `max_header_bytes`, `max_body_bytes`, `max_connections`, `server_name`. Then `listen(addr) -> Result<(), Error>` binds - so `addr() -> String` reads back a port-0 assignment before `serve(handler)` blocks - and `shutdown(deadline_ms) -> bool` stops accepting, closes idle keep-alive connections, and waits for in-flight requests, answering whether the drain finished. |
+| `Server` | `type Server` | A configured server. `http::serve(addr, handler)` keeps every default; build a `Server` when a deployment needs its own budgets, its bound address read back, or a shutdown it drives. Setters chain and answer the server: `read_header_timeout_ms`, `read_body_timeout_ms`, `write_timeout_ms`, `idle_timeout_ms`, `request_timeout_ms`, `max_header_bytes`, `max_body_bytes`, `max_connections` (no limit unless set), `server_name`, `reloadable(true)` for a server the program replaces while it runs, whose handler is then freed when it stops, and `on_panic(f)`, where `f(request, panic) -> Response` answers a request whose handler panicked (a hook that panics too, or none, leaves the plain 500). Then `listen(addr) -> Result<(), Error>` binds - so `addr() -> String` reads back a port-0 assignment before `serve(handler)` blocks - and `shutdown(deadline_ms) -> bool` stops accepting, closes idle keep-alive connections, and waits for in-flight requests, answering whether the drain finished. |
+| `Panic` | `type Panic` | What a server's `on_panic` hook reads about a handler's panic: `message`, the panic's text, and `backtrace`, the call stack where it was raised, one `at function (file:line:column)` line per frame. |
 | `serve` | `fn serve(addr: String, handler: http::Handler) -> Result<(), errors::Error>` | Convenience: bind and serve an HTTP handler. `Result<(), Error>` - a bind failure is an Err value. |
 | `serve_tls_config` | `fn serve_tls_config(addr: String, config: tls::ServerConfig, handler: http::Handler) -> Result<(), errors::Error>` | TLS-terminating server over a live `tls::ServerConfig`: `serve_tls_config(addr, config, handler) -> Result<(), Error>`. Client-certificate authentication, SNI certificates, and certificate reloads apply as the configuration says, each new connection reading its current state. |
 | `serve_tls` | `fn serve_tls(addr: String, cert_pem: String, key_pem: String, handler: http::Handler) -> Result<(), errors::Error>` | TLS-terminating server: `serve_tls(addr, cert_pem, key_pem, handler) -> Result<(), Error>`. Builds a rustls config from the PEM cert chain + key and serves HTTPS with the same handler contract as `serve`. |
@@ -187,6 +188,83 @@ if let Err(e) = http::serve("127.0.0.1:8080", app) {
   server inserts `connection: keep-alive` (or `close` for HTTP/1.0,
   client-requested close, or a handler-set `connection: close`).
   `Expect: 100-continue` is answered before the body is read.
+
+## A handler that panics - `on_panic`
+
+A handler that panics is answered with a plain `500 Internal Server Error`,
+and the server goes on serving. `Server::on_panic(f)` answers such a request
+yourself: `f` gets the request and an `http::Panic` holding the panic's
+`message` and its `backtrace`, the call stack where it was raised, one
+`at function (file:line:column)` line per frame.
+
+```gossamer
+use std::http
+
+struct App {}
+
+impl http::Handler for App {
+    fn serve(&self, r: http::Request) -> http::Response {
+        if r.path == "/boom" {
+            panic("the ledger is closed")
+        }
+        http::Response::text(200, "ok")
+    }
+}
+
+fn report(r: http::Request, p: http::Panic) -> http::Response {
+    eprintln(f"{r.method} {r.path} panicked: {p.message}")
+    eprintln(p.backtrace)
+    http::Response::text(500, "something went wrong")
+}
+
+fn main() {
+    let server = http::Server::new().on_panic(report)
+    if let Err(e) = server.listen("127.0.0.1:8080") {
+        eprintln(f"{e}")
+        return
+    }
+    if let Err(e) = server.serve(App {}) {
+        eprintln(f"{e}")
+    }
+}
+```
+
+- A hook that panics too, or none at all, leaves the plain 500.
+- On the VM and in a debug build the backtrace names each frame with its
+  position. An optimized build names only the frames the platform's symbols
+  resolve, so show it to a developer, not to visitors.
+- A development tool can use the hook to show the panic in the page, as a
+  framework's debug page does; a live site logs it and answers a page that
+  gives nothing away.
+
+## HTTP/2 cleartext - `serve_h2c`
+
+`http::serve_h2c(addr, handler)` serves HTTP/2 over plain TCP (h2c, for a
+client or proxy that speaks it with prior knowledge). The handler is the same
+`http::Handler` an HTTP/1.1 server takes, and it behaves the same on every
+tier: the headers a response sets with `with_header` reach the client, and a
+handler that panics is answered with `500`, and the server goes on serving.
+
+```gossamer
+use std::http
+
+struct App {}
+
+impl http::Handler for App {
+    fn serve(&self, r: http::Request) -> http::Response {
+        http::Response::text(200, f"hello over {r.method}").with_header("x-served-by", "h2c")
+    }
+}
+
+fn main() {
+    if let Err(e) = http::serve_h2c("127.0.0.1:8080", App {}) {
+        eprintln(f"{e}")
+    }
+}
+```
+
+`curl --http2-prior-knowledge http://127.0.0.1:8080/` reaches it. Over TLS,
+HTTP/2 is negotiated by ALPN instead, with no separate entry point.
 
 ## One-shot request functions
 

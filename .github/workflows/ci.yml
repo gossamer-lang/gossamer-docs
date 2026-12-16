@@ -48,6 +48,10 @@ jobs:
       WINDOWING_GOS: ${{ github.workspace }}/deps/windowing-gos
       GUI_ENGINE_GOS: ${{ github.workspace }}/deps/gui-engine-gos
       GUI_GOS: ${{ github.workspace }}/deps/gui-gos
+      WEB_GOS: ${{ github.workspace }}/deps/web-gos
+      TRACE_GOS: ${{ github.workspace }}/deps/trace-gos
+      SQLX_GOS: ${{ github.workspace }}/deps/sqlx-gos
+      TERNDB: ${{ github.workspace }}/deps/terndb
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -67,6 +71,22 @@ jobs:
         with:
           repository: gossamer-lang/gui-gos
           path: deps/gui-gos
+      - uses: actions/checkout@v7
+        with:
+          repository: gossamer-lang/web-gos
+          path: deps/web-gos
+      - uses: actions/checkout@v7
+        with:
+          repository: gossamer-lang/trace-gos
+          path: deps/trace-gos
+      - uses: actions/checkout@v7
+        with:
+          repository: gossamer-lang/sqlx-gos
+          path: deps/sqlx-gos
+      - uses: actions/checkout@v7
+        with:
+          repository: gossamer-lang/terndb
+          path: deps/terndb
       # The ecosystem pages build the windowing and GUI bindings, and SDL's
       # CMake configure stops without X11 or Wayland headers.
       - name: Install SDL's build dependencies

@@ -8077,6 +8077,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-http-Panic",
+      "name": "std::http::Panic",
+      "kind": "type",
+      "signature": null,
+      "description": "What a server's `on_panic` hook reads about a handler's panic: `message`, the panic's text, and `backtrace`, the call stack where it was raised, one `at function (file:line:column)` line per frame.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdhttp",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-http-Request",
       "name": "std::http::Request",
       "kind": "type",
@@ -8138,7 +8157,7 @@
       "name": "std::http::Server",
       "kind": "type",
       "signature": null,
-      "description": "A configured server. `http::serve(addr, handler)` keeps every default; build a `Server` when a deployment needs its own budgets, its bound address read back, or a shutdown it drives. Setters chain and answer the server: `read_header_timeout_ms`, `read_body_timeout_ms`, `write_timeout_ms`, `idle_timeout_ms`, `request_timeout_ms`, `max_header_bytes`, `max_body_bytes`, `max_connections`, `server_name`. Then `listen(addr) -> Result<(), Error>` binds - so `addr() -> String` reads back a port-0 assignment before `serve(handler)` blocks - and `shutdown(deadline_ms) -> bool` stops accepting, closes idle keep-alive connections, and waits for in-flight requests, answering whether the drain finished.",
+      "description": "A configured server. `http::serve(addr, handler)` keeps every default; build a `Server` when a deployment needs its own budgets, its bound address read back, or a shutdown it drives. Setters chain and answer the server: `read_header_timeout_ms`, `read_body_timeout_ms`, `write_timeout_ms`, `idle_timeout_ms`, `request_timeout_ms`, `max_header_bytes`, `max_body_bytes`, `max_connections` (no limit unless set), `server_name`, `reloadable(true)` for a server the program replaces while it runs, whose handler is then freed when it stops, and `on_panic(f)`, where `f(request, panic) -> Response` answers a request whose handler panicked (a hook that panics too, or none, leaves the plain 500). Then `listen(addr) -> Result<(), Error>` binds - so `addr() -> String` reads back a port-0 assignment before `serve(handler)` blocks - and `shutdown(deadline_ms) -> bool` stops accepting, closes idle keep-alive connections, and waits for in-flight requests, answering whether the drain finished.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -8594,7 +8613,7 @@
       "name": "std::http::middleware::compress_gzip",
       "kind": "function",
       "signature": "fn compress_gzip(inner: T) -> middleware::Chain",
-      "description": "`compress_gzip(inner) -> Chain` - advertises negotiated compression with `Vary: Accept-Encoding`; pair with `middleware::accepts_gzip` to decide per request.",
+      "description": "`compress_gzip(inner) -> Chain` - gzips a response body of 1 KiB or more for a client whose `Accept-Encoding` takes gzip, setting `Content-Encoding: gzip`; every response gets `Vary: Accept-Encoding`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -13990,7 +14009,7 @@
       "name": "std::net::netip::normalize",
       "kind": "function",
       "signature": "fn normalize(addr: String) -> Result<String, errors::Error>",
-      "description": "Canonical lowercase form of the IP, or empty string on parse failure.",
+      "description": "Canonical lowercase form of the IP, or an error when the text is not an IP address.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -15943,6 +15962,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-runtime-worker-index",
+      "name": "std::runtime::worker_index",
+      "kind": "function",
+      "signature": "fn worker_index() -> i64",
+      "description": "The index of the worker thread running the caller. A goroutine may move to another worker whenever it waits, so the answer picks a shard, never an owner.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdruntime",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-slog-debug",
       "name": "std::slog::debug",
       "kind": "function",
@@ -16422,7 +16460,7 @@
       "name": "std::sync::Map",
       "kind": "type",
       "signature": null,
-      "description": "Concurrent key/value map.",
+      "description": "A map of any key and value types that goroutines share: `sync::Map::new()`, then `insert(k, v)` or `set(k, v)`, `get(k) -> Option<V>` (a copy of the value), `remove(k)`, `contains_key`, `len`, `is_empty`, `keys()`, and `update(k, |v| ..)`, which replaces one value with what the closure returns. Reads run at the same time and each write runs alone; an `update` whose closure panics leaves the map as it was. `sync::Map` with no type arguments maps `String` to `String`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -16460,7 +16498,7 @@
       "name": "std::sync::MutexCell",
       "kind": "type",
       "signature": null,
-      "description": "A value of any type several goroutines reach, every read and write taken under one lock: the place for state that must change together. Build with `MutexCell::new(v)`; read a copy with `get` or read under the lock with `with`, replace with `set`, and read-modify-write with `update(|mut v| { ..; v })`, which runs the callback on a copy under the lock and stores what it answers only when it returns, so a panic inside leaves the old value and the lock free. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`). When to use it over `Mutex` and `RwLock`: https://gossamer-lang.org/docs/stdlib/mutex_cell/.",
+      "description": "A value of any type several goroutines reach, every write taken under one lock that readers share while no write runs: the place for state that must change together. Build with `MutexCell::new(v)`; read a copy with `get` or read in place with `with`, which other readers may run beside, replace with `set`, and read-modify-write with `update(|mut v| { ..; v })`, which runs the callback on a copy under the lock and stores what it answers only when it returns, so a panic inside leaves the old value and the lock free. `x.set(x.get() + 1)` takes the lock twice and loses a write made in between (`GL0066`). When to use it over `Mutex` and `RwLock`: https://gossamer-lang.org/docs/stdlib/mutex_cell/.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -16513,6 +16551,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-sync-Pool",
+      "name": "std::sync::Pool",
+      "kind": "type",
+      "signature": null,
+      "description": "Idle values kept for reuse, sharded by worker thread: `Pool::new()`; `get()` answers one from the calling worker's shard, or another's, or `None` when every shard is empty, and `put(v)` returns one to the caller's shard. A pool never drops what it holds, so it suits connections.",
+      "lifecycle": "experimental",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdsync",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-sync-Receiver",
       "name": "std::sync::Receiver",
       "kind": "type",
@@ -16536,7 +16593,7 @@
       "name": "std::sync::RwLock",
       "kind": "type",
       "signature": null,
-      "description": "Reader-writer lock guarding an `i64`: `read`, `write`, `with_read` (calls back with the value read under the shared lock, released first), `with_write` (calls back holding the exclusive lock and stores the answer).",
+      "description": "A value of any type that many goroutines read at once and one at a time writes: `RwLock::new(v)`. `read()` returns a copy and `write(v)` replaces the value. `with_read(|v| ..)` runs the closure while other readers may run too and returns what it returns. `with_write(|mut v| { ..; v })` runs the closure alone and stores what it returns; if the closure panics, the value stays as it was. Use it over `MutexCell` when reads far outnumber writes.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",

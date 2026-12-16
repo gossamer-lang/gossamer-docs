@@ -1104,6 +1104,10 @@ which two packages can share (`a/pgsql-gos` and `b/pgsql_gos`
 both become `pgsql_gos`). Every path headed by that name would be
 ambiguous. Give one of them a name of its own in
 `[dependencies]`, or import each through `use "id" as name`.
+The same holds for a dependency reached under a name the package
+already gives a module or an item at its root (`src/trace.gos`
+beside a dependency named `trace`): rename the module, or give
+the dependency another name in `[dependencies]`.
 
 ## `GR0020` <a id="gr0020"></a>
 

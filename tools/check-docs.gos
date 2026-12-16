@@ -23,10 +23,10 @@
 //
 // Run it from the repository root. GOS names the gos binary to check with
 // (default `gos`). GOSSAMER_SRC (default ../gossamer) is the checkout whose
-// conformance/target_matrix.tsv is read. WINDOWING_GOS, GUI_ENGINE_GOS and
-// GUI_GOS name the library checkouts the ecosystem pages are checked against;
-// each defaults to a directory of that name beside this repository or in
-// ../goose-libs.
+// conformance/target_matrix.tsv is read. WINDOWING_GOS, GUI_ENGINE_GOS,
+// GUI_GOS, WEB_GOS, TRACE_GOS, SQLX_GOS and TERNDB name the library checkouts
+// the ecosystem pages are checked against; each defaults to a directory of
+// that name beside this repository or in ../goose-libs.
 
 use std::{env, fs, path, process}
 use std::process::Command
@@ -71,10 +71,17 @@ fn libraries() -> Vec<Library> {
     let windowing = checkout("WINDOWING_GOS", "windowing-gos")
     let engine = checkout("GUI_ENGINE_GOS", "gui-engine-gos")
     let gui = checkout("GUI_GOS", "gui-gos")
+    let web = checkout("WEB_GOS", "web-gos")
+    let trace = checkout("TRACE_GOS", "trace-gos")
+    let sqlx = checkout("SQLX_GOS", "sqlx-gos")
+    let terndb = checkout("TERNDB", "terndb")
     #[
         Library { pages: "windowing", checkouts: #[windowing] }
         Library { pages: "gui-engine", checkouts: #[engine, windowing] }
         Library { pages: "gui", checkouts: #[gui, engine, windowing] }
+        Library { pages: "web", checkouts: #[web, trace] }
+        Library { pages: "sqlx", checkouts: #[sqlx, terndb] }
+        Library { pages: "trace", checkouts: #[trace] }
     ]
 }
 

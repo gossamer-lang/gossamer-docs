@@ -57,3 +57,46 @@ Reference patterns remove one reference layer before matching their inner
 pattern. They work both at the top level and when nested. `&mut pattern` is
 independent of `mut name`: the former matches a mutable reference, while the
 latter makes a binding reassignable.
+
+## Matching through `&mut`
+
+A `match` on a `&mut Option` or a `&mut Result` binds the payload as a `&mut`
+too, so an arm changes the value in place. An arm can also replace the whole
+value through the reference:
+
+<!-- output: 2\n40 LATE -->
+```gossamer
+struct Counter {
+    n: i64
+}
+
+fn bump(slot: &mut Option<Counter>) {
+    match slot {
+        Some(c) => c.n += 1
+        None => *slot = Some(Counter { n: 1 })
+    }
+}
+
+fn shout(r: &mut Result<Counter, String>) {
+    match r {
+        Ok(c) => c.n *= 10
+        Err(e) => *e = e.to_uppercase()
+    }
+}
+
+fn main() {
+    let mut slot: Option<Counter> = None
+    bump(&mut slot)
+    bump(&mut slot)
+    println(slot.map(|c| c.n).unwrap_or(0))
+    let mut ok: Result<Counter, String> = Ok(Counter { n: 4 })
+    shout(&mut ok)
+    let mut bad: Result<Counter, String> = Err("late")
+    shout(&mut bad)
+    let reason = bad.err().unwrap_or("")
+    println(f"{ok.map(|c| c.n).unwrap_or(0)} {reason}")
+}
+```
+
+A number or a `bool` payload binds as a copy; change it by replacing the
+value: `*slot = Some(n + 1)`.

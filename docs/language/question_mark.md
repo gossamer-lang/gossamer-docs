@@ -28,3 +28,40 @@ fn main() {
 
 When the function's error type differs, `?` converts the error through an
 `impl From`. See [Errors](../learn/errors.md).
+
+## Inside a closure
+
+A closure that declares a `Result` return type returns from itself, not from
+the function around it, and converts the error through `From` the same way:
+
+<!-- output: 42\nnot a number: x -->
+```gossamer
+use std::errors
+
+struct Failure {
+    reason: String
+}
+
+impl From<errors::Error> for Failure {
+    fn from(e: errors::Error) -> Failure {
+        Failure { reason: e.message() }
+    }
+}
+
+fn parse(text: String) -> Result<i64, errors::Error> {
+    text.to_i64().ok_or(errors::new(f"not a number: {text}"))
+}
+
+fn main() {
+    let double = |text: String| -> Result<i64, Failure> {
+        let n = parse(text)?
+        Ok(n * 2)
+    }
+    for text in ["21", "x"] {
+        match double(text) {
+            Ok(n) => println(n)
+            Err(f) => println(f.reason)
+        }
+    }
+}
+```

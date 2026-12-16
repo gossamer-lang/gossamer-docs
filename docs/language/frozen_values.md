@@ -58,6 +58,31 @@ fn main() {
 }
 ```
 
+A frozen map or list reads in place, without a copy and without a lock:
+`f[k]` and `f.get(k)` read a frozen map, `f[i]` a frozen list, and reading
+methods such as `len`, `is_empty`, `contains`, and `contains_key` work as they
+do on the value itself, and a `for` loop walks it, or a sequence held in a
+field below it (`for route in site.routes`), in place. Any number of goroutines
+read one at once.
+
+<!-- output: 443\n80\n0\nbob\n2\nada bob -->
+```gossamer
+fn main() {
+    let ports = Frozen::new({ "http": 80, "https": 443 })
+    println(ports["https"])
+    println(ports.get("http").unwrap_or(0))
+    println(ports.get("ftp").unwrap_or(0))
+    let names = Frozen::new(#["ada", "bob"])
+    println(names[1])
+    println(names.len())
+    let mut seen = #[]
+    for name in names {
+        seen.push(name)
+    }
+    println(seen.join(" "))
+}
+```
+
 To change one, copy it, change the copy, and freeze it again:
 
 <!-- output: 8080 80 -->

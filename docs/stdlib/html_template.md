@@ -13,3 +13,28 @@ Context-aware HTML templates with auto-escape (text/attr/URL/JS). The context cl
 | `render` | `fn render<T>(source: String, data: T) -> Result<String, errors::Error>` | `render(source, data) -> Result<String, errors::Error>`: parses `source` and renders it once against `data`, a missing field being an `Err`. |
 
 <!-- hand-maintained from here: preserved by `gos doc --emit-stdlib` -->
+
+## The template language
+
+`html::template` reads the same language as
+[`text::template`](text_template.md#the-template-language): fields,
+variables, pipelines, `if` / `else if` / `with` / `range` with `else`, named
+templates, and the same functions and `printf` verbs. What differs is the
+output: each value is escaped for the place it lands, as HTML text, inside an
+attribute, as a URL, or inside a `<script>`.
+
+<!-- output: <p title="a &quot;quoted&quot; &lt;b&gt;">a &quot;quoted&quot; &lt;b&gt;</p> -->
+```gossamer
+use std::html::template
+
+struct Page {
+    title: String
+}
+
+fn main() {
+    match template::render("<p title=\"{{.title}}\">{{.title}}</p>", Page { title: "a \"quoted\" <b>" }) {
+        Ok(html) => println(html)
+        Err(e) => println(f"error: {e}")
+    }
+}
+```

@@ -1,7 +1,7 @@
 # MutexCell: state goroutines change together
 
-`sync::MutexCell<T>` owns one value of any type and takes one exclusive lock
-on every access. When goroutines share state that must change together, keep
+`sync::MutexCell<T>` owns one value of any type and takes its lock on every
+access: alone for a write, shared with other readers for a read. When goroutines share state that must change together, keep
 that state in a `MutexCell`. A `sync::Mutex` guards a section of code and
 owns no value.
 
@@ -19,7 +19,7 @@ println(hits.get())
 |---|---|
 | A value goroutines read and change, whose parts must change together | `sync::MutexCell<T>` |
 | A section of code only one goroutine may run at a time, such as writing one file | `sync::Mutex` |
-| One integer that many goroutines read and few write | `sync::RwLock` |
+| A value that many goroutines read and few write | `sync::RwLock<T>` |
 | A single counter or flag | `sync::AtomicI64`, `AtomicBool`, and the other atomics |
 | Values one goroutine hands to another | a channel |
 
@@ -30,8 +30,9 @@ println(hits.get())
 - `set(v)` replaces the value.
 - `update(f)` runs `f` on a copy under the lock, stores what `f` answers,
   and answers it.
-- `with(f)` runs `f` on the value under the lock and answers what `f`
-  answers, without changing the value.
+- `with(f)` runs `f` on the value and answers what `f` answers, without
+  changing the value. Other `with` calls run at the same time; an `update`
+  or `set` waits for them, and new readers wait for a waiting `update`.
 
 Copying a cell, passing it to a function, or capturing it in a spawned
 closure gives every holder the same value; a `MutexCell` is a handle.

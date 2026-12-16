@@ -18,3 +18,19 @@ An application depends on `gui`; `gui` brings in the engine and windowing.
 A program that only needs windows and input depends on `windowing` alone.
 [GUI libraries](gui-libraries/index.md) diagrams how the packages, their
 Rust cores, SDL 3 and the Gossamer toolchain fit together.
+
+## Web applications
+
+Three packages cover what a web program needs beyond the standard library.
+`web` builds on `std::http`, `sqlx` builds on `std::database::sql`, and `trace`
+works in any program:
+
+| Package | Import | What it is |
+|---|---|---|
+| [Web](web/index.md) (`web-gos`) | `use web` | The web-application layer: sessions, CSRF checks, JSON Web Tokens, validation, MCP servers for agents, languages, uploads, feeds, Markdown, request tracing and HTTP/3. |
+| [sqlx](sqlx/index.md) (`sqlx-gos`) | `use sqlx` | Typed queries over a `std::database::sql` driver: rows decode into structs, statements render for the database's dialect, and migrations are declared once for every driver. |
+| [trace](trace/index.md) (`trace-gos`) | `use trace` | Distributed tracing: spans, the W3C `traceparent` header that joins services into one trace, and OTLP JSON for a collector. `web` uses it to trace requests. |
+
+[Gossamer Wings](https://gossamer-lang.github.io/gossamer-wings/), a web
+framework in the shape of Django, is built on `web` and `sqlx`, with terndb or
+PostgreSQL underneath.

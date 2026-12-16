@@ -2,15 +2,15 @@
 
 The Gossamer website and documentation, published at
 [gossamer-lang.org](https://gossamer-lang.org/): the home page, the tour, the
-playground, and the docs, including the Ecosystem pages for the windowing
-library, the GUI engine and the GUI library.
+playground, and the docs, including the Ecosystem pages for the GUI, windowing,
+web, sqlx and trace libraries.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
 | `docs/` | The documentation, built with MkDocs and Material into `site/docs/`. |
-| `docs/ecosystem/` | The windowing, GUI engine and GUI library documentation. |
+| `docs/ecosystem/` | The documentation of the GUI, windowing, web, sqlx and trace libraries. |
 | `landing/` | The home page, the tour and the playground component, served at the site root. |
 | `mkdocs.yml`, `mkdocs_hooks.py` | The site configuration and Gossamer highlighting; a build also assembles the landing pages at the site root. |
 | `tools/check-docs.gos` | Checks every example the site shows against the toolchain. |
@@ -31,8 +31,10 @@ gos run tools/check-docs.gos # every fence, tour lesson and home-page listing
 ```
 
 `tools/check-docs.gos` checks the Ecosystem pages against checkouts of
-windowing-gos, gui-engine-gos and gui-gos, found beside this repository, in
-`../goose-libs`, or at `WINDOWING_GOS`, `GUI_ENGINE_GOS` and `GUI_GOS`.
+windowing-gos, gui-engine-gos, gui-gos, web-gos, trace-gos, sqlx-gos and
+terndb, found beside this repository, in `../goose-libs`, or at
+`WINDOWING_GOS`, `GUI_ENGINE_GOS`, `GUI_GOS`, `WEB_GOS`, `TRACE_GOS`,
+`SQLX_GOS` and `TERNDB`.
 [Contributing](docs/contributing.md#docs) describes the fence markers.
 
 ## Publishing

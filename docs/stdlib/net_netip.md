@@ -15,7 +15,7 @@ Typed IP-address parsing, classification, and addr:port helpers (Go's net/netip 
 | `is_unspecified` | `fn is_unspecified(addr: String) -> bool` | Return true iff the string parses as the unspecified IP (0.0.0.0 / ::). |
 | `is_multicast` | `fn is_multicast(addr: String) -> bool` | Return true iff the string parses as a multicast IP. |
 | `is_private` | `fn is_private(addr: String) -> bool` | Return true iff the IP is RFC1918 (v4) or ULA fc00::/7 (v6). |
-| `normalize` | `fn normalize(addr: String) -> Result<String, errors::Error>` | Canonical lowercase form of the IP, or empty string on parse failure. |
+| `normalize` | `fn normalize(addr: String) -> Result<String, errors::Error>` | Canonical lowercase form of the IP, or an error when the text is not an IP address. |
 | `host_of` | `fn host_of(addr_port: String) -> String` | Host portion of an addr:port string, or empty on parse failure. |
 | `port_of` | `fn port_of(addr_port: String) -> i64` | Port portion of an addr:port string, or -1 on parse failure. |
 | `join_addr_port` | `fn join_addr_port(addr: String, port: i64) -> String` | Compose an addr:port string from host and port, or empty on failure. |
