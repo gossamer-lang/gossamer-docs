@@ -17,7 +17,7 @@ use {sqlx, sqlx::query}
 
 It needs Gossamer 0.93.0 or newer. Built-in dialects cover
 [terndb](https://github.com/gossamer-lang/terndb), the embedded database, and
-PostgreSQL through [pgsql-gos](https://github.com/gossamer-lang/pgsql-gos).
+PostgreSQL through [pgsql-gos](../pgsql/index.md).
 
 ## Queries
 

@@ -19,18 +19,25 @@ A program that only needs windows and input depends on `windowing` alone.
 [GUI libraries](gui-libraries/index.md) diagrams how the packages, their
 Rust cores, SDL 3 and the Gossamer toolchain fit together.
 
-## Web applications
-
-Three packages cover what a web program needs beyond the standard library.
-`web` builds on `std::http`, `sqlx` builds on `std::database::sql`, and `trace`
-works in any program:
+## Web
 
 | Package | Import | What it is |
 |---|---|---|
-| [Web](web/index.md) (`web-gos`) | `use web` | The web-application layer: sessions, CSRF checks, JSON Web Tokens, validation, MCP servers for agents, languages, uploads, feeds, Markdown, request tracing and HTTP/3. |
-| [sqlx](sqlx/index.md) (`sqlx-gos`) | `use sqlx` | Typed queries over a `std::database::sql` driver: rows decode into structs, statements render for the database's dialect, and migrations are declared once for every driver. |
-| [trace](trace/index.md) (`trace-gos`) | `use trace` | Distributed tracing: spans, the W3C `traceparent` header that joins services into one trace, and OTLP JSON for a collector. `web` uses it to trace requests. |
+| [Web](web/index.md) (`web-gos`) | `use web` | The web-application layer over `std::http`: sessions, CSRF checks, JSON Web Tokens, validation, MCP servers for agents, languages, uploads, feeds, Markdown, request tracing and HTTP/3. |
 
 [Gossamer Wings](https://gossamer-lang.github.io/gossamer-wings/), a web
 framework in the shape of Django, is built on `web` and `sqlx`, with terndb or
 PostgreSQL underneath.
+
+## Data
+
+| Package | Import | What it is |
+|---|---|---|
+| [sqlx](sqlx/index.md) (`sqlx-gos`) | `use sqlx` | Typed queries over a `std::database::sql` driver: rows decode into structs, statements render for the database's dialect, and migrations are declared once for every driver. |
+| [pgsql](pgsql/index.md) (`pgsql-gos`) | `use pgsql_gos as pgsql` | A PostgreSQL driver written in Gossamer, with no libpq: queries, transactions, COPY, LISTEN/NOTIFY and pooling, on its own or as the `postgres` driver of `std::database::sql`. |
+
+## Utility
+
+| Package | Import | What it is |
+|---|---|---|
+| [trace](trace/index.md) (`trace-gos`) | `use trace` | Distributed tracing for any program: spans, the W3C `traceparent` header that joins services into one trace, and OTLP JSON for a collector. `web` uses it to trace requests. |

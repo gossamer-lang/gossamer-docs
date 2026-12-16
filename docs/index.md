@@ -46,7 +46,7 @@ Each guide maps what you know onto Gossamer:
 [**Guides**<span>Libraries, parallel code, calling C and Rust, debugging, deployment.</span>](libraries.md){ .gos-card data-section="guides" }
 [**Reference**<span>Every language feature, the memory model, and the standard library.</span>](language/index.md){ .gos-card data-section="reference" }
 [**Toolchain**<span>Every `gos` command, the lints, diagnostics, and targets.</span>](toolchain.md){ .gos-card data-section="toolchain" }
-[**Ecosystem**<span>Windowing and GUI libraries.</span>](ecosystem/index.md){ .gos-card data-section="ecosystem" }
+[**Ecosystem**<span>Libraries for desktop programs, the web, data and tracing.</span>](ecosystem/index.md){ .gos-card data-section="ecosystem" }
 </div>
 
 ## Project links

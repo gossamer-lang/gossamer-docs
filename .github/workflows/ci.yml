@@ -51,6 +51,7 @@ jobs:
       WEB_GOS: ${{ github.workspace }}/deps/web-gos
       TRACE_GOS: ${{ github.workspace }}/deps/trace-gos
       SQLX_GOS: ${{ github.workspace }}/deps/sqlx-gos
+      PGSQL_GOS: ${{ github.workspace }}/deps/pgsql-gos
       TERNDB: ${{ github.workspace }}/deps/terndb
     steps:
       - uses: actions/checkout@v7
@@ -83,6 +84,10 @@ jobs:
         with:
           repository: gossamer-lang/sqlx-gos
           path: deps/sqlx-gos
+      - uses: actions/checkout@v7
+        with:
+          repository: gossamer-lang/pgsql-gos
+          path: deps/pgsql-gos
       - uses: actions/checkout@v7
         with:
           repository: gossamer-lang/terndb

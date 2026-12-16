@@ -211,9 +211,11 @@ nav:
               - Dependencies: ecosystem/gui/dependencies.md
               - Testing: ecosystem/gui/testing.md
               - Toolkit platform: ecosystem/gui/toolkit-platform.md
-      - Web libraries:
-          - Web: ecosystem/web/index.md
+      - Web: ecosystem/web/index.md
+      - Data:
           - sqlx: ecosystem/sqlx/index.md
+          - pgsql: ecosystem/pgsql/index.md
+      - Utility:
           - trace: ecosystem/trace/index.md
   - Project:
       - Security: security.md
