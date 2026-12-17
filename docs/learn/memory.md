@@ -112,6 +112,31 @@ fn main() {
 }
 ```
 
+A generic type or an enum cannot implement `Drop`. Give it a
+`runtime::Guard` instead: the guard runs its closure when the last holder of
+the value goes away:
+
+<!-- output: running\nreleased the lock file\ndone -->
+```gossamer
+use std::runtime
+
+enum Job {
+    Running(runtime::Guard)
+    Idle
+}
+
+fn main() {
+    {
+        let job = Job::Running(runtime::Guard::new(|| println("released the lock file")))
+        match job {
+            Job::Running(_) => println("running")
+            Job::Idle => println("idle")
+        }
+    }
+    println("done")
+}
+```
+
 ## Cycles and weak references
 
 Two values that hold each other form a cycle, and counting alone cannot

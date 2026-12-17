@@ -15,14 +15,20 @@ channels instead of `async` / `await` over `Task`.
 | --- | --- | --- |
 | Binding | `var x = 5;` never reassigned | `let x = 5` |
 | Mutable binding | `var x = 5;` reassigned later | `let mut x = 5` |
+| Number types | `int`, `long`, `double` | `i32`, `i64`, `f64`; a bare integer literal is `i64` |
 | Functions | `int F(int x) => x + 1;` | `fn f(x: i64) -> i64 { x + 1 }` |
+| Default and named arguments | `void Greet(string name, string greeting = "hello")`, `Greet("Ada", greeting: "hi")` | `fn greet(name: String, greeting: String = "hello")`, `greet("Ada", greeting: "hi")` |
+| Loops | `for (int i = 0; i < n; i++)`, `foreach (var x in xs)` | `for i in 0..n`, `for x in xs` |
+| Collection expressions | `List<int> xs = [1, 2];` | `#[1, 2]`, a `Vec`; `[1, 2]` is a fixed-size array |
+| Dictionaries and sets | `new Dictionary<string, int> { ["a"] = 1 }`, `new HashSet<int> { 1 }` | `{"a": 1}`, `#{1}` |
+| Tuples | `var (q, r) = DivRem(7, 2);` | `let q, r = div_rem(7, 2)` |
 | Lambdas | `x => x + 1` | <code>&#124;x&#124; x + 1</code> |
 | Conditional expression | `c ? a : b` | `if c { a } else { b }` |
 | Switch expression | `x switch { 1 => "one", _ => "many" }` | `match x { 1 => "one", _ => "many" }` |
 | Records | `record User(string Name, int Age);` | `struct User { name: String, age: i64 }` |
 | Constructing a value | `new User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
 | Nondestructive mutation | `u with { Age = 37 }` | `User { age: 37, ..u }` |
-| Shared read-only value | an immutable object every caller shares | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count. |
+| Shared read-only value | `static readonly Config Config` every class reads | `Frozen<Config>`: `Frozen::new(config)`, shared by count |
 | Interfaces | `interface IArea { double Area(); }` | `trait Area { fn area(&self) -> f64 }` |
 | Inheritance | `class Dog : Animal` | None: a trait for shared behaviour, a field for shared data |
 | Closed hierarchies | `abstract record Shape;` with derived records | `enum Shape { ... }` |
@@ -476,7 +482,7 @@ module that declares it, which replaces a private constructor.
 | --- | --- |
 | `File.ReadAllText(path)` | `fs::read_to_string(path)` |
 | `File.ReadAllBytes(path)` | `fs::read(path)` |
-| `File.WriteAllText(path, s)` | `fs::write(path, s)` |
+| `File.WriteAllText(path, s)` | `fs::write(path, s.as_bytes())` |
 | `Environment.GetEnvironmentVariable("X")` | `env::var("X")` |
 | `Environment.Exit(1)` | `process::exit(1)` |
 | `Console.WriteLine(x)` | `println(x)` |

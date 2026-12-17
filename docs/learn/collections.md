@@ -92,6 +92,22 @@ let smallest = heap.pop()
 println(f"{smallest.unwrap()} {heap.peek().unwrap()}")
 ```
 
+A `BTreeMap` also answers questions about order: the smallest key, and every
+key in a range:
+
+<!-- output: first: 5 review\n12 test\n20 ship -->
+```gossamer
+let mut deadlines = BTreeMap::new()
+deadlines.insert(20, "ship")
+deadlines.insert(5, "review")
+deadlines.insert(12, "test")
+let first = deadlines.first_key_value().unwrap()
+println(f"first: {first.0} {first.1}")
+for (day, task) in deadlines.range(6..21) {
+    println(f"{day} {task}")
+}
+```
+
 ## Looping
 
 `for` walks any collection. A map gives you key and value pairs:
@@ -156,6 +172,16 @@ println(names)
 
 Every sort is stable: items that compare equal keep their order. To sort
 largest first, wrap the key in `Reverse`: `sort_by_key(|p| Reverse(p.score))`.
+
+Floats have no plain `sort`, because NaN compares with nothing. Sort them
+with `total_cmp`, which puts every value, NaN included, in one order:
+
+<!-- output: #[-1.0, 2.25, 3.5] -->
+```gossamer
+let mut temps = #[3.5, -1.0, 2.25]
+temps.sort_by(|a, b| a.total_cmp(b))
+println(temps)
+```
 
 ## Copies, not shared lists
 

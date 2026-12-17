@@ -18,6 +18,10 @@ exceptions.
 | Constant binding | `const auto x = 5;` | `let x = 5` |
 | Mutable binding | `auto x = 5;` | `let mut x = 5` |
 | Functions | `int f(int x) { return x + 1; }` | `fn f(x: i64) -> i64 { x + 1 }` |
+| Default arguments | `void greet(std::string name, std::string greeting = "hello")` | `fn greet(name: String, greeting: String = "hello")`, also named: `greet("Ada", greeting: "hi")` |
+| Loops | `for (int i = 0; i < n; ++i)`, `for (const auto& x : xs)` | `for i in 0..n`, `for x in xs` |
+| Collections | `std::vector<int>{1, 2}`, `std::unordered_map<std::string, int>{{"a", 1}}` | `#[1, 2]`, `{"a": 1}` |
+| Equality | `bool operator==(const P&) const = default;` | Automatic: structs compare by value |
 | Lambdas | `[&](int x) { return x + n; }` | <code>&#124;x&#124; x + n</code> - captures need no list |
 | Structs | `struct Point { double x, y; };` | `struct Point { x: f64, y: f64 }` |
 | Construction | `Point{1.0, 2.0}` | `Point { x: 1.0, y: 2.0 }` |
@@ -422,7 +426,7 @@ and the modules nested inside it.
 | `std::ranges::views::filter | transform` | `xs.iter().filter(p).map(f)` |
 | `std::accumulate` | `xs.iter().fold(init, f)`, or `sum()` |
 | `std::ifstream` whole file | `fs::read_to_string(path)` |
-| `std::ofstream << s` | `fs::write(path, s)` |
+| `std::ofstream << s` | `fs::write(path, s.as_bytes())` |
 | `std::getline(file, line)` | `bufio::Reader::new(file)` and `read_line` |
 | `std::filesystem::directory_iterator` | `fs::read_dir(path)` |
 | `std::getenv("X")` | `env::var("X")`, an `Option` |
@@ -432,7 +436,7 @@ and the modules nested inside it.
 | `std::stoll(s)` | `s.to_i64()`, an `Option<i64>` |
 | `std::chrono::steady_clock::now()` | `time::Instant::now()` |
 | `std::this_thread::sleep_for(ms)` | `time::sleep(Duration::from_millis(n))` |
-| `std::mt19937` | `rand` |
+| `std::mt19937`, `std::uniform_int_distribution` | `rand::range(rng, lo, hi)` from `std::math::rand` |
 | `std::mutex` | `sync::Mutex::new()`; `let guard = m.lock()` |
 | `std::shared_mutex` | `sync::RwLock<T>` |
 | `std::counting_semaphore` | `sync::Semaphore::new(n)` |

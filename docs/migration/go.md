@@ -11,29 +11,40 @@ more explicit types and errors.
 
 | Concept | Go | Gossamer | Notes |
 | --- | --- | --- | --- |
-| Functions | `func f(x int) int { return x + 1 }` | `fn f(x: i64) -> i64 { x + 1 }` | `return` is optional for the final expression. |
-| Variable declaration | `x := 5` | `let x = 5` | Use `let mut` when rebinding. |
-| Struct declaration | `type Point struct { X int; Y int }` | `struct Point { x: i64, y: i64 }` | Named structs are constructed with braces. |
-| Struct literal | `Point{X: 1, Y: 2}` | `Point { x: 1, y: 2 }` | Named fields. |
-| Positional struct literal | `Point{1, 2}` | `Point { x: 1, y: 2 }` | Named structs require keyed fields. |
-| Shared read-only value | `*Config` shared by every handler, never written | `Frozen<Config>` | `Frozen::new(cfg)`. Copies cost one count; writing through one is a compile error. |
-| Tuple-like constructor | tuple-like constructor | `enum Msg { Data(String) }` then `Msg::Data("x")` | Parentheses are for enum variants and tuple structs, not named structs. |
-| Methods | `func (p Point) Norm() int` | `impl Point { fn norm(&self) -> i64 { ... } }` | Methods live in `impl` blocks. |
-| Interfaces | `type Reader interface { Read([]byte) int }` | `trait Reader { fn read(&self, buf: &mut [u8]) -> i64 }` | Traits are nominal. |
-| Error propagation | `if err != nil { return err }` | `let v = f()?` | `?` propagates `Err`. |
-| Goroutines | `go work()` | `spawn(|| work())` | Inside a `cohort { }` outside `main`; `go expr` is GP0061 with this rewrite. |
-| String formatting | `fmt.Sprintf("%s is %d", name, age)` | `f"{name} is {age}"` | See Formatting below. |
-| Deferred calls | `defer cleanup()` | `defer cleanup()` | Same idea. |
-| Channel send | `ch <- v` | `tx.send(v)` | Channels use sender and receiver handles. |
-| Channel receive | `v, ok := <-ch` | `while let Some(v) = rx.recv() { ... }` | `None` means the channel is closed. |
-| Slice with capacity | `make([]int, 0, 16)` | `Vec::<i64>::with_capacity(16)` | `Vec<T>` owns growable storage; a `[T]` parameter is a slice view. |
-| Empty map | `make(map[string]int)` | `Map::<String, i64>::new()` | Core collections need no import. |
-| Map literal | `map[string]int{"k": 1}` | `{"k": 1}` | Map literal. |
-| Set | set via `map[T]struct{}` | `#{...}` | Set literal, or typed `BTreeSet<T>` for ordered sets. |
-| FIFO queue | FIFO queue slice | `Queue::from([1, 2])` | `push` appends, `pop` removes from the front. |
-| Stack | stack slice | `Stack::from([1, 2])` | `push` appends, `pop` removes from the top. |
-| Heap | `container/heap` | `MinHeap::from([...])`, or `MaxHeap::from([...])` | Heap operations are `push`, `pop`, and `peek`. |
-| Deque | `container/list` or ring-buffer deque | `Deque<i64>` | Use explicit front/back methods. |
+| Functions | `func add(a, b int) int { return a + b }` | `fn add(a: i64, b: i64) -> i64 { a + b }` | The last expression is the value; `return` leaves early. |
+| Variables | `x := 5`, then `x++` | `let mut x = 5`, then `x += 1` | `let x = 5` when it never changes. |
+| Multiple results | `q, r := divmod(7, 2)` | `let q, r = divmod(7, 2)` | The function answers a tuple, `-> (i64, i64)`. |
+| Counting loops | `for i := 0; i < n; i++` | `for i in 0..n` | `0..=n` includes `n`. |
+| Ranging | `for i, x := range xs` | `for (i, x) in xs.iter().enumerate()` | `for x in xs` when the index is not needed. |
+| Switch | `switch x { case 1, 2: ... default: ... }` | `match x { 1 | 2 => .., _ => .. }` | `match` is an expression, and must cover every case. |
+| Structs | `type Point struct { X, Y int }` | `struct Point { x: i64, y: i64 }` | |
+| Struct literals | `Point{X: 1, Y: 2}`, `Point{1, 2}` | `Point { x: 1, y: 2 }` | Every field by name. |
+| Zero values | `Config{}` with zero fields | `Config {}` when every field declares a default | A field default: `port: i64 = 8080`. |
+| Methods | `func (p Point) Norm() float64` | `fn norm(&self) -> f64` in the struct's body | `&mut self` for a pointer receiver that writes. |
+| Pointers | `*Config` passed to write through | `&mut Config`, spelled at the call: `f(&mut cfg)` | There is no `nil` pointer. |
+| Shared read-only value | `*Config` every handler reads | `Frozen<Config>`: `Frozen::new(cfg)` | Writing through one is a compile error. |
+| Interfaces | `type Reader interface { Read([]byte) int }` | `trait Reader { fn read(&mut self, buf: &mut [u8]) -> i64 }` | Implemented by name: `impl Reader for File`. |
+| Sum types | an interface plus a type switch | `enum Msg { Data(String), Quit }` and `match` | The compiler checks every variant is handled. |
+| Errors | `if err != nil { return err }` | `let v = f()?` | `?` passes an `Err` to the caller. |
+| Wrapping errors | `fmt.Errorf("saving: %w", err)` | `errors::wrap(err, "saving")` | `errors::is(err, needle)` is `errors.Is`. |
+| Missing values | `v, ok := m["k"]` | `m.get("k")`, an `Option` | `if let Some(v) = m.get("k") { .. }`. |
+| Goroutines | `go work()` | <code>spawn(&#124;&#124; work())</code> | Inside a `cohort { }` outside `main`; `go expr` is GP0061 with this rewrite. |
+| Wait groups | `errgroup.Group`, `sync.WaitGroup` | `cohort { }` | Joins every goroutine; the first failure cancels the rest. |
+| Channels | `ch := make(chan int)` | `let tx, rx = channel()` | A sender and a receiver handle. |
+| Sending | `ch <- v` | `tx.send(v)` | |
+| Receiving | `for v := range ch` | `while let Some(v) = rx.recv()` | `None` means the channel is closed. |
+| Deferred calls | `defer f.Close()` | `defer f.close()` | Runs at every exit of its block, panics included. |
+| Formatting | `fmt.Sprintf("%s is %d", name, age)` | `f"{name} is {age}"` | See Formatting below. |
+| String building | `strings.Builder` | `let mut s = String::with_capacity(n)`, `s += part` | |
+| Slices | `xs := []int{1, 2}`, `append(xs, 3)` | `let mut xs = #[1, 2]`, `xs.push(3)` | `xs.extend(ys)` is `append(xs, ys...)`. |
+| Slice with capacity | `make([]int, 0, 16)` | `Vec::<i64>::with_capacity(16)` | A `[T]` parameter takes a `Vec`, an array, or a slice. |
+| Subslices | `xs[1:3]` | `xs[1..3]` | A read is a copy; `&mut xs[1..3]` writes through. |
+| Maps | `map[string]int{"k": 1}`, `make(map[string]int)` | `{"k": 1}`, `{}` | |
+| Sets | `map[string]struct{}` | `#{"a", "b"}` | `BTreeSet` keeps its items in order. |
+| Queues and stacks | a slice used as a queue or stack | `Queue::from([1, 2])`, `Stack::from([1, 2])` | `pop` takes from the front of a `Queue`, the top of a `Stack`. |
+| Heaps | `container/heap` with a `Less` method | `MinHeap::from([..])`, `MaxHeap::from([..])` | `push`, `pop`, `peek`. |
+| Generics | `func Max[T cmp.Ordered](a, b T) T` | `fn max<T: Ord>(a: T, b: T) -> T` | |
+| Visibility | an uppercase name | `pub` | See Visibility below. |
 
 </div>
 
@@ -269,22 +280,25 @@ fn main() {
 ```
 
 `http::get(url, headers)` returns `Result<http::Response,
-errors::Error>`. Pass `[]` when there are no headers.
+errors::Error>`. Pass `#[]` when there are no headers.
 
 ## SQL
 
-`std::database::sql` is a driver registry and wrapper surface. Drivers
-register themselves at startup. User code normally opens a connection
-through `sql::open(driver, dsn)` or a pool through `sql::Pool::open`.
+`std::database::sql` is Go's `database/sql`: one interface, with drivers
+registered at startup. No driver ships in the standard library. The
+[pgsql](../ecosystem/pgsql/index.md) package registers PostgreSQL as
+`postgres`, and [sqlx](../ecosystem/sqlx/index.md) adds typed queries and
+migrations on top:
 
+<!-- fragment -->
 ```gos
-use std::database::sql
+use {std::{database::sql, errors}, pgsql_gos as pgsql}
 
-fn count_users() -> Result<i64, sql::Error> {
-    let mut db = sql::open("sqlite", "file:app.db")?
-    let mut rows = db.query("select id from users", [])?
+fn count_users() -> Result<i64, errors::Error> {
+    pgsql::driver::register()
+    let mut db = sql::open("postgres", "host=/var/run/postgresql dbname=app")?
+    let mut rows = db.query("SELECT id FROM users", [])?
     defer rows.close()
-
     let mut count = 0
     while let Some(_row) = rows.next_row()? {
         count += 1
@@ -293,8 +307,8 @@ fn count_users() -> Result<i64, sql::Error> {
 }
 ```
 
-Do not construct driver wrapper structs directly. They are real named
-structs now, so when a fixture does need a literal, it uses braces.
+`sql::pool_open` is the shared `*sql.DB` many goroutines query through, and
+`sql::register_native` registers a driver written in Gossamer.
 
 ## Collections And Pipelines
 
@@ -412,13 +426,13 @@ Go package's exported surface is exported to everyone.
 | --- | --- |
 | `os.ReadFile(path)` | `fs::read(path)` |
 | `os.ReadFile` as text | `fs::read_to_string(path)` |
-| `os.WriteFile(path, data, 0644)` | `fs::write(path, data)` |
+| `os.WriteFile(path, data, 0644)` | `fs::write(path, data)`, with `data` a `Vec<u8>` |
 | `os.Getenv("NAME")` | `env::var("NAME")` |
 | `os.Args` | `env::args()` |
 | `exec.Command(name, args...).Run()` | `process::run(name, args)` |
 | `strings.TrimSpace(s)` | `s.trim()` |
 | `strconv.Atoi(s)` | `s.to_i64()`, an `Option<i64>` |
-| `time.Sleep(d)` | `time::sleep(ms)` |
+| `time.Sleep(500 * time.Millisecond)` | `time::sleep(500)`, or `time::sleep(Duration::from_millis(500))` |
 | `sync.WaitGroup` | `sync::WaitGroup` |
 | `json.Marshal(v)` / `json.Unmarshal` | `json::encode(v)?` / `json::decode::<T>(text)?` |
 | struct tag `json:"years"` / `json:"-"` | field attribute `#[rename("years")]` / `#[skip]` |

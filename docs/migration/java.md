@@ -14,13 +14,17 @@ types is a `trait`, a missing value is an `Option<T>`, and a failure is a
 | --- | --- | --- |
 | Immutable binding | `final var x = 5;` | `let x = 5` |
 | Mutable binding | `var x = 5;` | `let mut x = 5` |
+| Number types | `int`, `long`, `double` | `i32`, `i64`, `f64`; a bare integer literal is `i64` |
 | Functions | `static int f(int x) { return x + 1; }` | `fn f(x: i64) -> i64 { x + 1 }` |
+| Loops | `for (int i = 0; i < n; i++)`, `for (var x : xs)` | `for i in 0..n`, `for x in xs` |
+| Equality | `a.equals(b)`; `==` compares references | `a == b` compares values, for strings, collections and structs alike |
+| Collections | `List.of(1, 2)`, `Map.of("a", 1)`, `Set.of(1)` | `#[1, 2]`, `{"a": 1}`, `#{1}` |
 | Lambdas | `x -> x + 1` | <code>&#124;x&#124; x + 1</code> |
 | Conditional expression | `c ? a : b` | `if c { a } else { b }` |
 | Pattern matching | `switch (x) { case A a -> ...; }` | `match x { ... }` |
 | Records | `record User(String name, int age) {}` | `struct User { name: String, age: i64 }` |
 | Constructing a value | `new User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
-| Shared read-only value | an immutable object every caller shares | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count. |
+| Shared read-only value | `static final Config CONFIG` every class reads | `Frozen<Config>`: `Frozen::new(config)`, shared by count |
 | Sealed hierarchies | `sealed interface Shape permits Circle, Rect` | `enum Shape { Circle(f64), Rect { w: f64, h: f64 } }` |
 | Interfaces | `interface Area { double area(); }` | `trait Area { fn area(&self) -> f64 }` |
 | Inheritance | `class Dog extends Animal` | None: a trait for shared behaviour, a field for shared data |
@@ -470,7 +474,7 @@ that declares it, which replaces a private constructor.
 | --- | --- |
 | `Files.readString(path)` | `fs::read_to_string(path)` |
 | `Files.readAllBytes(path)` | `fs::read(path)` |
-| `Files.writeString(path, s)` | `fs::write(path, s)` |
+| `Files.writeString(path, s)` | `fs::write(path, s.as_bytes())` |
 | `System.getenv("X")` | `env::var("X")` |
 | `System.exit(1)` | `process::exit(1)` |
 | `System.out.println(x)` | `println(x)` |

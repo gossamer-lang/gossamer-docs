@@ -13,6 +13,7 @@ site_dir: site/docs
 
 theme:
   name: material
+  custom_dir: overrides
   logo: img/GossamerLogo.png
   favicon: img/GossamerLogo.png
   font:
@@ -48,6 +49,9 @@ theme:
     - content.code.copy
     - content.code.annotate
     - content.tabs.link
+
+extra:
+  site_home: https://gossamer-lang.org/
 
 extra_css:
   - stylesheets/extra.css
@@ -92,6 +96,11 @@ nav:
       - Kotlin: migration/kotlin.md
       - "C#": migration/csharp.md
   - Guides:
+      - Web servers: web.md
+      - Terminal programs: terminal.md
+      - Files and data: data.md
+      - Dates and times: time.md
+      - Cryptography: crypto.md
       - Writing libraries: libraries.md
       - Parallel collections: parallel.md
       - Calling C: language/unsafe_extern.md

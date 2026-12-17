@@ -13,21 +13,31 @@ JVM-hosted and does not use exceptions or `suspend`; it uses explicit
 | --- | --- | --- |
 | Immutable binding | `val x = 5` | `let x = 5` |
 | Mutable binding | `var x = 5` | `let mut x = 5` |
-| Functions | `fun f(x: Int): Int = x + 1` | `fn f(x: i64) -> i64 { x + 1 }` |
-| Lambdas | `{ x: Int -> x + 1 }` | `|x: i64| x + 1` |
+| Functions | `fun add(a: Int, b: Int): Int = a + b` | `fn add(a: i64, b: i64) -> i64 { a + b }` |
+| Default and named arguments | `fun greet(name: String, greeting: String = "hello")`, `greet("Ada", greeting = "hi")` | `fn greet(name: String, greeting: String = "hello")`, `greet("Ada", greeting: "hi")` |
+| Lambdas | `{ x: Int -> x + 1 }`, `xs.map { it * 2 }` | <code>&#124;x&#124; x + 1</code>, <code>xs.map(&#124;x&#124; x * 2)</code> - no implicit `it` |
 | Conditional expression | `if (c) a else b` | `if c { a } else { b }` |
-| Pattern matching | `when (x) { ... }` | `match x { ... }` |
-| Data classes | `data class User(...)` | `struct User { ... }` |
-| Shared read-only value | an immutable object every caller shares | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count. |
+| Pattern matching | `when (x) { 1, 2 -> "low"; in 3..9 -> "mid"; else -> "high" }` | `match x { 1 | 2 => "low", 3..=9 => "mid", _ => "high" }` |
+| Inclusive ranges | `1..10`, `1 until 10` | `1..=10`, `1..10` - Gossamer's `..` stops before its end |
+| Data classes | `data class User(val name: String, val age: Int)` | `struct User { name: String, age: i64 }` |
 | Constructing a value | `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
-| Sum types | `sealed class` | `enum` |
-| Nullable types | `T?` | `Option<T>` |
-| Exceptions | `try` / `catch` | `Result<T, E>` |
-| Launching work | `launch { ... }` | `spawn(|| { ... })` |
-| Awaiting a result | `async { ... }.await()` | `spawn(|| ...)` then `.join()` |
+| Copy with a change | `u.copy(age = 37)` | `User { age: 37, ..u }` |
+| Shared read-only value | a `val` holding config that every request reads | `Frozen<Config>`: `Frozen::new(config)`, shared by count |
+| Sealed classes | `sealed class Outcome` with subclasses | `enum Outcome { Win(String), Loss(String), Draw }` |
+| Companion objects | `companion object { fun local() = ... }` | An associated function: `Connection::local()` |
+| Singletons | `object Registry` | A `static` of a `sync` type, or a value passed in |
+| Extension functions | `fun String.shout() = uppercase() + "!"` | A free function, often piped: `s |> shout` |
+| Nullable types | `String?` | `Option<String>` |
+| Safe calls | `name?.length`, `name?.let { greet(it) }` | `name.map(|s| s.len())`, `if let Some(n) = name { greet(n) }` |
+| Elvis operator | `name ?: "anonymous"` | `name.unwrap_or("anonymous")` |
+| Exceptions | `try` / `catch`, `runCatching` | `Result<T, E>` with `?` or `match` |
+| Launching work | `launch { work() }` | <code>spawn(&#124;&#124; work())</code> |
+| Awaiting a result | `async { fetch() }.await()` | <code>spawn(&#124;&#124; fetch()).join()</code> |
 | Structured concurrency | `coroutineScope { ... }` | `cohort { ... }` |
-| String templates | `"$name is $age"` | `f"{name} is {age}"` |
-| Template expressions | `"${a + b}"` | `f"{a + b}"` |
+| String templates | `"$name is ${user.age}"` | `f"{name} is {user.age}"` |
+| Number types | `Int` (32-bit), `Long`, `Double` | `i32`, `i64`, `f64`; a bare integer literal is `i64` |
+| Collections | `listOf(1, 2)`, `mapOf("a" to 1)`, `setOf(1)` | `#[1, 2]`, `{"a": 1}`, `#{1}` |
+| Build | `gradle build` | `gos build`, one native binary |
 
 </div>
 
@@ -139,7 +149,7 @@ let display = name.unwrap_or("anonymous")
 let forced = name.unwrap().to_uppercase()
 
 if let Some(n) = name {
-    println("hello, {n}")
+    println(f"hello, {n}")
 }
 ```
 
@@ -184,8 +194,8 @@ enum Outcome {
 }
 
 match outcome {
-    Outcome::Win(message) => println("{message}")
-    Outcome::Loss(message) => eprintln("{message}")
+    Outcome::Win(message) => println(message)
+    Outcome::Loss(message) => eprintln(message)
     Outcome::Draw => println("draw")
 }
 ```
@@ -223,7 +233,7 @@ Use `match` when a caller should recover locally:
 let cfg = match read_config(path) {
     Ok(v) => v
     Err(e) => {
-        eprintln("config error: {e}")
+        eprintln(f"config error: {e}")
         default_config()
     }
 }
@@ -285,7 +295,7 @@ spawn(|| {
 })
 
 if let Some(result) = rx.recv() {
-    println("{result}")
+    println(result)
 }
 ```
 
@@ -444,11 +454,11 @@ Kotlin defaults to public, Gossamer defaults to private. There is no
 | --- | --- |
 | `File(path).readText()` | `fs::read_to_string(path)` |
 | `File(path).readBytes()` | `fs::read(path)` |
-| `File(path).writeText(s)` | `fs::write(path, s)` |
+| `File(path).writeText(s)` | `fs::write(path, s.as_bytes())` |
 | `System.getenv("X")` | `env::var("X")` |
-| `ProcessBuilder(cmd).start()` | `process::run(cmd, args)` |
+| `ProcessBuilder(cmd, *args).start()` | `process::run(cmd, args)`, or `Command::new(cmd)` |
 | `System.exit(0)` | `process::exit(0)` |
-| `println(x)` | `println(f"{x}")` |
+| `println(x)` | `println(x)` |
 | `Regex(pattern)` | `regex::compile("literal")`, or `regex::new(pattern)?` for a pattern built at run time |
 | `s.trim()` | `s.trim()` |
 | `s.uppercase()` | `s.to_uppercase()` |
@@ -461,7 +471,7 @@ Kotlin defaults to public, Gossamer defaults to private. There is no
 | `ArrayDeque` as stack | `Stack<i64>` from `Stack::from([a, b])`, `push`, and LIFO `pop` |
 | `ArrayDeque` as deque | `Deque<i64>` with explicit front/back methods |
 | `PriorityQueue` | `MinHeap::from([...])`, or `MaxHeap::from([...])` for max-first order |
-| `OkHttp` / `Ktor HttpClient` | `http::Client::new()` or `http::get(url, [])` |
+| `OkHttp` / `Ktor HttpClient` | `http::Client::new()` or `http::get(url, #[])` |
 | `ktor server { ... }` | `http::serve(addr, handler)` |
 | `Json.encodeToString(v)` / `decodeFromString` | `json::encode(v)?` / `json::decode::<T>(text)?` |
 | `@SerialName("key")` / `@Transient` | `#[rename("key")]` / `#[skip]` |

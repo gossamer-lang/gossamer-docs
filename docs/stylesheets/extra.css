@@ -831,3 +831,12 @@
 .md-typeset details > summary::before {
   background-color: var(--gos-adm);
 }
+
+/* The site name in the header leads back to the gossamer-lang.org home page. */
+.md-header__topic .gos-site-home {
+  color: inherit;
+}
+
+.md-header__topic .gos-site-home:hover {
+  text-decoration: underline;
+}

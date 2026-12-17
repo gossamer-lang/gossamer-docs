@@ -11,26 +11,37 @@ concurrency, and which Rust features are intentionally absent.
 
 | Concept | Rust | Gossamer |
 | --- | --- | --- |
-| Functions | `fn f(x: i64) -> i64 { x + 1 }` | Same. |
-| Struct declaration | `struct Point { x: i64, y: i64 }` | Same declaration. |
-| Struct literal | `Point { x: 1, y: 2 }` | Same named literal. |
-| Tuple structs and variants | tuple structs and enum variants use `Name(...)` | Same. |
-| Positional struct literal | named struct positional shorthand is unavailable | Same. Use keyed fields. |
-| Optional values and errors | `Option<T>` and `Result<T, E>` | Same core shape. |
-| Error propagation | `?` | Same propagation model. |
-| Formatting and printing | `format!("{name}: {}", x)`, `println!(..)` | `f"{name}: {x}"`, `println(..)` - no `!` on any call |
-| Vector literal | `vec![a, b]` | `#[a, b]` (GP0064 rewrites it) |
-| Async code | `async fn` and `.await` | Declined (GP0061). Use `spawn(|| expr)` plus channels or blocking calls. |
-| Threads | `std::thread::spawn` | `spawn(|| { ... })` inside a `cohort { }` |
-| Dynamic dispatch | `dyn Trait` | Declined (GP0061). Use generics or an enum. |
-| Wrapping arithmetic | `x.wrapping_add(y)`, `x.wrapping_mul(y)` | `x +% y`, `x *% y` |
-| Checked arithmetic | `x.checked_add(y)`, `x.saturating_sub(y)` | Same. |
-| Truncating casts | `x as u8` to truncate, `f as i64` to saturate | `x as% u8`, `f as% i64`; a plain `as` panics when the value does not fit |
-| Fallible conversion | `u8::try_from(x)`, `x.try_into()` | `x.try_into()` with the target from the use site |
-| Weak captures | `Weak` captured by hand to break a closure cycle | <code>[weak o] &#124;&#124; ..</code> captures `o` weakly |
-| Build | `cargo build` | `gos build` |
-| Test | `cargo test` | `gos test` |
-| Format | `cargo fmt` | `gos fmt` |
+| Functions | `fn add(a: i64, b: i64) -> i64 { a + b }` | The same |
+| Structs and literals | `Point { x: 1, y: 2 }` | The same, without the trailing `;` |
+| Vectors | `vec![1, 2]` | `#[1, 2]`; `gos check --fix` rewrites `vec!` |
+| Maps and sets | `HashMap::from([("a", 1)])`, `HashSet::from([1])` | `{"a": 1}`, `#{1}`; `BTreeMap` and `BTreeSet` keep their names |
+| Strings | `&str`, `String`, `"a".to_string()` | `String` only; a literal already is one |
+| Formatting | `format!("{name}: {}", x)` | `f"{name}: {x}"` |
+| Printing | `println!("{x}")` | `println(x)` - no `!` on any call |
+| Display | `impl fmt::Display for P` to print | Not needed: `{}` renders any value; `impl Display` only overrides |
+| Tuple destructuring | `let (a, b) = pair;` | `let a, b = pair` |
+| Read-only parameters | `fn total(xs: &[i64])`, `total(&v)` | `fn total(xs: [i64])`, `total(v)` - nothing is copied for a read |
+| Mutable borrows | `fn grow(xs: &mut Vec<i64>)`, `grow(&mut v)` | The same |
+| Clones | `let b = a.clone();` | `let b = a` - assignment gives a value of its own |
+| Shared mutable state | `Rc<RefCell<T>>` | A plain value; `sync::MutexCell<T>` between goroutines |
+| Shared read-only state | `Arc<Config>` | `Frozen<Config>`: `Frozen::new(config)` |
+| Closures | `move |x| x + n` | <code>&#124;x&#124; x + n</code> - captures need no `move` |
+| Lifetimes | `fn first<'a>(xs: &'a [T]) -> &'a T` | None to write |
+| Iteration | `for x in xs.iter() { *x }` | `for x in xs { x }` |
+| Indexing | `xs[i as usize]` | `xs[i]` with any integer type |
+| Trait objects | `Vec<Box<dyn Shape>>` | `Vec<Shape>` of an enum, or a generic `T: Shape`; `dyn` is GP0061 |
+| Recursive types | `enum List { Cons(i64, Box<List>), Nil }` | `enum List { Cons(i64, List), Nil }` |
+| Async | `async fn`, `.await` | Declined (GP0061): a blocking call parks only its goroutine |
+| Scoped threads | `std::thread::scope(|s| ..)` | `cohort { }` with <code>spawn(&#124;&#124; ..)</code> |
+| Wrapping arithmetic | `x.wrapping_add(y)` | `x +% y`; `gos check --fix` rewrites it |
+| Checked arithmetic | `x.checked_add(y)`, `x.saturating_sub(y)` | The same |
+| Truncating casts | `x as u8` | `x as% u8`; a plain `as` panics when the value does not fit |
+| Fallible conversion | `u8::try_from(x)` | `x.try_into()`, the target from the use site |
+| Derives | `#[derive(Clone, Hash, Serialize)]` | Automatic; derive only `Debug`, `Default`, `PartialEq`, `Eq`, `PartialOrd`, `Ord` |
+| Modules | `mod util;`, `use crate::util::add;` | A file is a module: `use util::add` |
+| Embedded files | `include_str!("page.html")` | `comptime { fs::read_to_string("page.html").unwrap() }` |
+| Weak references | `Weak` captured by hand to break a cycle | <code>[weak o] &#124;&#124; ..</code> in the closure |
+| Tooling | `cargo build`, `cargo test`, `cargo fmt`, `cargo add` | `gos build`, `gos test`, `gos fmt`, `gos add` |
 
 </div>
 
@@ -157,27 +168,46 @@ starts the spec, and a `::` path is not one. `{{` and `}}` write braces, `f"""..
 interpolates a multiline string, and `{:+}` / `{:e}` format a sign and an
 exponent as in Rust.
 
-## Ownership And References
+## Values Instead Of Ownership
 
-Gossamer does not expose Rust's ownership-by-move model or lifetime
-syntax. Heap aggregates are runtime-managed, primitives copy by value,
-and references are ordinary aliases.
+There is no move, no borrow checker, and no lifetime. Every value behaves
+like an owned Rust value that clones itself for free: assignment and
+argument passing give a value of its own, and nothing is duplicated until
+one side writes.
 
+<!-- output: #[1, 2]\n#[1, 2, 3] -->
 ```gos
-let a = #[1, 2, 3]
-let b = a
-println("{} {}", a.len(), b.len())
+let a = #[1, 2]
+let mut b = a
+b.push(3)
+println(f"{a}")
+println(f"{b}")
 ```
 
-`&mut` still means the callee may write through the reference, but the
-compiler does not implement Rust's lifetime or non-lexical-borrow analysis.
-As in Rust, a writable place must be passed explicitly as `&mut value`;
-`function(value)` never creates a mutable reference. An existing `&mut T`
-reference can be forwarded directly.
-It rejects a second simple named `&mut` to the same root while the first is in
-lexical scope, overlapping temporary mutable references, and duplicate mutable
-roots in one call. More complex aliases remain a correctness hazard as they
-are in a language with shared mutable objects.
+So `a` stays usable after `let b = a`, and `clone()` is only for a second
+value of one you go on writing. Parameters are by value, and a callee
+cannot change what its caller holds: `&[T]` and `&T` parameters become plain
+`[T]` and `T`, and `&x` at a call site is dropped (`gos check --fix` drops
+it, GP0055). `&mut T` is the one reference. It writes back to the caller,
+and the call site spells it, as in Rust:
+
+```gos
+fn add_default(tags: &mut Vec<String>) {
+    tags.push("new")
+}
+
+fn main() {
+    let mut tags = #["rust"]
+    add_default(&mut tags)
+    println(f"{tags}")
+}
+```
+
+While a call holds `&mut` to an element, `f(&mut grid[i], ..)`, nothing
+else may use `grid` in the same call (GT0153). A `Frozen<T>` shares one
+read-only value by count, the part `Arc<T>` plays for configuration; a
+struct with `impl Drop` is a shared handle whose `drop` runs once, when the
+last reference goes.
 
 ## Traits
 
@@ -321,27 +351,8 @@ fn fetch(url: String) -> Result<String, errors::Error> {
 }
 ```
 
-For fan-out, spawn goroutines and collect through channels:
-
-<!-- fragment -->
-```gos
-let tx, rx = channel()
-
-for url in urls {
-    let tx = tx.clone()
-    spawn(|| {
-        tx.send(http::get(url, #[]))
-    })
-}
-
-let mut responses = #[]
-for _ in urls {
-    responses.push(rx.recv().unwrap())
-}
-```
-
-Blocking IO is acceptable. The runtime parks goroutines around blocking
-operations where the standard library provides integration.
+A blocking call parks only its own goroutine, so there is no async runtime
+to pick and no colored function.
 
 Outside `main`, a `spawn` sits inside a `cohort { }` in its own function
 (GT0086). The block joins every child on every exit, like
@@ -354,11 +365,13 @@ fn fetch_both(a: String, b: String) -> Result<(), errors::Error> {
     cohort {
         let first = spawn(|| http::get(a, #[]))
         let second = spawn(|| http::get(b, #[]))
-        let _ = first.join()
-        let _ = second.join()
+        println(f"{first.join()??.status} {second.join()??.status}")
     }
 }
 ```
+
+`join()` answers whether the goroutine finished, and the second `?` takes
+`http::get`'s own `Result` apart.
 
 ## Collections And Pipelines
 
@@ -438,8 +451,9 @@ fn fnv1a(data: String) -> u32 {
 The operators wrap at the operands' declared width on every tier and in
 every profile, so `gos run` and a release binary produce the same hash.
 They bind like the operators they wrap: `a *% b +% c` is `(a *% b) +% c`.
-Unary `-`, `!`, `<<`, and a signed `MIN / -1` already wrap at the declared
-width without a separate spelling.
+Unary `-`, `!`, and `<<` already wrap at the declared width without a
+separate spelling. A signed `MIN / -1` panics, as it does in Rust;
+`x.checked_div(y)` answers `None` there.
 
 ## Visibility
 
@@ -494,14 +508,14 @@ Gossamer's `pub(crate)`, and it is the only restricted form: `pub(crate)`,
 | `std::fs::write(path, data)` | `fs::write(path, data)` |
 | `std::env::args()` | `env::args()` |
 | `std::env::var(name).ok()` | `env::var(name)` |
-| `std::process::Command` | `process::run(program, args)` |
+| `std::process::Command::new(p).arg(a)` | `Command::new(p).arg(a)`, or `process::run(p, args)` |
 | `std::process::exit(code)` | `process::exit(code)` |
 | `Path::join` | `path::join(base, part)` |
 | `Arc<T>` of read-only shared state (`State<Arc<AppState>>`) | `Frozen<T>`: `Frozen::new(state)`. Copies cost one count and can't write. |
 | `Arc<Mutex<T>>` holding state | `sync::MutexCell<T>`; <code>update(&#124;mut v&#124; { ..; v })</code> changes it under the lock, and a panic inside leaves the old value instead of poisoning |
 | `std::sync::Mutex` | `sync::Mutex`; `let guard = m.lock()` unlocks at the end of its block |
 | `std::time::Duration::from_millis` | `time::Duration::from_millis` |
-| `reqwest::blocking::get(url)` | `http::get(url, [])` |
+| `reqwest::blocking::get(url)` | `http::get(url, #[])` |
 | `serde_json::to_string(&v)` / `from_str` | `json::encode(v)?` / `json::decode::<T>(text)?` |
 | `Regex::new("literal")` | `regex::compile("literal")`, checked while compiling |
 | `Regex::new(pattern)?` for a run-time pattern | `regex::new(pattern)?` |

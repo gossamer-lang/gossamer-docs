@@ -18,6 +18,12 @@ concurrency is goroutines and channels on every core, not one event loop.
 | Mutable binding | `let x = 5;` | `let mut x = 5` |
 | Functions | `function f(x: number): number { return x + 1; }` | `fn f(x: i64) -> i64 { x + 1 }` |
 | Arrow functions | `(x) => x + 1` | <code>&#124;x&#124; x + 1</code> |
+| Loops | `for (let i = 0; i < n; i++)`, `for (const x of xs)` | `for i in 0..n`, `for x in xs` |
+| Arrays | `const xs = [1, 2]; xs.push(3);` | `let mut xs = #[1, 2]`, `xs.push(3)`; `[1, 2]` is a fixed-size array |
+| Maps and sets | `new Map([["a", 1]])`, `new Set([1])` | `{"a": 1}`, `#{1}` |
+| Equality | `a === b` compares objects by reference | `a == b` compares values, for strings, collections and structs alike |
+| Destructuring | `const [q, r] = divmod(7, 2);` | `let q, r = divmod(7, 2)` |
+| Default and named arguments | `function greet(name: string, greeting = "hello")`, an options object | `fn greet(name: String, greeting: String = "hello")`, `greet("Ada", greeting: "hi")` |
 | Object types | `interface User { name: string; age: number }` | `struct User { name: String, age: i64 }` |
 | Object literals | `{ name: "Ada", age: 36 }` | `User { name: "Ada", age: 36 }` |
 | Spread update | `{ ...u, age: 37 }` | `User { age: 37, ..u }` |
@@ -455,7 +461,7 @@ declares it.
 | --- | --- |
 | `fs.readFileSync(p, "utf8")` | `fs::read_to_string(p)` |
 | `fs.readFileSync(p)` | `fs::read(p)` |
-| `fs.writeFileSync(p, s)` | `fs::write(p, s)` |
+| `fs.writeFileSync(p, s)` | `fs::write(p, s.as_bytes())` |
 | `process.env.X` | `env::var("X")`, an `Option` |
 | `process.argv` | `env::args()` |
 | `process.exit(1)` | `process::exit(1)` |
