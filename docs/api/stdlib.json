@@ -8613,7 +8613,7 @@
       "name": "std::http::middleware::compress_gzip",
       "kind": "function",
       "signature": "fn compress_gzip(inner: T) -> middleware::Chain",
-      "description": "`compress_gzip(inner) -> Chain` - gzips a response body of 1 KiB or more for a client whose `Accept-Encoding` takes gzip, setting `Content-Encoding: gzip`; every response gets `Vary: Accept-Encoding`.",
+      "description": "`compress_gzip(inner) -> Chain` - gzips a response body of 1 KiB or more for a client whose `Accept-Encoding` takes gzip, setting `Content-Encoding: gzip`; a response whose body is large enough to compress gets `Vary: Accept-Encoding`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
