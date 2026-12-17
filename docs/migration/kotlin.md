@@ -7,25 +7,29 @@ JVM-hosted and does not use exceptions or `suspend`; it uses explicit
 
 ## Quick Map
 
-| Kotlin | Gossamer |
-| --- | --- |
-| `val x = 5` | `let x = 5` |
-| `var x = 5` | `let mut x = 5` |
-| `fun f(x: Int): Int = x + 1` | `fn f(x: i64) -> i64 { x + 1 }` |
-| `{ x: Int -> x + 1 }` | `|x: i64| x + 1` |
-| `if (c) a else b` | `if c { a } else { b }` |
-| `when (x) { ... }` | `match x { ... }` |
-| `data class User(...)` | `struct User { ... }` |
-| an immutable object every caller shares | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count. |
-| `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
-| `sealed class` | `enum` |
-| `T?` | `Option<T>` |
-| `try` / `catch` | `Result<T, E>` |
-| `launch { ... }` | `spawn(|| { ... })` |
-| `async { ... }.await()` | `spawn(|| ...)` then `.join()` |
-| `coroutineScope { ... }` | `cohort { ... }` |
-| `"$name is $age"` | `f"{name} is {age}"` |
-| `"${a + b}"` | `f"{a + b}"` |
+<div class="quick-map" markdown>
+
+| Concept | Kotlin | Gossamer |
+| --- | --- | --- |
+| Immutable binding | `val x = 5` | `let x = 5` |
+| Mutable binding | `var x = 5` | `let mut x = 5` |
+| Functions | `fun f(x: Int): Int = x + 1` | `fn f(x: i64) -> i64 { x + 1 }` |
+| Lambdas | `{ x: Int -> x + 1 }` | `|x: i64| x + 1` |
+| Conditional expression | `if (c) a else b` | `if c { a } else { b }` |
+| Pattern matching | `when (x) { ... }` | `match x { ... }` |
+| Data classes | `data class User(...)` | `struct User { ... }` |
+| Shared read-only value | an immutable object every caller shares | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count. |
+| Constructing a value | `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
+| Sum types | `sealed class` | `enum` |
+| Nullable types | `T?` | `Option<T>` |
+| Exceptions | `try` / `catch` | `Result<T, E>` |
+| Launching work | `launch { ... }` | `spawn(|| { ... })` |
+| Awaiting a result | `async { ... }.await()` | `spawn(|| ...)` then `.join()` |
+| Structured concurrency | `coroutineScope { ... }` | `cohort { ... }` |
+| String templates | `"$name is $age"` | `f"{name} is {age}"` |
+| Template expressions | `"${a + b}"` | `f"{a + b}"` |
+
+</div>
 
 ## Syntax At A Glance
 

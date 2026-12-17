@@ -6,28 +6,32 @@ are returned as `Result<T, E>` instead of raised as exceptions.
 
 ## Quick Map
 
-| Python | Gossamer |
-| --- | --- |
-| `x = 5` | `let x = 5` |
-| reassigning `x` | `let mut x = 5` |
-| `def f(x): return x + 1` | `fn f(x: i64) -> i64 { x + 1 }` |
-| `class User: ...` for data | `struct User { name: String, age: i64 }` |
-| `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
-| `@dataclass(frozen=True)` shared everywhere | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count; writes are compile errors. |
-| `None` | `Option<T>` with `Some(v)` or `None` |
-| `try` / `except` | `Result<T, E>` with `?` or `match` |
-| `isinstance` dispatch | `enum` plus `match`, or traits |
-| list | `Vec<T>` with `#[...]`; `[...]` is a fixed array, and a `[T]` parameter takes either |
-| dict | `Map<K, V>` with `{key: value}` and `{}` literals |
-| set | `Set<T>` with `#{...}` literals, or typed `BTreeSet<T>` with `#{...}` |
-| `collections.deque` as queue | `Queue<i64>` from `Queue::from([a, b])`, `push`, and FIFO `pop` |
-| `collections.deque` as deque | `Deque<i64>` with explicit front/back methods |
-| stack list | `Stack<i64>` from `Stack::from([a, b])`, `push`, and LIFO `pop` |
-| `heapq` min-heap | `MinHeap::from([...])`; use `MaxHeap::from([...])` for max-heap order |
-| `f"{name} is {age}"` | `f"{name} is {age}"` - any expression, the same specs |
-| `asyncio.create_task` | `spawn(|| { ... })` inside a `cohort { }` |
-| `asyncio.gather(...)` | `cohort { }` |
-| `if __name__ == "__main__"` | entry-file top-level statements |
+<div class="quick-map" markdown>
+
+| Concept | Python | Gossamer |
+| --- | --- | --- |
+| Binding | `x = 5` | `let x = 5` |
+| Mutable binding | reassigning `x` | `let mut x = 5` |
+| Functions | `def f(x): return x + 1` | `fn f(x: i64) -> i64 { x + 1 }` |
+| Data classes | `class User: ...` for data | `struct User { name: String, age: i64 }` |
+| Constructing a value | `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
+| Shared read-only value | `@dataclass(frozen=True)` shared everywhere | `Frozen<User>`: `Frozen::new(user)`. Copies cost one count; writes are compile errors. |
+| Missing value | `None` | `Option<T>` with `Some(v)` or `None` |
+| Exceptions | `try` / `except` | `Result<T, E>` with `?` or `match` |
+| Type dispatch | `isinstance` dispatch | `enum` plus `match`, or traits |
+| List | list | `Vec<T>` with `#[...]`; `[...]` is a fixed array, and a `[T]` parameter takes either |
+| Dict | dict | `Map<K, V>` with `{key: value}` and `{}` literals |
+| Set | set | `Set<T>` with `#{...}` literals, or typed `BTreeSet<T>` with `#{...}` |
+| Queue | `collections.deque` as queue | `Queue<i64>` from `Queue::from([a, b])`, `push`, and FIFO `pop` |
+| Deque | `collections.deque` as deque | `Deque<i64>` with explicit front/back methods |
+| Stack | stack list | `Stack<i64>` from `Stack::from([a, b])`, `push`, and LIFO `pop` |
+| Heap | `heapq` min-heap | `MinHeap::from([...])`; use `MaxHeap::from([...])` for max-heap order |
+| String formatting | `f"{name} is {age}"` | `f"{name} is {age}"` - any expression, the same specs |
+| Background tasks | `asyncio.create_task` | `spawn(|| { ... })` inside a `cohort { }` |
+| Waiting for tasks | `asyncio.gather(...)` | `cohort { }` |
+| Entry point | `if __name__ == "__main__"` | entry-file top-level statements |
+
+</div>
 
 ## Syntax At A Glance
 

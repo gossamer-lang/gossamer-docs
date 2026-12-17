@@ -84,10 +84,11 @@ nav:
       - Going further: learn/going_further.md
   - Coming from:
       - Rust: migration/rust.md
-      - Go: migration/go.md
       - Python: migration/python.md
+      - Go: migration/go.md
+      - Java: migration/java.md
       - Kotlin: migration/kotlin.md
-      - "F#": migration/fsharp.md
+      - "C#": migration/csharp.md
   - Guides:
       - Writing libraries: libraries.md
       - Parallel collections: parallel.md

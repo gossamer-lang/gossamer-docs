@@ -280,7 +280,7 @@ pre code:not(.hljs) {
     margin: -1rem 0 1.6rem;
 }
 .grid-migrate {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     max-width: 760px;
     margin: 0 auto;
 }

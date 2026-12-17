@@ -41,6 +41,6 @@ through the language one runnable lesson at a time.
 
 ## Coming from another language
 
-If you already know Rust, Go, Python, Kotlin, or F#, the
+If you already know Rust, Python, Go, Java, Kotlin, or C#, the
 [migration guides](../migration/rust.md) map what you know onto Gossamer.
 Read them alongside these pages.

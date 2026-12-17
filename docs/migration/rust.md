@@ -7,28 +7,32 @@ concurrency, and which Rust features are intentionally absent.
 
 ## Quick Map
 
-| Rust | Gossamer |
-| --- | --- |
-| `fn f(x: i64) -> i64 { x + 1 }` | Same. |
-| `struct Point { x: i64, y: i64 }` | Same declaration. |
-| `Point { x: 1, y: 2 }` | Same named literal. |
-| tuple structs and enum variants use `Name(...)` | Same. |
-| named struct positional shorthand is unavailable | Same. Use keyed fields. |
-| `Option<T>` and `Result<T, E>` | Same core shape. |
-| `?` | Same propagation model. |
-| `format!("{name}: {}", x)`, `println!(..)` | `f"{name}: {x}"`, `println(..)` - no `!` on any call |
-| `vec![a, b]` | `#[a, b]` (GP0064 rewrites it) |
-| `async fn` and `.await` | Declined (GP0061). Use `spawn(|| expr)` plus channels or blocking calls. |
-| `std::thread::spawn` | `spawn(|| { ... })` inside a `cohort { }` |
-| `dyn Trait` | Declined (GP0061). Use generics or an enum. |
-| `x.wrapping_add(y)`, `x.wrapping_mul(y)` | `x +% y`, `x *% y` |
-| `x.checked_add(y)`, `x.saturating_sub(y)` | Same. |
-| `x as u8` to truncate, `f as i64` to saturate | `x as% u8`, `f as% i64`; a plain `as` panics when the value does not fit |
-| `u8::try_from(x)`, `x.try_into()` | `x.try_into()` with the target from the use site |
-| `Weak` captured by hand to break a closure cycle | <code>[weak o] &#124;&#124; ..</code> captures `o` weakly |
-| `cargo build` | `gos build` |
-| `cargo test` | `gos test` |
-| `cargo fmt` | `gos fmt` |
+<div class="quick-map" markdown>
+
+| Concept | Rust | Gossamer |
+| --- | --- | --- |
+| Functions | `fn f(x: i64) -> i64 { x + 1 }` | Same. |
+| Struct declaration | `struct Point { x: i64, y: i64 }` | Same declaration. |
+| Struct literal | `Point { x: 1, y: 2 }` | Same named literal. |
+| Tuple structs and variants | tuple structs and enum variants use `Name(...)` | Same. |
+| Positional struct literal | named struct positional shorthand is unavailable | Same. Use keyed fields. |
+| Optional values and errors | `Option<T>` and `Result<T, E>` | Same core shape. |
+| Error propagation | `?` | Same propagation model. |
+| Formatting and printing | `format!("{name}: {}", x)`, `println!(..)` | `f"{name}: {x}"`, `println(..)` - no `!` on any call |
+| Vector literal | `vec![a, b]` | `#[a, b]` (GP0064 rewrites it) |
+| Async code | `async fn` and `.await` | Declined (GP0061). Use `spawn(|| expr)` plus channels or blocking calls. |
+| Threads | `std::thread::spawn` | `spawn(|| { ... })` inside a `cohort { }` |
+| Dynamic dispatch | `dyn Trait` | Declined (GP0061). Use generics or an enum. |
+| Wrapping arithmetic | `x.wrapping_add(y)`, `x.wrapping_mul(y)` | `x +% y`, `x *% y` |
+| Checked arithmetic | `x.checked_add(y)`, `x.saturating_sub(y)` | Same. |
+| Truncating casts | `x as u8` to truncate, `f as i64` to saturate | `x as% u8`, `f as% i64`; a plain `as` panics when the value does not fit |
+| Fallible conversion | `u8::try_from(x)`, `x.try_into()` | `x.try_into()` with the target from the use site |
+| Weak captures | `Weak` captured by hand to break a closure cycle | <code>[weak o] &#124;&#124; ..</code> captures `o` weakly |
+| Build | `cargo build` | `gos build` |
+| Test | `cargo test` | `gos test` |
+| Format | `cargo fmt` | `gos fmt` |
+
+</div>
 
 Entry files may omit `fn main`. Bare statements at file scope become an
 implicit `fn main()`.

@@ -7,31 +7,35 @@ more explicit types and errors.
 
 ## Quick Map
 
-| Go | Gossamer | Notes |
-| --- | --- | --- |
-| `func f(x int) int { return x + 1 }` | `fn f(x: i64) -> i64 { x + 1 }` | `return` is optional for the final expression. |
-| `x := 5` | `let x = 5` | Use `let mut` when rebinding. |
-| `type Point struct { X int; Y int }` | `struct Point { x: i64, y: i64 }` | Named structs are constructed with braces. |
-| `Point{X: 1, Y: 2}` | `Point { x: 1, y: 2 }` | Named fields. |
-| `Point{1, 2}` | `Point { x: 1, y: 2 }` | Named structs require keyed fields. |
-| `*Config` shared by every handler, never written | `Frozen<Config>` | `Frozen::new(cfg)`. Copies cost one count; writing through one is a compile error. |
-| tuple-like constructor | `enum Msg { Data(String) }` then `Msg::Data("x")` | Parentheses are for enum variants and tuple structs, not named structs. |
-| `func (p Point) Norm() int` | `impl Point { fn norm(&self) -> i64 { ... } }` | Methods live in `impl` blocks. |
-| `type Reader interface { Read([]byte) int }` | `trait Reader { fn read(&self, buf: &mut [u8]) -> i64 }` | Traits are nominal. |
-| `if err != nil { return err }` | `let v = f()?` | `?` propagates `Err`. |
-| `go work()` | `spawn(|| work())` | Inside a `cohort { }` outside `main`; `go expr` is GP0061 with this rewrite. |
-| `fmt.Sprintf("%s is %d", name, age)` | `f"{name} is {age}"` | See Formatting below. |
-| `defer cleanup()` | `defer cleanup()` | Same idea. |
-| `ch <- v` | `tx.send(v)` | Channels use sender and receiver handles. |
-| `v, ok := <-ch` | `while let Some(v) = rx.recv() { ... }` | `None` means the channel is closed. |
-| `make([]int, 0, 16)` | `Vec::<i64>::with_capacity(16)` | `Vec<T>` owns growable storage; a `[T]` parameter is a slice view. |
-| `make(map[string]int)` | `Map::<String, i64>::new()` | Core collections need no import. |
-| `map[string]int{"k": 1}` | `{"k": 1}` | Map literal. |
-| set via `map[T]struct{}` | `#{...}` | Set literal, or typed `BTreeSet<T>` for ordered sets. |
-| FIFO queue slice | `Queue::from([1, 2])` | `push` appends, `pop` removes from the front. |
-| stack slice | `Stack::from([1, 2])` | `push` appends, `pop` removes from the top. |
-| `container/heap` | `MinHeap::from([...])`, or `MaxHeap::from([...])` | Heap operations are `push`, `pop`, and `peek`. |
-| `container/list` or ring-buffer deque | `Deque<i64>` | Use explicit front/back methods. |
+<div class="quick-map" markdown>
+
+| Concept | Go | Gossamer | Notes |
+| --- | --- | --- | --- |
+| Functions | `func f(x int) int { return x + 1 }` | `fn f(x: i64) -> i64 { x + 1 }` | `return` is optional for the final expression. |
+| Variable declaration | `x := 5` | `let x = 5` | Use `let mut` when rebinding. |
+| Struct declaration | `type Point struct { X int; Y int }` | `struct Point { x: i64, y: i64 }` | Named structs are constructed with braces. |
+| Struct literal | `Point{X: 1, Y: 2}` | `Point { x: 1, y: 2 }` | Named fields. |
+| Positional struct literal | `Point{1, 2}` | `Point { x: 1, y: 2 }` | Named structs require keyed fields. |
+| Shared read-only value | `*Config` shared by every handler, never written | `Frozen<Config>` | `Frozen::new(cfg)`. Copies cost one count; writing through one is a compile error. |
+| Tuple-like constructor | tuple-like constructor | `enum Msg { Data(String) }` then `Msg::Data("x")` | Parentheses are for enum variants and tuple structs, not named structs. |
+| Methods | `func (p Point) Norm() int` | `impl Point { fn norm(&self) -> i64 { ... } }` | Methods live in `impl` blocks. |
+| Interfaces | `type Reader interface { Read([]byte) int }` | `trait Reader { fn read(&self, buf: &mut [u8]) -> i64 }` | Traits are nominal. |
+| Error propagation | `if err != nil { return err }` | `let v = f()?` | `?` propagates `Err`. |
+| Goroutines | `go work()` | `spawn(|| work())` | Inside a `cohort { }` outside `main`; `go expr` is GP0061 with this rewrite. |
+| String formatting | `fmt.Sprintf("%s is %d", name, age)` | `f"{name} is {age}"` | See Formatting below. |
+| Deferred calls | `defer cleanup()` | `defer cleanup()` | Same idea. |
+| Channel send | `ch <- v` | `tx.send(v)` | Channels use sender and receiver handles. |
+| Channel receive | `v, ok := <-ch` | `while let Some(v) = rx.recv() { ... }` | `None` means the channel is closed. |
+| Slice with capacity | `make([]int, 0, 16)` | `Vec::<i64>::with_capacity(16)` | `Vec<T>` owns growable storage; a `[T]` parameter is a slice view. |
+| Empty map | `make(map[string]int)` | `Map::<String, i64>::new()` | Core collections need no import. |
+| Map literal | `map[string]int{"k": 1}` | `{"k": 1}` | Map literal. |
+| Set | set via `map[T]struct{}` | `#{...}` | Set literal, or typed `BTreeSet<T>` for ordered sets. |
+| FIFO queue | FIFO queue slice | `Queue::from([1, 2])` | `push` appends, `pop` removes from the front. |
+| Stack | stack slice | `Stack::from([1, 2])` | `push` appends, `pop` removes from the top. |
+| Heap | `container/heap` | `MinHeap::from([...])`, or `MaxHeap::from([...])` | Heap operations are `push`, `pop`, and `peek`. |
+| Deque | `container/list` or ring-buffer deque | `Deque<i64>` | Use explicit front/back methods. |
+
+</div>
 
 Entry files may use top-level statements. Items are hoisted, and bare
 statements become the body of an implicit `fn main()`.
