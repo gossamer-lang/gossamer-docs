@@ -657,7 +657,7 @@
 }
 
 @container (min-width: 36rem) {
-  .md-typeset .gos-cards--langs > p { grid-template-columns: repeat(3, 1fr); }
+  .md-typeset .gos-cards--langs > p { grid-template-columns: repeat(4, 1fr); }
 
   .md-typeset .gos-cards--langs .gos-card--compact {
     display: block;

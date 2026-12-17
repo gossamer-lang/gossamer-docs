@@ -89,6 +89,8 @@ nav:
       - Java: migration/java.md
       - Kotlin: migration/kotlin.md
       - "C#": migration/csharp.md
+      - TypeScript: migration/typescript.md
+      - "C++": migration/cpp.md
   - Guides:
       - Writing libraries: libraries.md
       - Parallel collections: parallel.md
