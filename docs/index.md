@@ -34,13 +34,13 @@ Each guide maps what you know onto Gossamer:
 
 <div class="gos-cards gos-cards--langs" markdown>
 [**Rust**<span>Same syntax, no borrow checker.</span>](migration/rust.md){ .gos-card .gos-card--compact data-section="coming-from" }
+[**C++**<span>RAII without the UB.</span>](migration/cpp.md){ .gos-card .gos-card--compact data-section="coming-from" }
 [**Python**<span>Scripts with types and speed.</span>](migration/python.md){ .gos-card .gos-card--compact data-section="coming-from" }
+[**TypeScript**<span>Unions become enums.</span>](migration/typescript.md){ .gos-card .gos-card--compact data-section="coming-from" }
 [**Go**<span>Goroutines, plus enums and `?`.</span>](migration/go.md){ .gos-card .gos-card--compact data-section="coming-from" }
 [**Java**<span>Classes become structs and traits.</span>](migration/java.md){ .gos-card .gos-card--compact data-section="coming-from" }
 [**Kotlin**<span>Sealed classes become enums.</span>](migration/kotlin.md){ .gos-card .gos-card--compact data-section="coming-from" }
 [**C#**<span>Records, LINQ, and Tasks.</span>](migration/csharp.md){ .gos-card .gos-card--compact data-section="coming-from" }
-[**TypeScript**<span>Unions become enums.</span>](migration/typescript.md){ .gos-card .gos-card--compact data-section="coming-from" }
-[**C++**<span>RAII without the UB.</span>](migration/cpp.md){ .gos-card .gos-card--compact data-section="coming-from" }
 </div>
 
 ## Everything else
