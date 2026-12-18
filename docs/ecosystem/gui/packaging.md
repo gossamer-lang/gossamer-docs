@@ -71,7 +71,7 @@ processes, which come with the system's WebKitGTK package.
 On macOS the executable uses only system frameworks. Notifications need it to
 run from an application bundle with a bundle identifier: `UNUserNotificationCenter`
 asks the user for permission the first time, and outside a bundle
-`App::notify` answers an error.
+`App::notify` returns an error.
 
 On Windows the executable uses only system DLLs (user32, gdi32, shell32,
 ole32, oleaut32, comctl32, dwmapi, uiautomationcore). Notifications are

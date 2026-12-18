@@ -70,10 +70,10 @@ construct:
 [bounds] main.gos:24:17: index check kept in `rebuild`: `grow` may resize the vector
 ```
 
-A call inside such a loop keeps the proof when the called function cannot
-change the length of the vector it is handed, however deep the calls go, and a
-function whose every caller indexes it with a loop counter below the vector's
-length gets the same proof for its own `xs[i]`.
+A call inside such a loop keeps the proof if the called function cannot
+change the length of the vector it is given, however deep the calls go. And
+when every caller of a function passes a loop counter below the vector's
+length, `xs[i]` inside that function gets the same proof.
 
 `GOS_ARENA_TRACE=1` reports which loop and closure bodies were given an
 automatic arena region, and why an allocating one was not; see

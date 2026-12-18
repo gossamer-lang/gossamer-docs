@@ -2,7 +2,7 @@
 
 Integer range expressions produce lazy iterators, and adapters applied to those
 iterator values remain lazy. A collection already holds its values, so it
-traverses them eagerly: `xs.map(f)` and `iter::map(xs, f)` answer a `Vec`, and
+traverses them eagerly: `xs.map(f)` and `iter::map(xs, f)` return a `Vec`, and
 `xs.iter()` is how a caller asks for the lazy walk instead.
 
 ## Goals
@@ -111,4 +111,4 @@ A lazy pipeline starts from a value that is already an iterator: a range
 literal (`0..n`, `10..`), or `xs.iter()` over a collection. Every adapter
 applied to one stays lazy until a terminal (`collect`, `sum`, `count`, ...)
 pulls it. Code that wants eager materialization traverses the collection
-through its own methods, which answer a `Vec` directly.
+through its own methods, which return a `Vec` directly.

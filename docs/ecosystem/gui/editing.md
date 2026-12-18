@@ -29,7 +29,7 @@ as another:
 | `LinePosition` | Logical line, byte column | Editor line and column, `LineIndex` |
 | `VisualPosition` | Layout line, caret slot from the left | Bidi-aware caret placement |
 
-A conversion answers `Result<_, OffsetError>` and never rounds to a nearby
+A conversion returns `Result<_, OffsetError>` and never rounds to a nearby
 position. It fails with `OutOfRange` (negative or past the end, in the unit
 given), `InsideScalar` (inside a UTF-8 sequence), `InsideSurrogatePair`,
 `InsideGrapheme`, `LineOutOfRange`, `Reversed` (a range ending before it starts)
@@ -58,7 +58,7 @@ preedit, including SDL's -1 for "not set", places the caret after the preedit.
   not an external change.
 - `replace_selection` is one transaction. A nonzero `max_graphemes` bounds the
   result, truncating the inserted text. Replacing an empty selection with
-  nothing answers false and changes neither the revision nor the history.
+  nothing returns false and changes neither the revision nor the history.
 - Backspace and Delete remove whole graphemes, including combining and emoji
   ZWJ sequences, or whole words with the word modifier.
 - `step` moves in logical order; `visual_step` follows display order across
@@ -87,7 +87,7 @@ ignore it. Neither effect moves keyboard focus.
 
 ## Find and replace
 
-`editing::search::find_all` answers the non-overlapping matches of a query as
+`editing::search::find_all` returns the non-overlapping matches of a query as
 byte ranges on grapheme boundaries, so "e" never matches inside "e" plus a
 combining accent. Matching folds case unless `match_case`, comparing the
 folded text as a whole, so a character that folds to several (`İ` to `i` plus
@@ -97,7 +97,7 @@ match from a selection, wrapping at either end, and `replace_all` rewrites
 every match.
 
 `FindBar` is the bar's model and view. The application folds bar messages
-through `FindBar::update`, which answers a `FindRequest` (search, next,
+through `FindBar::update`, which returns a `FindRequest` (search, next,
 previous, replace, replace all, close). Its toggles choose case, whole words
 and regular expressions, shown compactly as "Aa", "W" and ".*" with their full
 names as tooltips and accessible names, and `found(count, current)` shows how many
@@ -124,7 +124,7 @@ No durability guarantee is claimed on untested filesystems or platforms.
 
 ## Visual range geometry
 
-`TextLayout::range_rects(from, to, x, y)` answers pixel rectangles for a UTF-8
+`TextLayout::range_rects(from, to, x, y)` returns pixel rectangles for a UTF-8
 byte range in window coordinates. Pass the layout's actual drawing origin,
 including the input's padding and scroll offset. Layout already includes the
 font and display scale; the query applies no further scale. This API is for
@@ -135,6 +135,6 @@ even when their edges touch. Bounds round outward. Reversed ranges are
 normalized, out-of-document offsets clamp, and partial graphemes expand to the
 whole grapheme. Ligature advances are divided at grapheme boundaries. A real
 newline contributes its one-pixel caret box; a soft wrap contributes no newline
-box. A collapsed range answers its caret box. Only laid-out content has glyph
+box. A collapsed range returns its caret box. Only laid-out content has glyph
 boxes, so an elided layout cannot describe hidden text. Callers performing
 strict offset validation can use `text::offsets` before querying geometry.

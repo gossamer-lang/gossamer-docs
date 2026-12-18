@@ -5,11 +5,11 @@ platform services. The [README](index.md) has a complete first program.
 
 ## The event loop
 
-`windowing::init` starts the platform session and answers the `App` every
+`windowing::init` starts the platform session and returns the `App` every
 other call goes through. `app.wait()` blocks until the next `Event`; the
 thread sleeps, using no CPU, while nothing happens. `app.wait_timeout(ms)`
-answers `None` at the timeout, for a loop that also animates, and
-`app.poll()` answers the next event of the batch already delivered, without
+returns `None` at the timeout, for a loop that also animates, and
+`app.poll()` returns the next event of the batch already delivered, without
 waiting. `app.finalize()` ends the session; `defer` it right after `init`.
 
 `Event` is one enum: window events (`Resized`, `PixelSizeChanged`,
@@ -19,13 +19,13 @@ waiting. `app.finalize()` ends the session; `defer` it right after `init`.
 (`DropBegan`, `DroppedFile`, `DroppedText`, `DropEnded`), displays,
 application lifecycle (`Suspending`, `Resumed`, `LowMemory`), and
 `RedrawRequested`, `Wake`, and `QuitRequested`. Each event names its window
-by `WindowId`; `app.window_by_id(id)` answers the window.
+by `WindowId`; `app.window_by_id(id)` returns the window.
 
 ### Background work: the waker
 
 Windowing calls run on the main thread (the platforms require it; a call
 from a goroutine panics and says so). A goroutine that has a result sends it
-on a channel and wakes the loop with a `Waker`; the loop answers `Event::Wake`
+on a channel and wakes the loop with a `Waker`; the loop receives `Event::Wake`
 and drains the channel:
 
 <!-- fragment -->
@@ -68,7 +68,7 @@ rest: a position, a GPU surface (`graphics: Graphics::OpenGl`, `Vulkan`,
 Sizes and positions are in logical units; `pixel_size()` and `scale()` give
 the framebuffer's pixels and the display scale. A `Window` changes its
 title, size, limits, position, fullscreen state (desktop or an exclusive
-`Mode`), opacity, parent, and icon, and answers its state (`is_maximized`,
+`Mode`), opacity, parent, and icon, and returns its state (`is_maximized`,
 `has_focus`, `display`, ...). `request_redraw()` queues a
 `RedrawRequested`. `set_hit_test(..)` declares draggable and resizable
 regions of a borderless window's own title bar.
@@ -79,7 +79,7 @@ ends and `wait` does not return meanwhile.
 
 ## Drawing
 
-**Software.** `win.framebuffer()` answers a `Frame`: `pixels`, `width`,
+**Software.** `win.framebuffer()` returns a `Frame`: `pixels`, `width`,
 `height`, `stride`, and the pixel `format` (`format.rgb_offsets()` says where
 red, green, and blue sit). Draw into it, rows in parallel with
 `frame.pixels.par_chunks_mut(frame.stride, |y, row| ..)`, then
@@ -93,7 +93,7 @@ The Rust core additionally exposes `compositor::Compositor` for accelerated
 the window. `Event::RenderReset` reports native renderer reset/device loss;
 applications recreate resources or fall back to their software reference.
 
-**GPU.** `win.raw_handle()` answers the native window and display
+**GPU.** `win.raw_handle()` returns the native window and display
 (`RawHandle::Xlib`, `Wayland`, `Win32`, `AppKit`, `Drm`) for a GPU binding.
 `win.gl_context(GlOptions { .. })` creates an OpenGL or GLES context with
 `make_current`, `swap`, `set_swap_interval`, and `proc_address`. Vulkan:
@@ -137,7 +137,7 @@ eraser state.
   orientation, and modes.
 - `windowing::system`: the light or dark theme, the preferred locales,
   opening a URL, revealing a file, and inhibiting the screensaver.
-  `system::preferences()` answers the desktop's high-contrast,
+  `system::preferences()` returns the desktop's high-contrast,
   reduced-motion, accent-color and text-scale preferences, each `None` where
   the platform does not say (the XDG desktop portal on Linux, system
   parameters, DWM and the Accessibility registry key on Windows, AppKit on
@@ -166,7 +166,7 @@ eraser state.
   (`app.start_drag(win, #[DragItem { mime, data }], DragOperation::Copy)`,
   called while a button is held); `Event::DragFinished` reports the target's
   operation, or `None` when nothing accepted the drop. X11 speaks XDND and
-  Wayland the core data-device protocol (copy and move; a link answers an
+  Wayland the core data-device protocol (copy and move; a link returns an
   error there). Windows runs OLE's `DoDragDrop`, which returns when the drop
   ends, offering each item under its MIME type and as the standard format
   (text, files as `CF_HDROP`, URLs, HTML). macOS starts an AppKit dragging
@@ -177,13 +177,13 @@ eraser state.
   describes a window's semantic tree as `AccessElement`s (role, name, value,
   bounds in framebuffer pixels, states, range, actions, children), the first
   being the window; `access::focus` and `access::announce` follow the
-  program's focus and speak; `access::take_requests()` answers what the
+  program's focus and speak; `access::take_requests()` returns what the
   screen reader asked (an element's action, `focus`, `set-text`,
   `set-value`) after an `Event::Wake`. `access::listening()` says whether a
   client is reading. On Linux the toolkit speaks AT-SPI itself and
   `access::has_provider()` is false.
 - `windowing::instance`: single-instance ownership, activation and bounded request forwarding on Linux, Windows and macOS.
-  `instance::claim(app_id, Request::Open { uris })` answers `Claim::Primary`
+  `instance::claim(app_id, Request::Open { uris })` returns `Claim::Primary`
   in the first process, whose `Listener` a goroutine parks on with
   `os::fd::wait_readable` and drains with `take_requests()`, and
   `Claim::Forwarded` in a later one, which has handed its request over. Linux
@@ -198,20 +198,20 @@ On macOS every program gets the application menu (About, Hide, Quit, with
 Cmd-Q, Cmd-H, and Cmd-M) and a Window menu. `app.set_menu_bar(menus)` puts
 the program's own menus between them, with enabled, checked, and shortcut
 state; `Event::MenuSelected` names the item and the key window. Elsewhere
-`set_menu_bar` answers an error and `menu::has_native_menu_bar()` is false,
+`set_menu_bar` returns an error and `menu::has_native_menu_bar()` is false,
 so a toolkit draws the menus in the window.
 
 On Windows 11, `win.set_backdrop(Backdrop::Mica)` (or `Acrylic`, `Tabbed`)
 sets the material the system draws behind the window: in its title bar, and
 in a `transparent` window's client area where its pixels are clear. The
-title bar follows the system's light or dark theme on its own;
-`win.set_frame_theme(Some(Theme::Dark))` draws it dark (or light) when the
-program's theme differs, and keeps that choice when the desktop's theme
-changes. macOS applies the same call through the window's `NSAppearance`,
-X11 window managers through `_GTK_THEME_VARIANT`; on Wayland it answers an
-error, since the compositor or libdecor draws the frame.
+title bar follows the system's light or dark theme by default. When the
+program's theme differs, `win.set_frame_theme(Some(Theme::Dark))` draws it
+dark (or light), and keeps it that way when the desktop's theme changes. On
+macOS the call sets the window's `NSAppearance`, and on X11 it sets
+`_GTK_THEME_VARIANT` for the window manager. On Wayland it returns an error,
+because the compositor or libdecor draws the frame.
 
-`set_backdrop` answers an error on the platforms without the feature, so a
+`set_backdrop` returns an error on the platforms without the feature, so a
 program calls it unconditionally and ignores that answer where it does not
 apply.
 

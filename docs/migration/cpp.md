@@ -30,7 +30,7 @@ exceptions.
 | Heap ownership | `std::unique_ptr<T>`, `std::shared_ptr<T>` | A plain `T`; counting is automatic |
 | Weak references | `std::weak_ptr<T>` | `x.downgrade()`, or `[weak o]` in a closure |
 | Read-only parameters | `const T&` | `T` - nothing is copied for a read |
-| Out parameters | `T&` | `&mut T`, spelled at the call: `f(&mut x)` |
+| Out parameters | `T&` | `&mut T`, written at the call too: `f(&mut x)` |
 | Shared read-only value | `std::shared_ptr<const Config>` | `Frozen<Config>`: `Frozen::new(config)` |
 | Templates | `template <typename T>` | `fn f<T>(x: T)` |
 | Concepts | `template <std::totally_ordered T>` | `<T: Ord>` |
@@ -96,8 +96,8 @@ member initializer does.
 ## Values, Copies, And References
 
 Gossamer values behave like C++ values with copy-on-write storage:
-assignment gives a value of its own, and copying a large vector costs nothing
-until one side writes it. There is nothing to `std::move`, and no
+assignment copies, and copying a large vector costs nothing until one side
+changes it. There is nothing to `std::move`, and no
 copy constructor to write.
 
 ```cpp
@@ -117,7 +117,7 @@ println(f"{b}")
 
 A parameter is by value and copies nothing the function only reads, so
 `const T&` becomes plain `T`. `&mut T` is the one reference: it writes back to
-the caller, and the call site spells it. There is no `const T&`, no raw
+the caller, and the call site writes `&mut` too. There is no `const T&`, no raw
 pointer outside `unsafe` foreign calls, and no way to hold a reference past
 the call that received it.
 
@@ -167,8 +167,9 @@ fn main() {
 }
 ```
 
-For cleanup tied to one scope rather than one value, `defer expr` runs at
-every exit of its block, `return`, `?`, and a panic included, last first.
+For cleanup tied to one scope rather than one value, `defer expr` runs when
+its block exits in any way, including `return`, `?`, and a panic. Several
+`defer`s run in reverse order.
 
 ## Templates And Concepts To Generics And Traits
 
@@ -248,7 +249,7 @@ An `enum class` is a fieldless enum, and `static_cast<int>(Suit::Hearts)` is
 
 ## Exceptions And Optional To Result And Option
 
-A function that throws becomes one answering `Result<T, E>`, as
+A function that throws becomes one returning `Result<T, E>`, as
 `std::expected` does, and `?` passes a failure to the caller without
 unwinding:
 
@@ -283,12 +284,12 @@ profile, release builds included:
 
 | C++ | Gossamer |
 | --- | --- |
-| Signed overflow, undefined | `a + b` panics; `a +% b` wraps; `a.checked_add(b)` answers `Option` |
+| Signed overflow, undefined | `a + b` panics; `a +% b` wraps; `a.checked_add(b)` returns `Option` |
 | Unsigned wraparound | `a +% b`, written where it is meant |
-| `v[i]` out of range | `v[i]` panics; `v.get(i)` answers `Option` |
+| `v[i]` out of range | `v[i]` panics; `v.get(i)` returns `Option` |
 | `static_cast<uint8_t>(x)` truncating | `x as% u8`; a plain `as` panics when the value does not fit |
 | Shift by the width or more | Panics; `<<%` / `>>%` take the amount modulo the width |
-| Division by zero | Panics; `a.checked_div(b)` answers `Option` |
+| Division by zero | Panics; `a.checked_div(b)` returns `Option` |
 | Use after free, dangling reference | Cannot be written |
 | Data race | `spawn` captures a snapshot; shared state goes through `sync` types |
 

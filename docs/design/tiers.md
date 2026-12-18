@@ -14,7 +14,7 @@ The VM does not move onto MIR for 1.0.
   one pass; MIR construction, its ownership passes, and its optimisations are
   several, and their cost lands on every interactive run.
 - MIR carries decisions that exist for native code - drop placement, carrier
-  layout, share transfer - that the VM, with its own reference-counted values,
+  layout, reference-count transfer - that the VM, with its own reference-counted values,
   does not need and would only have to interpret.
 - A divergence is a bug in one of three places, each of which has a single
   home now: a desugaring, a shared algorithm, or a tier's lowering of a

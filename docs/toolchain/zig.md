@@ -67,11 +67,11 @@ For native builds zig is never required:
   every one of those majors parses, and every fixture produces
   bit-identical output across them, so any of them is a supported build.
 
-  The version this toolchain *prefers* is the major `rustc` bundles,
-  which is **LLVM 22**, and an older major is accepted with a one-line
-  warning naming what it gives up: cross-language optimisation with the
-  Rust runtime, which needs the majors to match. That is a difference in
-  optimisation, not in whether the build works. Most distributions stop a
+  The toolchain *prefers* the LLVM major that `rustc` bundles,
+  **LLVM 22**. An older major still works, with a one-line warning that
+  cross-language optimisation with the Rust runtime is off, because that
+  needs the majors to match. The build works either way; only optimisation
+  differs. Most distributions stop a
   major or two short, so 22 usually comes from
   [apt.llvm.org](https://apt.llvm.org) on Linux (`wget -qO- \
   https://apt.llvm.org/llvm.sh | sudo bash -s -- 22`) or from

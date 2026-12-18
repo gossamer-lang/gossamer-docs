@@ -24,7 +24,7 @@ pseudo-terminal: a Unix PTY on Linux and macOS, ConPTY on Windows. Without a
 program, `feed` writes a recorded stream straight to the screen. `input` sends
 keystrokes, and `paste` sends text, bracketed when the program asked for
 bracketed paste. `resize`, `scroll`, `select`
-and `copy` behave as in a desktop terminal, and `snapshot` answers the
+and `copy` behave as in a desktop terminal, and `snapshot` returns the
 visible cells.
 
 `UiMsg::Terminal(id, Event)` reports `Title`, `Bell`, `Exited(status)`
@@ -33,7 +33,7 @@ waited for, and `Refused` when a smaller byte limit keeps the screen from
 taking its view's size. Programs also reach the application through it:
 `Notify(title, body)` for desktop notifications (OSC 9 and 777),
 `Clipboard(text)` and `PrimarySelection(text)` for clipboard writes (OSC 52;
-the terminal never answers a clipboard read), and `PathActivated(path, line,
+the terminal never responds to a clipboard read), and `PathActivated(path, line,
 column)` when the user Ctrl+clicks a `file:line:column` the screen shows. The terminal example quits on `Exited` and shows the
 program's title as its window title. Output is parsed on the
 UI thread while the session settles, so screen state is never shared between
@@ -41,8 +41,8 @@ threads. At most 16 programs run at once. Each program's input and output
 queues are bounded (64 KiB in, 256 KiB out). Under sustained output the
 screen keeps the newest rows.
 
-`cwd()` answers the program's working directory, from OSC 7 when the shell
-reports it and from the foreground process otherwise. `zones()` answers the
+`cwd()` returns the program's working directory, from OSC 7 when the shell
+reports it and from the foreground process otherwise. `zones()` returns the
 prompt, input and output regions a shell marks with OSC 133, which
 `scroll_to_row` and `reveal` move between. `find(query, options)` searches the
 whole buffer, history included, by text or regular expression, and
@@ -63,7 +63,7 @@ When the view resizes, lines rewrap to the new width and rejoin when it
 widens again, history included, as in VTE. The widget fills the space it is
 given, takes keyboard focus, sends keys with
 their modifiers, selects with the pointer, and scrolls with the wheel. It
-answers the visible text as its accessible value. It draws in the bundled IBM
+returns the visible text as its accessible value. It draws in the bundled IBM
 Plex Mono at 10 points unless `view` names another installed family or size,
 and a family that is not installed falls back to the bundled monospace face.
 The sixteen named colors follow the Tango palette on dark themes and a set
@@ -105,7 +105,7 @@ targets but have not yet run on those systems.
 floating windows. Panes are placed at a group's left, right, top or bottom
 edge or in its center (`place`), reordered, detached into a window and
 reattached, and closed. `Layout::handle` folds the toolkit's tab and drop
-messages (`UiMsg::Dock`) into the layout and answers the resulting `Change`s
+messages (`UiMsg::Dock`) into the layout and returns the resulting `Change`s
 (`Layout`, `Opened`, `Closed`, `PaneClosed`, `Focus`). Dragging a tab over a
 group shows the five drop zones.
 
@@ -113,7 +113,7 @@ From the keyboard, `commands()` lists move-to-edge, next/previous group and
 ratio nudges. `Layout::command` runs one.
 
 `save` writes a versioned layout (version 2). `restore` migrates version 1,
-drops panes the application no longer knows, places new ones, and answers a
+drops panes the application no longer knows, places new ones, and returns a
 fresh layout for corrupt input, together with the reasons. A pane's widget
 state follows it between groups and between windows of different scales.
 

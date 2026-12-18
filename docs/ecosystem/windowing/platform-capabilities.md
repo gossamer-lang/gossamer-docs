@@ -1,8 +1,8 @@
 # Platform capabilities
 
-Platforms differ in what a window can do. `windowing::capabilities()` answers
+Platforms differ in what a window can do. `windowing::capabilities()` returns
 the active video driver and a record for each named feature, and
-`get(name)` answers the record for one feature, or nothing for a name it does
+`get(name)` returns the record for one feature, or nothing for a name it does
 not know. Each record is one of:
 
 - `Available`: the driver implements the operation.

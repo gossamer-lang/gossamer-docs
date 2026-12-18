@@ -96,8 +96,7 @@ does.
 ## Values, Not References
 
 Every TypeScript object and array variable is a reference, so two names can
-see one object. In Gossamer, assignment and argument passing give a value of
-its own:
+see one object. In Gossamer, assignment and argument passing copy the value:
 
 ```typescript
 const a = [1, 2];
@@ -116,7 +115,7 @@ println(f"{b}")
 
 Passing a collection copies nothing a callee only reads, and a callee cannot
 change what its caller holds. A function that must change its caller's value
-takes `&mut T`, and the call site spells it:
+takes `&mut T`, and the call site writes `&mut` too:
 
 ```gos
 fn add_default(tags: &mut Vec<String>) {
@@ -150,7 +149,7 @@ let line = f"{user.name} is {user.age} ({ratio:.2})"
 let id = f"{n:05}"
 ```
 
-`{}` renders any value, collections and structs included, where TypeScript
+`{}` renders any value, including collections and structs, where TypeScript
 prints `[object Object]` or needs `JSON.stringify`; `{:?}` quotes strings.
 `f"""..."""` is the multiline form.
 
@@ -256,13 +255,13 @@ if let Some(n) = name {
 ```
 
 An index or a key that may be missing says so in its type: `xs.get(i)` and
-`m.get(k)` answer an `Option`, while `xs[i]` stops the program when `i` is
-out of bounds instead of answering `undefined`. `let Some(n) = name else {
+`m.get(k)` return an `Option`, while `xs[i]` stops the program when `i` is
+out of bounds instead of returning `undefined`. `let Some(n) = name else {
 return }` leaves early when the value is absent.
 
 ## Exceptions To Result
 
-A function that throws becomes a function answering `Result<T, E>`, and `?`
+A function that throws becomes a function returning `Result<T, E>`, and `?`
 passes a failure to the caller. The failure is part of the signature, so a
 caller cannot forget it, as it can forget to `catch`:
 
@@ -297,7 +296,7 @@ let cfg = match read_config(path) {
 let port = text.to_i64().unwrap_or(8080)
 ```
 
-`parseInt` answering `NaN` becomes `to_i64()` answering `None`.
+`parseInt` returning `NaN` becomes `to_i64()` returning `None`.
 
 ## JSON Without Casts
 
@@ -325,7 +324,7 @@ fn main() -> Result<(), errors::Error> {
 
 ## Array Methods
 
-`map` and `filter` on a `Vec` answer a `Vec`, as they do on an array, so
+`map` and `filter` on a `Vec` return a `Vec`, as they do on an array, so
 chains port directly. `iter()` makes a chain lazy and ends with a terminal
 such as `sum`, `count`, `any`, or `collect`; `reduce` with a seed is `fold`:
 
@@ -359,8 +358,8 @@ Sorting is stable, as `Array.prototype.sort` is.
 ## Promises To Goroutines
 
 There is no `async` or `await`. A call that waits on the network or a file
-blocks only its own goroutine, and the scheduler runs the others meanwhile,
-so no function needs a different color. `spawn` starts work and answers a
+blocks only its goroutine, and the scheduler runs the others meanwhile,
+so no function needs a different color. `spawn` starts work and returns a
 handle whose `join()` is the `await`. `cohort { }` is `Promise.all` with
 structure: it joins every goroutine spawned inside it on every exit, and the
 first failure cancels the rest. Outside `main`, a `spawn` sits inside one

@@ -8,7 +8,7 @@ holding up the rest.
 ## Routes
 
 `http::router` matches the method and path, and `{name}` in a pattern
-captures part of the path. A handler answers
+captures part of the path. A handler returns
 `Result<http::Response, http::Error>`, so `?` works inside it:
 
 ```gossamer
@@ -33,14 +33,14 @@ fn main() -> Result<(), errors::Error> {
 }
 ```
 
-`r.header_value(name)` reads a header whatever its case and answers `""`
+`r.header_value(name)` reads a header whatever its case and returns `""`
 when it is absent. `r.query_pairs` holds the decoded query string, and
 `r.body` the request body as text.
 
 ## Server settings
 
 `http::serve` keeps every default. Build an `http::Server` to set timeouts
-and body limits, to bind port 0 and read back the address, or to answer a
+and body limits, to bind port 0 and read back the address, or to respond to a
 handler's panic yourself:
 
 ```gossamer
@@ -90,7 +90,7 @@ fn main() -> Result<(), errors::Error> {
 ```
 
 HTTP/2 is negotiated automatically over TLS. One `http::Server` can take
-both `listen(addr)` and `listen_tls(addr, config)` and answer both from a
+both `listen(addr)` and `listen_tls(addr, config)` and serve both from a
 single `serve(handler)`.
 
 ## WebSockets
@@ -135,8 +135,8 @@ fn main() -> Result<(), errors::Error> {
 ## HTML templates
 
 `html::template` uses Go's template syntax and escapes each value for where
-it lands: text, an attribute, a URL, or a script. A field the data does not
-hold is an error, not an empty string:
+it lands: text, an attribute, a URL, or a script. A field missing from the data
+is an error, not an empty string:
 
 <!-- output: <h1>Tom &amp; Jerry</h1><a href="/users/tom%20and%20jerry">profile</a> -->
 ```gossamer

@@ -11,7 +11,7 @@ Three packages, each depending on the one before it:
 The Rust engine depends on `gos-windowing` directly, so window and input
 calls never cross into Gossamer and back. gui-gos talks to the engine through
 one binding call per operation, passing JSON: a view's `Widget` tree, each
-`UiMsg` the update receives, and every query a `Session` answers.
+`UiMsg` the update receives, and every query a `Session` supports.
 
 ## Sessions and the update/view shell
 
@@ -47,9 +47,9 @@ focus. A window's ask-close policy produces `UiMsg::CloseRequested`, leaving it
 open for an asynchronous document decision. Applications complete accepted
 closes with `close_window`; quit review is separate.
 
-File dialogs open in a modal window of their own, parented to their owner and
-sized for browsing (900 by 620 units, at least 560 by 420), so they are not
-limited by the owner's size; the toolkit remembers where the user left them.
+File dialogs open in a separate modal window, parented to their owner and
+sized for browsing (900 by 620 units, at least 560 by 420), so a small owner
+window does not cramp them. The toolkit remembers where the user left them.
 
 ## Workers
 
@@ -74,10 +74,10 @@ are reported as `Launch::Failed`.
 
 The toolkit records retained scenes and renders damaged regions through the
 software reference or the SDL GPU compositor. See [rendering](rendering.md).
-Embedded font assets supply outlines, and installed faces supply characters
-they lack: each grapheme cluster takes one face that covers all of it, chosen
-from a cached catalog of installed faces by style, locale region and family;
-clusters shown as emoji prefer color faces. The text engine handles grapheme
+Embedded font assets supply outlines, and installed faces fill in characters
+they lack. Each grapheme cluster is drawn with one face that covers all of
+it, picked from a cached catalog of installed faces by style, locale region
+and family; emoji prefer color faces. The text engine handles grapheme
 boundaries, shaping (GSUB/GPOS with Arabic joining forms and Indic syllable
 reordering), bidi layout and paragraph geometry reuse. The paragraph cache has
 an 8 MiB accounting budget. Full layouts have a 16 MiB cache; native document

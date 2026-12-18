@@ -185,8 +185,8 @@ println(temps)
 
 ## Copies, not shared lists
 
-Assigning a collection gives the new name its own value. Changing one leaves
-the other alone:
+Assigning a collection copies it. Changing one copy leaves the other
+alone:
 
 <!-- output: #[1, 2] #[1, 2, 3] -->
 ```gossamer

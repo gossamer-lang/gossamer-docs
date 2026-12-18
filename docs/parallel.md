@@ -12,7 +12,7 @@ let folded = xs.par_reduce(0.0, |a, b| a + b)
 ```
 
 There is no new syntax, no channel, no handle, and nothing to join. An
-adapter answers exactly what its sequential twin answers, in the same order.
+adapter returns exactly what its sequential twin returns, in the same order.
 
 | Sequential | Parallel | Answers |
 |---|---|---|
@@ -48,8 +48,8 @@ The answer does not depend on the worker count, and when several chunks
 panic, the lowest-indexed one's panic is raised.
 
 The receiver is a `Vec<T>`, a fixed array `[T; N]`, a slice `[T]`, or an
-integer range. A range answers a `Vec` from `par_map`, where its sequential
-`map` answers a lazy iterator. The lazy `iter()` surface keeps its sequential
+integer range. A range returns a `Vec` from `par_map`, where its sequential
+`map` returns a lazy iterator. The lazy `iter()` surface keeps its sequential
 semantics: `xs.iter().par_map(f)` is not a method, and `.collect()` first is
 the spelling that works. A `Map` or `Set` has no parallel twin, because the
 language promises nothing about its traversal order.
@@ -102,7 +102,7 @@ Effectful concurrency belongs in a `cohort { }` with `spawn`; GT0090 says so.
 
 ## `par_reduce` asks for associativity and nothing else
 
-`par_reduce(identity, combine)` answers `identity` for an empty input, and
+`par_reduce(identity, combine)` returns `identity` for an empty input, and
 otherwise every element combined, in index order. `combine` must be
 associative: `combine(combine(a, b), c)` and `combine(a, combine(b, c))` must
 agree. The compiler cannot check that, and does not pretend to.
@@ -127,10 +127,10 @@ A reduction cuts its input into leaves of a fixed width and combines them in
 index order. The tree's shape is a function of the input length alone, never
 of the worker count. So:
 
-- a float `par_sum` answers identical bits at one worker, four, and sixteen,
+- a float `par_sum` returns identical bits at one worker, four, and sixteen,
   and on every tier;
 - a combine that is associative but not commutative is correct;
-- a combine that is not associative answers a wrong result that is the same
+- a combine that is not associative returns a wrong result that is the same
   wrong result on every run and every machine, which can be found.
 
 A work-stealing scheduler splits wherever an idle worker steals, so the same

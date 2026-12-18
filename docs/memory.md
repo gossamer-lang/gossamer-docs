@@ -10,20 +10,20 @@ borrowing rule is the lexical rule for `&mut` described below.
 
 ## Values
 
-Every assignment and every argument gives the receiver a value of its own.
-After `let b = a`, changing `b` never changes `a`. This holds for every type
-except the shared handles described under [Drop](#drop-and-shared-handles),
-and [`Frozen`](#frozen-values) values, which all copies share read-only.
+Assignment and argument passing copy the value. After `let b = a`, changing
+`b` never changes `a`. This is true of every type except the shared handles
+described under [Drop](#drop-and-shared-handles) and
+[`Frozen`](#frozen-values) values, whose copies all read one value.
 
 Scalars (`bool`, `char`, the integers, the floats) are stored inline. So is a
 non-recursive enum: its tag sits beside its fields, with no heap node and no
 count. `String`, `Vec`, maps, sets, structs, closures, and recursive enums
 live on the heap and are reference counted.
 
-A copy that nothing writes shares storage: a `let` binding or a parameter
-that is only read adds a reference and copies nothing. A writable copy, such
-as `let mut b = a` or a `mut` parameter, gets storage of its own, nested
-collections included. When the compiler proves that the original is not used
+A copy that is only read uses the same storage: a `let` binding or a
+parameter that is only read adds a reference and copies nothing. A writable
+copy, such as `let mut b = a` or a `mut` parameter, gets separate storage,
+nested collections included. When the compiler proves that the original is not used
 again, the writable copy takes over its storage instead (see
 [Uniqueness](#uniqueness)).
 
@@ -33,9 +33,9 @@ one count per counted field, never the fields' contents.
 
 ## Frozen values
 
-`Frozen<T>` holds one value that many places read and nothing writes. Copying
-it costs one count, however big the value. Use it for configuration every
-request holds or a table goroutines read. Read fields and call `&self` methods
+`Frozen<T>` is one value that many places read and nothing writes. Copying
+it is cheap however big the value is: it only adds to a count. Use it for
+configuration every request reads, or a table many goroutines read. Read fields and call `&self` methods
 directly; `.get()` copies the value out. Writing through it is `GT0159`. See
 [Frozen values](language/frozen_values.md).
 
@@ -88,15 +88,15 @@ goroutine.
 - **Weak references.** `x.downgrade()` returns a `Weak<T>` that does not keep
   its referent alive. `w.upgrade()` returns `Some` while the referent exists
   and `None` after. The referent stays alive until the function that took the
-  weak returns, so `upgrade()` answers the same on every tier.
+  weak returns, so `upgrade()` returns the same on every tier.
 
 ## Drop and shared handles
 
-A struct that implements `Drop` is a shared handle. `let b = a` shares one
-value instead of copying it, a write through either name shows through both,
-and `drop` runs once, when the last reference goes. Copying one costs one
-count. Use `Drop` for cleanup; to share a value that doesn't change, use
-[`Frozen`](#frozen-values). A binding holding a handle
+A struct that implements `Drop` is a shared handle. After `let b = a`, both
+names refer to the same value: a change through one shows through the other,
+and `drop` runs once, when the last reference is gone. Copying a handle only
+adds to a count. Use `Drop` for cleanup; for a value many places read and
+nothing changes, use [`Frozen`](#frozen-values). A binding holding a handle
 lives to the end of its block. `let _guard = lock()` keeps the handle for the
 block, and `let _ = lock()` releases it at once. Cloning a handle is
 `GT0146`.
@@ -153,10 +153,10 @@ for _ in 0..1000 {
 - Arenas nest, and the regions of finished arenas are reused.
 
 Nothing allocated in the block may be used after it ends. The block is a
-statement and produces no value. The compiler rejects, with `GM0003`, a value
-from the block that is assigned to an outer binding, pushed into an outer
-container, sent on a channel, returned, broken out of a loop, or captured by a
-closure or goroutine that outlives the block. The check can reject a correct
+statement and produces no value. The compiler rejects (`GM0003`) any value
+from the block that would escape it: one assigned to an outer binding, pushed
+into an outer container, sent on a channel, returned, passed out with
+`break`, or captured by a closure or goroutine that outlives the block. The check can reject a correct
 program, but it never accepts an escaping one.
 
 Use an arena for work that builds data, reads it, and throws it all away. Let

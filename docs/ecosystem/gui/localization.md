@@ -46,10 +46,11 @@ dates: decimal and group separators, day/month/year order and separator, and
 | `format_date(2026, 3, 7)` | 03/07/2026 | 07.03.2026 | 07/03/2026 | 2026/03/07 |
 | `format_time(14, 5)` | 2:05 PM | 14:05 | 14:05 | 14:05 |
 
-`parse_number(text)` reads what people type: the locale's decimal separator
-makes group separators and spaces ignorable; without it a group separator
-counts only between groups of three digits (`1,234`), and any other `.` or
-`,` is the decimal point (`1,5` is 1.5 in English). Spin boxes show and read
+`parse_number(text)` reads numbers as people type them. If the text has the
+locale's decimal separator, group separators and spaces are ignored.
+Otherwise a group separator counts only between groups of three digits
+(`1,234`), and any other `.` or `,` is the decimal point (`1,5` is 1.5 in
+English). Spin boxes show and read
 numbers this way, the file browser writes sizes with it, and calendars name
 the month (`month_name`). Locales outside the table write English numbers and
 ISO dates.

@@ -22,7 +22,7 @@ concurrency, and which Rust features are intentionally absent.
 | Tuple destructuring | `let (a, b) = pair;` | `let a, b = pair` |
 | Read-only parameters | `fn total(xs: &[i64])`, `total(&v)` | `fn total(xs: [i64])`, `total(v)` - nothing is copied for a read |
 | Mutable borrows | `fn grow(xs: &mut Vec<i64>)`, `grow(&mut v)` | The same |
-| Clones | `let b = a.clone();` | `let b = a` - assignment gives a value of its own |
+| Clones | `let b = a.clone();` | `let b = a` - assignment copies |
 | Shared mutable state | `Rc<RefCell<T>>` | A plain value; `sync::MutexCell<T>` between goroutines |
 | Shared read-only state | `Arc<Config>` | `Frozen<Config>`: `Frozen::new(config)` |
 | Closures | `move |x| x + n` | <code>&#124;x&#124; x + n</code> - captures need no `move` |
@@ -31,7 +31,7 @@ concurrency, and which Rust features are intentionally absent.
 | Indexing | `xs[i as usize]` | `xs[i]` with any integer type |
 | Trait objects | `Vec<Box<dyn Shape>>` | `Vec<Shape>` of an enum, or a generic `T: Shape`; `dyn` is GP0061 |
 | Recursive types | `enum List { Cons(i64, Box<List>), Nil }` | `enum List { Cons(i64, List), Nil }` |
-| Async | `async fn`, `.await` | Declined (GP0061): a blocking call parks only its goroutine |
+| Async | `async fn`, `.await` | Not supported (GP0061): a blocking call pauses only its goroutine |
 | Scoped threads | `std::thread::scope(|s| ..)` | `cohort { }` with <code>spawn(&#124;&#124; ..)</code> |
 | Wrapping arithmetic | `x.wrapping_add(y)` | `x +% y`; `gos check --fix` rewrites it |
 | Checked arithmetic | `x.checked_add(y)`, `x.saturating_sub(y)` | The same |
@@ -50,12 +50,11 @@ implicit `fn main()`.
 
 ## Syntax At A Glance
 
-Rust and Gossamer use similar delimiters, but not the same separators.
-Gossamer accepts semicolons only between statements on the same line; trailing
-semicolons are rejected. Commas are required inside a delimited list
-written on one line; newlines are the canonical separators once the list is
-multiline. Multiline commas remain accepted for migration, but `gos fmt`
-removes them.
+Rust and Gossamer use the same brackets but different separators. A
+semicolon only separates two statements on one line; a trailing semicolon is
+an error. A list on one line needs commas. A list spread over several lines
+puts one item per line, without commas; commas there still parse, to ease
+migration, but `gos fmt` removes them.
 
 ```rust
 struct User {
@@ -92,9 +91,9 @@ enum Lookup {
 let user = User { name: "Ada", active: true } // one line needs commas
 ```
 
-Named structs always use keyed braces. Tuple structs and tuple enum variants
-use parentheses; named enum payloads use keyed braces. Collections and product
-types have distinct access forms:
+Named structs use braces with field names. Tuple structs and tuple enum
+variants use parentheses, and enum variants with named fields use braces.
+Collections, structs and tuples are read in different ways:
 
 ```rust
 let first = &users[0];
@@ -121,8 +120,8 @@ let found = Lookup::Found {
 ## Collection Literals
 
 Use `#[a, b]` for `Vec<T>`, `[a, b]` or `[value; N]` for fixed arrays,
-`{key: value}` and `{}` for `Map<K, V>`, and `#{a, b}` for `Set<T>`. An
-expected `BTreeSet<T>` type shapes the same set literal into an ordered set.
+`{key: value}` and `{}` for `Map<K, V>`, and `#{a, b}` for `Set<T>`. Where the
+expected type is `BTreeSet<T>`, the same literal builds an ordered set.
 Queues, stacks, deques, and heaps are built through their type with `new()` or
 `from(#[...])`. A Rust `vec![...]` is Gossamer's `#[a, b]`, and a Rust
 `[a, b]` array keeps its spelling. Rust's `HashMap`, `HashSet`, `VecDeque`, and `BinaryHeap`
@@ -147,9 +146,9 @@ let pair = (1, "two")
 
 Rust's `format!` family has no `!` here: `format`, `println`, `print`,
 `eprintln`, and `panic` are ordinary calls with the same `{}` and `{:spec}`
-placeholders. An `f"..."` string interpolates any expression, each with an
-optional spec, so Rust's inline captures port directly and the positional
-arguments move inline:
+placeholders. An `f"..."` string can interpolate any expression, with an
+optional format spec. Rust's inline captures work unchanged, and positional
+arguments move into the string:
 
 ```rust
 let line = format!("{name} is {age} years old");
@@ -162,18 +161,17 @@ let line = f"{name} is {age} years old"
 println(f"{user.name:>8} {ratio:.2} {tags:?}")
 ```
 
-A placeholder holds any expression, `f"{xs.len()} items"` and
-`f"{a + b:>8}"` included; the first `:` outside the expression's brackets
-starts the spec, and a `::` path is not one. `{{` and `}}` write braces, `f"""..."""`
+A placeholder can contain any expression, such as `f"{xs.len()} items"`
+or `f"{a + b:>8}"`. The format spec starts at the first `:` outside the
+expression's brackets; the `::` in a path does not count. `{{` and `}}` write braces, `f"""..."""`
 interpolates a multiline string, and `{:+}` / `{:e}` format a sign and an
 exponent as in Rust.
 
 ## Values Instead Of Ownership
 
-There is no move, no borrow checker, and no lifetime. Every value behaves
-like an owned Rust value that clones itself for free: assignment and
-argument passing give a value of its own, and nothing is duplicated until
-one side writes.
+There is no move, no borrow checker, and no lifetime. Assignment and
+argument passing copy a value, and the copy is free: nothing is duplicated
+until one side changes it.
 
 <!-- output: #[1, 2]\n#[1, 2, 3] -->
 ```gos
@@ -184,12 +182,13 @@ println(f"{a}")
 println(f"{b}")
 ```
 
-So `a` stays usable after `let b = a`, and `clone()` is only for a second
-value of one you go on writing. Parameters are by value, and a callee
-cannot change what its caller holds: `&[T]` and `&T` parameters become plain
-`[T]` and `T`, and `&x` at a call site is dropped (`gos check --fix` drops
-it, GP0055). `&mut T` is the one reference. It writes back to the caller,
-and the call site spells it, as in Rust:
+`a` is still usable after `let b = a`, and changing `b` leaves `a` alone,
+so code rarely needs `clone()`. Parameters are passed by value too, and a
+function cannot change its caller's variables. Write `&[T]` and `&T`
+parameters as plain `[T]` and `T`, and drop the `&` in `f(&x)` (GP0055;
+`gos check --fix` removes it). The only reference is `&mut T`. It lets a
+function change the caller's value, and the call site writes `&mut`, as in
+Rust:
 
 ```gos
 fn add_default(tags: &mut Vec<String>) {
@@ -203,11 +202,12 @@ fn main() {
 }
 ```
 
-While a call holds `&mut` to an element, `f(&mut grid[i], ..)`, nothing
-else may use `grid` in the same call (GT0153). A `Frozen<T>` shares one
-read-only value by count, the part `Arc<T>` plays for configuration; a
-struct with `impl Drop` is a shared handle whose `drop` runs once, when the
-last reference goes.
+When a call passes `&mut` to an element, as in `f(&mut grid[i], ..)`, no
+other argument of that call may use `grid` (GT0153). Use `Frozen<T>` where
+Rust uses `Arc<T>` for read-only data such as configuration: every copy
+points at the same value. A struct with `impl Drop` behaves like a handle:
+copies refer to the same value, and `drop` runs once, when the last copy is
+gone.
 
 ## Traits
 
@@ -238,10 +238,10 @@ A trait-qualified call names the implementation explicitly, as in Rust:
 so `impl Mul<f64> for Vec2` sits beside `impl Mul for Vec2`, each with an
 optional `type Output`.
 
-Rust keeps every method in an `impl` block. A Gossamer type may also hold
-methods in its own body, as Swift and C# do: write the primary API there and
-keep `impl` blocks for traits and other extensions. Both spell the same
-program:
+Rust puts every method in an `impl` block. A Gossamer type can also
+declare methods inside its body, as Swift and C# do: put the main API there
+and keep `impl` blocks for traits and extensions. Both forms compile to the
+same program:
 
 ```gos
 trait Area {
@@ -270,9 +270,8 @@ declares C functions and `unsafe { }` calls them. See
 
 ## Derives And Value Operations
 
-The supported user derives are intentionally small. Use derives for
-compiler-provided formatting, defaults, and ordering or equality when
-the type needs those generated implementations.
+Gossamer has six derives: `Debug`, `Default`, `PartialEq`, `Eq`,
+`PartialOrd` and `Ord`.
 
 ```gos
 #[derive(Debug, PartialEq, Eq)]
@@ -288,19 +287,19 @@ Ordering works as in Rust: a struct or enum sorts, takes `<`, or keys a
 
 Do not port Rust derives mechanically. `Clone`, `Copy`, `Hash`,
 `Serialize`, and `Deserialize` are automatic rather than derived, and
-writing them reports GT0025. A field may declare its own default
-(`retries: i64 = 3`), which a struct literal that leaves the field out
-takes; a struct whose every field has one builds as `T {}` or
-`T::default()` with no derive (`#[derive(Default)]` there is the `GL0061`
-lint). `#[derive(Default)]` on another struct needs every field without a
-declared default to have a zero value (GP0062). Typed serde is `json::encode(v)` and
+writing them reports GT0025. A field can declare a default
+(`retries: i64 = 3`), used when a struct literal leaves the field out. A
+struct whose fields all have defaults builds as `T {}` or `T::default()`
+without a derive (adding `#[derive(Default)]` there triggers lint GL0061).
+On any other struct, `#[derive(Default)]` needs a zero value for every field
+without a declared default (GP0062). Typed serde is `json::encode(v)` and
 `json::decode::<T>(text)` (the target can also come from a `let`), with
 `yaml::` and `toml::` forms of both; `#[rename("key")]`, `#[skip]`,
 `#[default]`, `#[default(value)]`, `#[rename_all("camelCase")]`, and an
-enum's `#[tag("type")]` play the part of the `#[serde(..)]` attributes.
-Struct members keep declaration order (`sort: true` orders them by key),
-enums are externally tagged by default, and a `char` is a one-character
-string, as `serde_json` writes them:
+enum's `#[tag("type")]` replace the `#[serde(..)]` attributes. As in
+`serde_json`, struct fields are written in declaration order (`sort: true`
+sorts them by key), enums are externally tagged by default, and a `char`
+is a one-character string:
 
 ```rust
 #[derive(Serialize, Deserialize)]
@@ -326,11 +325,11 @@ let text = json::encode(user)?
 let back: User = json::decode(text)?
 ```
 
-Aggregate values can be used directly in vectors and ordinary structs, and
-any value but a table, closure, or handle keys a `Map` or `Set`: integers,
-floats, strings, tuples, arrays, `Vec`s, structs, and enums, compared by
-value. Unlike Rust, a float is a key: keys compare by IEEE total order, so
-`-0.0` and `0.0` are two keys and a NaN key finds itself.
+Any value except a table, closure, or handle can be a `Map` key or a `Set`
+element: integers, floats, strings, tuples, arrays, `Vec`s, structs, and
+enums, compared by value. Unlike Rust, floats can be keys. They compare by
+IEEE total order, so `-0.0` and `0.0` are different keys, and a NaN key can
+be found again.
 
 ## Async Code
 
@@ -351,12 +350,13 @@ fn fetch(url: String) -> Result<String, errors::Error> {
 }
 ```
 
-A blocking call parks only its own goroutine, so there is no async runtime
-to pick and no colored function.
+A blocking call pauses only the goroutine that makes it, so there is no
+async runtime to choose and no split between async and ordinary functions.
 
-Outside `main`, a `spawn` sits inside a `cohort { }` in its own function
-(GT0086). The block joins every child on every exit, like
-`std::thread::scope`, and answers the first failure as its `Err`:
+Outside `main`, a `spawn` must sit inside a `cohort { }` block in the same
+function (GT0086). Like `std::thread::scope`, the block waits for every
+goroutine it started, however it exits, and returns the first failure as
+its `Err`:
 
 ```gos
 use std::{errors, http}
@@ -370,14 +370,14 @@ fn fetch_both(a: String, b: String) -> Result<(), errors::Error> {
 }
 ```
 
-`join()` answers whether the goroutine finished, and the second `?` takes
-`http::get`'s own `Result` apart.
+`join()` returns a `Result` that says whether the goroutine finished, and
+the second `?` unwraps the `Result` from `http::get`.
 
 ## Collections And Pipelines
 
 Rust iterator chains port as written, without the `*` dereferences:
-`iter()` answers a lazy iterator, adapters stay lazy, and a terminal ends
-the chain. A type with `impl Iterator for T` gains the same adapters and
+`iter()` returns a lazy iterator, adapters stay lazy, and a terminal such
+as `collect()` or `sum()` ends the chain. A type with `impl Iterator for T` gains the same adapters and
 terminals, and `collect()` into `Result<Vec<T>, E>` or `Option<Vec<T>>`
 stops at the first failure, as in Rust.
 
@@ -395,10 +395,10 @@ let total = xs.iter().filter(|n| n % 2 == 0).map(|n| n * n).sum()
 let parsed: Option<Vec<i64>> = words.iter().map(|w| w.to_i64()).collect()
 ```
 
-A sequence transformation is a method chain, as in Rust. The pipe operator
-`|>` composes free functions, which have no receiver to chain from: a bare
-callable takes the value as its only argument, and a closure names the slot
-it fills.
+Transforming a sequence is a method chain, as in Rust. The pipe operator
+`|>` chains free functions, which have no receiver to call methods on. A
+function name receives the value as its only argument; a closure says which
+argument the value goes in.
 
 <!-- fragment -->
 ```gos
@@ -424,7 +424,7 @@ GT0087, and `gos check --fix` rewrites it to the operator.
 | `a.wrapping_mul(b)` | `a *% b` |
 | `a = a.wrapping_mul(b)` | `a *%= b` (also `+%=`, `-%=`) |
 | `Wrapping<u32>` | a plain `u32` combined with `+%`, `-%`, `*%` |
-| `checked_*`, `overflowing_*`, `saturating_*` | Same names and answers. |
+| `checked_*`, `overflowing_*`, `saturating_*` | Same names and results. |
 
 ```rust
 fn fnv1a(data: &[u8]) -> u32 {
@@ -453,7 +453,7 @@ every profile, so `gos run` and a release binary produce the same hash.
 They bind like the operators they wrap: `a *% b +% c` is `(a *% b) +% c`.
 Unary `-`, `!`, and `<<` already wrap at the declared width without a
 separate spelling. A signed `MIN / -1` panics, as it does in Rust;
-`x.checked_div(y)` answers `None` there.
+`x.checked_div(y)` returns `None` instead.
 
 ## Visibility
 
@@ -489,10 +489,9 @@ impl Amount {
 pub(package) fn round_trip(a: Amount) -> i64 { a.normalize() }
 ```
 
-A `pub` type may keep private methods and private fields, so a struct with any
-private field can only be built by the module that declares it. Importing does
-not widen anything: a `use` is a spelling convenience, and visibility is
-decided by where the name is used.
+A `pub` type can have private methods and private fields, and a struct with
+a private field can only be built by the module that declares it. A `use`
+only shortens a name; it does not change who can see it.
 
 Coming from Rust this is nearly the same model. `pub(package)` is
 Gossamer's `pub(crate)`, and it is the only restricted form: `pub(crate)`,
@@ -511,7 +510,7 @@ Gossamer's `pub(crate)`, and it is the only restricted form: `pub(crate)`,
 | `std::process::Command::new(p).arg(a)` | `Command::new(p).arg(a)`, or `process::run(p, args)` |
 | `std::process::exit(code)` | `process::exit(code)` |
 | `Path::join` | `path::join(base, part)` |
-| `Arc<T>` of read-only shared state (`State<Arc<AppState>>`) | `Frozen<T>`: `Frozen::new(state)`. Copies cost one count and can't write. |
+| `Arc<T>` of read-only shared state (`State<Arc<AppState>>`) | `Frozen<T>`: `Frozen::new(state)`. Copies are cheap and read-only. |
 | `Arc<Mutex<T>>` holding state | `sync::MutexCell<T>`; <code>update(&#124;mut v&#124; { ..; v })</code> changes it under the lock, and a panic inside leaves the old value instead of poisoning |
 | `std::sync::Mutex` | `sync::Mutex`; `let guard = m.lock()` unlocks at the end of its block |
 | `std::time::Duration::from_millis` | `time::Duration::from_millis` |

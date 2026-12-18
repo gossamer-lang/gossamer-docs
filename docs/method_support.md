@@ -56,15 +56,13 @@ dispatch-table additions.
 `Vec<T>` is the only owned growable sequence. `[T; N]`, `&[T]`, and `&mut [T]`
 share only the non-resizing methods listed below. Mutable arrays and slices may
 reorder or replace existing elements, but cannot change their length or
-capacity. An ordered collection - `Vec`, fixed arrays, slices, `Map`,
-`BTreeMap` - traverses the values it holds, so `map` / `filter` / `fold`
-answer eagerly on it; `iter()` is how a caller asks for the lazy walk that
-never holds the whole sequence, and `collect()` ends one. A `Set` has no
-element order, so every traversal on one is written on the iterator
-`s.iter()` answers. `collect` belongs
-to the iterator, so it is not written on a collection that already holds its
-values; `to_vec` is the conversion a borrowed or fixed-length sequence
-carries, so a `Vec` has neither.
+capacity. On an ordered collection (`Vec`, fixed arrays, slices, `Map`, `BTreeMap`),
+`map`, `filter` and `fold` run eagerly, because the values are already in
+memory. Call `iter()` for a lazy walk that never builds the whole sequence,
+and end it with `collect()`. A `Set` has no element order, so walk it through
+`s.iter()`. A collection already has its values, so it has no `collect`; a
+borrowed or fixed-length sequence becomes a `Vec` with `to_vec`, which a
+`Vec` does not need.
 The literal spelling of each container is in
 [Collections](learn/collections.md).
 
@@ -91,7 +89,7 @@ The literal spelling of each container is in
 | `v.iter()` | `Iterator<T>` | Lazy walk; adapters on it run only as a terminal pulls. |
 | `v.filter(pred)` | `Vec<T>` | Elements where `pred` holds. |
 | `v.map(f)` | `Vec<U>` | Transform every element. |
-| `v.sum()` | `T` | Sum in the element's own type; `0` for empty. |
+| `v.sum()` | `T` | Sum in the element type; `0` for empty. |
 | `v.min()` / `v.max()` | `Option<T>` | `None` for empty. |
 | `v.count()` | `i64` | Element count. |
 | `v.any(pred)` / `v.all(pred)` | `bool` | Short-circuiting. |
@@ -99,7 +97,7 @@ The literal spelling of each container is in
 | `v.fold(init, f)` | `U` | Left fold: `f(acc, x)` per element. |
 | `v.par_map(f)` / `v.par_filter(pred)` | `Vec<U>` / `Vec<T>` | Parallel twins of `map` / `filter`, elements in input order; the callback is a closure literal or a named pure function. See [Parallel collection adapters](parallel.md). |
 | `v.par_reduce(identity, combine)` | `T` | `identity` for an empty input, else every element combined in index order; `combine` must be associative, not commutative. |
-| `v.par_sum()` / `v.par_min()` / `v.par_max()` | `T` / `Option<T>` / `Option<T>` | Parallel twins of `sum` / `min` / `max`; a float sum answers the same bits at any worker count. |
+| `v.par_sum()` / `v.par_min()` / `v.par_max()` | `T` / `Option<T>` / `Option<T>` | Parallel twins of `sum` / `min` / `max`; a float sum returns the same bits at any worker count. |
 | `v.par_chunks_mut(size, f)` | `()` | Calls `f(index, chunk)` with each disjoint `size`-element chunk as a `&mut [T]` window, on every core; `f` may write its chunk and nothing else. Also on arrays, `&mut [T]`, and windows. |
 | `v.max_by_key(f)` / `v.min_by_key(f)` | `Option<T>` | Extremum by derived key. |
 | `v.take(n)` | `Vec<T>` | First `n` elements (fewer if short). |
@@ -138,8 +136,8 @@ and store it back.
 
 ## BTreeMap
 
-`BTreeMap` and `Map` are distinct types over one representation: a
-constructor answers its own, and neither converts to the other. BTreeMap
+`BTreeMap` and `Map` are distinct types with one representation: each
+constructor builds its own type, and neither converts to the other. BTreeMap
 iterates in key order.
 
 | Method | Returns | Notes |
@@ -158,8 +156,8 @@ iterates in key order.
 
 ## Set
 
-`Set<T>` is unordered: it answers membership, cardinality, and set algebra,
-and holds no promise about the order a walk sees its elements in. Sequence
+`Set<T>` is unordered: it supports membership tests, size, and set algebra,
+and makes no promise about the order a walk sees its elements in. Sequence
 operations are the iterator's, so they are written `s.iter().take(3)`,
 `s.iter().count(|v| v > 1)`, `s.iter().map(f).collect()`; `s.take(3)` reports
 GT0002 and names that spelling. Sort the materialised sequence, or use
@@ -190,10 +188,10 @@ both kinds, so rendered output is stable whatever order the elements went in.
 ## Deque
 
 `Deque<T>` is a double-ended ring buffer; both ends are constant-time. It
-holds its elements in the same element store a `Vec<T>` uses, so the element
-is any type a `Vec` holds - a scalar, a `String`, a tuple, a struct, an enum,
-a fixed array, a nested container, an `Option` - and the pop / peek methods
-answer `Option<T>` in that element type. Like Rust's `VecDeque`, `Deque` uses
+stores elements the way a `Vec<T>` does, so it takes any element a `Vec`
+takes: a scalar, a `String`, a tuple, a struct, an enum, a fixed array, a
+nested container, or an `Option`. The pop and peek methods return
+`Option<T>`. Like Rust's `VecDeque`, `Deque` uses
 explicit front/back method names.
 
 | Method | Returns | Notes |
@@ -240,7 +238,7 @@ the top without removing it. Build one with `Stack::new()` or `Stack::from([a, b
 
 ## MaxHeap And MinHeap
 
-`MaxHeap<T>` and `MinHeap<T>` order their elements by the element's own
+`MaxHeap<T>` and `MinHeap<T>` order their elements by the element type's
 comparison: `push` inserts, `pop` removes the greatest (or least) element, and
 `peek` observes it. The element is any type the language orders - scalars and
 `String` by value, tuples and structs field by field, sequences
@@ -252,17 +250,17 @@ comparison the heap orders by.
 ## char
 
 Written in Gossamer and compiled like any other method, so every tier runs
-the same body. A program's own `impl char { .. }` defining one of these names
+the same body. A program's `impl char { .. }` defining one of these names
 keeps its definition.
 
 | Method | Returns | Notes |
 |---|---|---|
 | `is_alphabetic` / `is_numeric` / `is_alphanumeric` | `bool` | Unicode general categories (`L`, `N`). |
 | `is_whitespace` / `is_uppercase` / `is_lowercase` / `is_control` | `bool` | Unicode classes. |
-| `is_ascii` and `is_ascii_{digit, alphabetic, alphanumeric, uppercase, lowercase, hexdigit, whitespace, punctuation, graphic, control}` | `bool` | ASCII tests; `u8` answers the same set. |
+| `is_ascii` and `is_ascii_{digit, alphabetic, alphanumeric, uppercase, lowercase, hexdigit, whitespace, punctuation, graphic, control}` | `bool` | ASCII tests; `u8` returns the same set. |
 | `to_digit(radix)` / `is_digit(radix)` | `Option<i64>` / `bool` | Radix 2 to 36. |
 | `to_uppercase()` / `to_lowercase()` | `String` | Full mapping: `'ß'.to_uppercase()` is `"SS"`. |
-| `to_ascii_uppercase()` / `to_ascii_lowercase()` | `char` | ASCII letters only; `u8` answers a `u8`. |
+| `to_ascii_uppercase()` / `to_ascii_lowercase()` | `char` | ASCII letters only; `u8` returns a `u8`. |
 | `eq_ignore_ascii_case(other)` | `bool` | |
 | `len_utf8()` / `len_utf16()` | `i64` | Encoded length in bytes / code units. |
 | `char::from_digit(d, radix)` | `Option<char>` | Lowercase letters above 9. |
@@ -270,7 +268,7 @@ keeps its definition.
 
 ## Integers
 
-Every integer type (`i8` .. `i64`, `isize`, `u8` .. `u64`, `usize`) answers
+Every integer type (`i8` .. `i64`, `isize`, `u8` .. `u64`, `usize`) returns
 these, written in Gossamer. Plain `+ - *` report an overflow; these are the
 spellings that decide what happens instead.
 
@@ -287,12 +285,12 @@ spellings that decide what happens instead.
 | `isqrt()` | `T` | Floor of the square root. |
 | `count_ones()` / `count_zeros()` / `leading_zeros()` / `trailing_zeros()` | `i64` | Over the type's width. |
 
-An integer's `pow` answers an integer since 0.65.0; `gos fix` rewrites a call
+An integer's `pow` returns an integer since 0.65.0; `gos fix` rewrites a call
 that relied on the earlier `f64` answer to `(n as f64).pow(e)`.
 
 ## Ranges
 
-A range held in a binding is iteration state. A range written in place answers
+A range held in a binding is iteration state. A range written in place has
 `contains`: `(lo..hi).contains(x)`, `(lo..=hi).contains(x)`, and `(lo..).contains(x)`
 compare `x` against the bounds, each evaluated once.
 
@@ -304,17 +302,17 @@ surface. Adapters stay lazy: `map`, `filter`, `filter_map`, `flat_map`,
 `zip`. Terminals end the chain: `collect`, `count`, `sum`, `product`, `min`,
 `max`, `min_by_key`, `max_by_key`, `fold`, `reduce`, `any`, `all`, `find`,
 `find_map`, `position`, `for_each`, `last`, `nth`, `join`. `next()` advances an
-iterator in place. On a program's own iterator the adapters are Gossamer
+iterator in place. On a program's iterator the adapters are Gossamer
 methods written for its type, so a method of the same name the type declares
 takes precedence.
 
-`collect()` answers `Vec<T>`, or `Result<Vec<T>, E>` / `Option<Vec<T>>` when a
+`collect()` returns `Vec<T>`, or `Result<Vec<T>, E>` / `Option<Vec<T>>` when a
 turbofish, the `let` type, or the function's return type names one; pulling
 stops at the first `Err` or `None`.
 
 ## `to_string` and the Display rendering
 
-`x.to_string()` answers the text `{}` renders for the same value, through the
+`x.to_string()` returns the text `{}` renders for the same value, through the
 same formatter: a scalar, a tuple, a struct, an enum, a `Vec`, a `Map`, a
 `Set`, an `Option`, a `Result`, and every nesting of them. A `String` is
 already its own text, so it carries `clone` rather than `to_string`.
@@ -328,12 +326,12 @@ element `{}` renders can be joined.
 
 ## Container element types
 
-`Deque`, `Queue`, and `Stack` store and hand back, so they hold whatever a
-`Vec<T>` holds, and an element is owned, released, and rendered exactly as the
-same element in a `Vec` is. A `MaxHeap` and a `MinHeap` also *order* their
-elements, so their element must be one the language orders; an unordered one
-(a `Map`, a `Set`) is reported as GT0068 - hold it in a `Deque` / `Queue` /
-`Stack`, or key the heap by something ordered and look the value up.
+`Deque`, `Queue`, and `Stack` only store and return elements, so they take
+any element a `Vec<T>` takes, and treat it exactly as a `Vec` does. A
+`MaxHeap` and a `MinHeap` also *order* their elements, so the element type
+must have an order. An unordered one (a `Map`, a `Set`) is reported as
+GT0068: put it in a `Deque`, `Queue` or `Stack` instead, or key the heap by
+something ordered and look the value up.
 
 ## Tuple
 
@@ -407,7 +405,7 @@ together, of any type `T`:
 |---|---|---|
 | `s.get()` | `T` | A copy of the value, read under the lock. |
 | `s.set(v)` | `()` | Replaces the value under the lock. |
-| `s.update(f)` | `T` | `f: Fn(T) -> T` runs on a copy under the lock; what it answers is stored and answered. A panic in `f` stores nothing and frees the lock, so the value stays the one the update began with. |
+| `s.update(f)` | `T` | `f: Fn(T) -> T` runs on a copy under the lock; what it returns is stored and returned. A panic in `f` stores nothing and frees the lock, so the value stays the one the update began with. |
 | `s.with(f)` | `R` | `f: Fn(T) -> R` reads the value under the lock; the value is unchanged. |
 
 `sync::Mutex::new()`, a lock around code rather than a value; state that
@@ -416,7 +414,7 @@ goroutines change together belongs in a [`MutexCell`](stdlib/mutex_cell.md):
 | Method | Returns | Notes |
 |---|---|---|
 | `let guard = m.lock()` | guard | Blocks until acquired; the block that binds `guard` releases it at every exit, panics included. A lock released while a panic unwinds is poisoned, and later `lock()` calls panic. |
-| `guard.unlock()` | `()` | Releases the guard's hold sooner; nothing once it is given up. |
+| `guard.unlock()` | `()` | Releases the lock early; does nothing if it is already released. |
 | `m.lock()` | `()` | As a statement: holds the lock until `m.unlock()`. |
 | `m.unlock()` | `()` | Panics in a goroutine that does not hold the lock. |
 
@@ -427,7 +425,7 @@ goroutines change together belongs in a [`MutexCell`](stdlib/mutex_cell.md):
 | `l.read()` | `i64` | Under a read lock. |
 | `l.write(v)` | `()` | Under a write lock. |
 | `l.with_read(f)` | `i64` | `f: Fn(i64) -> i64` runs under a read lock. |
-| `l.with_write(f)` | `i64` | Stores and answers what `f` answers. |
+| `l.with_write(f)` | `i64` | Stores and returns what `f` returns. |
 
 `sync::Once::new()`:
 
@@ -458,7 +456,7 @@ goroutines change together belongs in a [`MutexCell`](stdlib/mutex_cell.md):
 | `a.load()` | `T` | Sequentially consistent. |
 | `a.store(v)` | `()` | Sequentially consistent. |
 | `a.compare_exchange(current, new)` | `bool` | `true` when it stored `new`. |
-| `a.fetch_add(n)` / `a.fetch_sub(n)` | `T` | Integer atomics; wraps at `T`'s width and answers the previous value. |
+| `a.fetch_add(n)` / `a.fetch_sub(n)` | `T` | Integer atomics; wraps at `T`'s width and returns the previous value. |
 
 `I64Vec::new(len)` - heap-allocated atomic-i64 buffer for
 goroutine fan-out:

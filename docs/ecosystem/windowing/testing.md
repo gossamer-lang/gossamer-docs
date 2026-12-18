@@ -71,7 +71,8 @@ that `gos` carries, unpacked into its cache:
 
 `tests/measure/measure.sh` measures one idle window for 60 seconds and event
 throughput on each tier, beside the same programs written in C over the same
-SDL build. With `--gate` it fails above the budgets CI holds it to: the idle
-software window at most 32 MiB, 2 threads and one wakeup a second, the GL
-window within 25% (plus 8 MiB) of C's memory, and native and JIT events at
-most 4 and 20 times C's cost.
+SDL build. With `--gate` it fails when a result is over the budget CI enforces. The
+idle software window may use at most 32 MiB, 2 threads and one wakeup a
+second; the GL window at most 25% (plus 8 MiB) more memory than C; and
+handling events may cost at most 4 times C's cost natively and 20 times
+under the JIT.

@@ -97,11 +97,11 @@ rebuilt when its sources change. Later runs start in a few milliseconds, and
 the library loads only when the program first calls one of its items.
 
 `gos build` rebuilds the bindings and relinks the program when anything Cargo
-built them from changes: the Rust compiler, `RUSTFLAGS`, the Cargo
-configuration the bindings directory sees (a `.cargo/config.toml` above it or
-in `CARGO_HOME`, or a `CARGO_BUILD_`, `CARGO_PROFILE_` or `CARGO_TARGET_`
-variable), or any local file Cargo read, such as a crate a `[patch]` points
-at.
+used to build them changes. That includes the Rust compiler, `RUSTFLAGS`, the
+Cargo configuration the bindings directory sees (a `.cargo/config.toml` above
+it or in `CARGO_HOME`, or a `CARGO_BUILD_`, `CARGO_PROFILE_` or
+`CARGO_TARGET_` variable), and any local file Cargo read, such as a crate a
+`[patch]` points at.
 
 ## Declaring the module
 
@@ -151,7 +151,7 @@ ABI knows. Anything else is a compile error in the binding crate
 A shape that nests composites (`Option<(i64, String)>`, `Vec<Bytes>`,
 `Result<Vec<Probe>, String>`, `Vec<Option<i64>>`) crosses as JSON text that a
 walk the compiler generates for its Gossamer type writes and reads, so it
-answers the same on every tier. A top-level tuple must be one listed above;
+returns the same on every tier. A top-level tuple must be one listed above;
 put a richer one in a `Vec`, `Option`, or struct.
 
 Shapes outside that set need a hand-written wrapper on the Rust side:
@@ -208,7 +208,7 @@ pub fn read_everything(path: String) -> Result<String, GosError> {
 A binding that runs a thread of its own, such as an event loop or a reader,
 hands the memory that thread freed back to the system when it is about to
 wait. `gossamer_binding::mark_thread_idle()` does that at most once per
-allocator purge window and answers how long until it should be called again,
+allocator purge window and returns how long until it should be called again,
 so the wait can be bounded by it:
 
 ```rust
@@ -216,7 +216,7 @@ let timeout = gossamer_binding::mark_thread_idle();
 let event = events.recv_timeout(timeout.unwrap_or(Duration::MAX));
 ```
 
-`None` means nothing is pending; outside a Gossamer process it always answers
+`None` means nothing is pending; outside a Gossamer process it always returns
 `None`. It needs binding ABI 3.2 (Gossamer 0.75.9 or later).
 
 ## Opaque handles
@@ -249,7 +249,7 @@ impl Counter {
 ```
 
 The type's name is the Gossamer-side module. A `Self`-returning
-associated function registers a new value and answers its `i64`
+associated function registers a new value and returns its `i64`
 handle; every method takes that handle as its first argument:
 
 <!-- fragment -->
@@ -287,7 +287,7 @@ pub fn shift(p: Point, dx: i64) -> Point {
 
 The program declares the struct it reads, with the same name and the Rust
 struct's fields in order; the value crosses field by field into it. A binding
-answering a struct the program does not declare is `GT0122`.
+returning a struct the program does not declare is `GT0122`.
 
 <!-- fragment -->
 ```gossamer
@@ -314,12 +314,13 @@ if row.name() == "Row" {
 }
 ```
 
-`kind()` answers `nil`, `bool`, `int`, `float`, `char`, `string`, `bytes`,
-`list`, `map`, or `tagged`; `name()` is the arm's runtime name (empty for
-every other kind); `len()`, `at(i)`, and `key_at(i)` read the values it holds;
-`as_i64` / `as_f64` / `as_bool` / `as_char` / `as_str` answer `Option`, and
-`as_bytes` a `Vec`. Two values are equal when their contents are, an arm
-matching on its name and every payload field.
+`kind()` returns `nil`, `bool`, `int`, `float`, `char`, `string`, `bytes`,
+`list`, `map`, or `tagged`. `name()` is the arm's runtime name, and is empty
+for every other kind. `len()`, `at(i)`, and `key_at(i)` read the values
+inside. `as_i64`, `as_f64`, `as_bool`, `as_char` and `as_str` return an
+`Option`, and `as_bytes` returns a `Vec`. Two values are equal when their
+contents are equal; two arms are equal when their names and every payload
+field match.
 
 A binding returning `DynValue` hands back exactly that value. Its shape is
 read through these accessors: matching it against an enum's patterns is
@@ -383,7 +384,7 @@ println("{}", events::apply(|x| x * k, 14))
 ```
 
 A `BindingCallback` is **call-scoped**: it is valid until the binding
-function returns. A `PersistentCallback` holds a share of the closure for as
+function returns. A `PersistentCallback` keeps the closure alive for as
 long as the binding keeps it, so a callable one call stores (a resize hook, an
 event handler) can be called by a later `cb_fn` through that call's dispatch.
 Under `gos run`, a function that calls a `cb_fn` runs on the VM, so a
@@ -467,11 +468,10 @@ two bindings depend on is one copy, with one copy of its global state.
 
 Binding calls run on the bytecode VM, the Cranelift JIT, and LLVM AOT
 (`gos build`, `gos build --release`).
-Values that are pointer-shaped on both sides - `String`, `Vec<T>`, an
-opaque handle - cross unchanged; `Bytes`, `Map<K, V>`, tuples,
-`#[derive(GosStruct)]` structs, and `DynValue` (open or with declared arms)
-are converted between the runtime's own shape and the wire shape at each
-boundary crossing, so the same program prints the same thing on every tier.
+`String`, `Vec<T>` and opaque handles have the same layout on both sides
+and cross unchanged. `Bytes`, `Map<K, V>`, tuples, `#[derive(GosStruct)]`
+structs, and `DynValue` (open or with declared arms) are converted each time
+they cross, so the same program prints the same thing on every tier.
 
 ### What stays compatible
 

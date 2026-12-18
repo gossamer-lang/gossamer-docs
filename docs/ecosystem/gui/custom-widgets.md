@@ -35,15 +35,15 @@ its views later.
 
 ## The contract
 
-- `measure(constraints, theme)` answers the natural size in pixels. Use
+- `measure(constraints, theme)` returns the natural size in pixels. Use
   `theme.px(units)` to scale interface units for the display, and stay inside
   the constraints (`c.constrain`).
-- `draw(size, theme)` answers draw operations in local pixels: rectangles,
+- `draw(size, theme)` returns draw operations in local pixels: rectangles,
   rounded rectangles and strokes, lines, circles, filled and stroked paths,
   text with a `TextStyle`, RGBA images, clipping and opacity groups. Colors
   come from the theme (`t.text`, `t.surface`, `t.accent`, `t.border`, ...),
   so the widget follows light, dark and high-contrast themes.
-- `input(event)` receives `CustomInput` in local pixels and answers the
+- `input(event)` receives `CustomInput` in local pixels and returns the
   messages to emit: `Press` (with button, click count and modifiers), `Drag`
   (moved with a button held), `Hover`, `Release`, `Leave`, `Wheel` (with
   position and modifiers), `KeyPress`, `KeyRelease`, committed `Text`, and

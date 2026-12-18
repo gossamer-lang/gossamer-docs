@@ -22,7 +22,7 @@ fn main() {
 }
 ```
 
-`term::size()` answers `(columns, rows)`. To fit text in a column, measure it
+`term::size()` returns `(columns, rows)`. To fit text in a column, measure it
 with `unicode::str_width(s)`, which counts a wide character such as `中` as
 two columns, not with `s.len()`.
 
@@ -44,9 +44,9 @@ fn main() -> Result<(), errors::Error> {
 ## Raw mode
 
 In raw mode, each key arrives as soon as it is pressed, without echo or line
-editing. `term::enter_raw()` answers a `RawMode`; `restore()` puts the
+editing. `term::enter_raw()` returns a `RawMode`; `restore()` puts the
 terminal back, and the program also restores it when it ends by any path, a
-panic included. `term::read_input(timeout_ms)` answers the bytes typed within
+panic included. `term::read_input(timeout_ms)` returns the bytes typed within
 the timeout:
 
 ```gossamer
@@ -93,7 +93,7 @@ fn main() {
 
 ## Running other programs
 
-`process::run(program, args)` runs a program without a shell and answers its
+`process::run(program, args)` runs a program without a shell and returns its
 exit status and output. `Command` sets its environment, directory, and
 pipes, and `process::look_path(name)` finds a program on the `PATH`:
 
@@ -118,7 +118,7 @@ and quote an argument for a shell with `strings::shell_quote`.
 
 ## Arguments
 
-`env::args()` answers the arguments after the program name. `std::flag`
+`env::args()` returns the arguments after the program name. `std::flag`
 parses options:
 
 ```gossamer
@@ -135,6 +135,6 @@ fn main() -> Result<(), errors::Error> {
 }
 ```
 
-Each definition answers a cell that holds the flag's value once `parse` has
-run; read it with `*`. `parse` answers the arguments that are not flags, and
+Each definition returns a cell that holds the flag's value once `parse` has
+run; read it with `*`. `parse` returns the arguments that are not flags, and
 `--help` prints every flag with its description.

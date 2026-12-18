@@ -7,7 +7,7 @@ list of functions is in the [standard library reference](stdlib.md).
 ## Files
 
 `fs::read_to_string(path)` reads text, `fs::read(path)` reads bytes, and
-`fs::write(path, bytes)` creates or replaces a file. Each answers a
+`fs::write(path, bytes)` creates or replaces a file. Each returns a
 `Result`:
 
 ```gossamer
@@ -61,7 +61,7 @@ fn main() -> Result<(), errors::Error> {
 
 ## JSON into your own types
 
-`json::decode::<T>(text)` checks the text against a type and answers it.
+`json::decode::<T>(text)` checks the text against a type and returns it.
 Declare only the fields you read, since unknown keys are ignored. A missing
 field or a value of the wrong type is an `Err` that names where it is:
 
@@ -109,7 +109,7 @@ object is an error unless you say which value stands, with
 
 ## JSON of unknown shape
 
-`json::parse(text)` answers a `json::Value` to walk. `get` and `at` answer
+`json::parse(text)` returns a `json::Value` to walk. `get` and `at` return
 `Option`s, and `json::pointer(doc, "/a/b/0")` reaches a nested value in one
 step:
 
@@ -159,7 +159,7 @@ fn main() -> Result<(), errors::Error> {
 
 ## CSV
 
-`csv::read(text)` answers the records as rows of strings, and
+`csv::read(text)` returns the records as rows of strings, and
 `csv::write(rows)` writes them back with quoting where a field needs it:
 
 <!-- output: Ada is 36\nGrace is 45 -->

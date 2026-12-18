@@ -36,11 +36,11 @@ println("hello, {who}")
 println("{} + {} = {}", 1, 2, 1 + 2)
 ```
 
-Output that ends in a newline leaves the process on the write that ends it,
-whether stdout is a terminal, a pipe, or a file, so a program that announces a
-line and then blocks is visible to whatever is reading it. `print` with no
-terminator accumulates: a prompt written that way needs
-`io::stdout().flush()` before the read. `eprint` / `eprintln` are never
+Output is written out at each newline, whether stdout is a terminal, a
+pipe, or a file. So a program that prints a line and then blocks has already
+shown that line to whatever reads its output. `print` without a newline is
+buffered: after a prompt written that way, call `io::stdout().flush()` before
+reading the answer. `eprint` / `eprintln` are never
 buffered and flush stdout first, so the two streams keep their order.
 
 ## Fixed compiler-known calls
@@ -52,7 +52,7 @@ buffered and flush stdout first, so the two streams keep their order.
 | `unimplemented` | `unimplemented("msg"?) -> !` | Mark an unsupported path and panic if reached. |
 | `unreachable` | `unreachable("msg"?) -> !` | Mark an impossible path and panic if reached. |
 | `dbg` | `dbg(expr) -> T` | Print `expr` with debug formatting, then return it. |
-| `regex::compile` | `regex::compile("pattern") -> regex::Pattern` | Compile a literal regular expression, checked while the program is parsed; `regex::new(pattern)` answers a `Result` for a pattern built at run time. The `regex` module is imported like any other: `use std::regex`. |
+| `regex::compile` | `regex::compile("pattern") -> regex::Pattern` | Compile a literal regular expression, checked while the program is parsed; `regex::new(pattern)` returns a `Result` for a pattern built at run time. The `regex` module is imported like any other: `use std::regex`. |
 | `sql::statement` | `sql::statement("query")` | Check a SQL literal at build time when a driver can validate it. |
 | `codegen` | `codegen(...)` | Run the build-time codegen hook. |
 
@@ -85,7 +85,7 @@ let speed = input.clamp(0, 120)
 let better = score_a.max(score_b)
 ```
 
-The prelude also answers `min`, `max`, and `clamp` as free functions; those
+The prelude also provides `min`, `max`, and `clamp` as free functions; those
 are second spellings of the methods, `GL0072`, which `gos lint --fix`
 rewrites.
 
@@ -129,7 +129,7 @@ struct Config { host: String, port: i64 }
 let cfg = json::decode::<Config>(text)?
 ```
 
-The prelude also answers `from_json` / `to_json` (and the TOML and YAML
+The prelude also provides `from_json` / `to_json` (and the TOML and YAML
 twins) without an import; those are second spellings of the calls above,
 `GL0073`, which `gos lint --fix` rewrites in a file that imports the module.
 `json::parse` reads JSON whose shape is not known at compile time.
@@ -139,13 +139,13 @@ twins) without an import; those are second spellings of the calls above,
 | Family | Names | Description |
 |---|---|---|
 | Primitives | `bool`, `char`, signed and unsigned integers, `isize`, `usize`, `f32`, `f64`, `String`, `str` | Scalar and text types. |
-| Wrappers | `Option`, `Result`, `Weak`, `Frozen` | Sum types, the non-owning reference into an RC allocation, and a counted, read-only share of a value ([`Frozen`](language/frozen_values.md)). |
+| Wrappers | `Option`, `Result`, `Weak`, `Frozen` | Sum types, a non-owning reference to a counted value, and a read-only value many places can read without copying ([`Frozen`](language/frozen_values.md)). |
 | Collections | `Vec`, `Map`, `Set`, `BTreeSet`, `BTreeMap`, `Deque`, `Queue`, `Stack`, `MaxHeap`, `MinHeap`, `Range`, `Iterator` | Core collection and sequence types. |
 | Concurrency | `Sender`, `Receiver`, `Mutex`, `WaitGroup`, `JoinHandle` | Channel, lock, wait, and goroutine-handle types. |
 | Lane vectors | `Simd`, `Mask` | Fixed-width vectors of `N` lanes of one scalar type, and their `bool` form; see [lane vectors](language/simd.md). |
 
 `Range` is the type of a `0..n` bound: iterator state over a bounded integer
-sequence, so it answers the same combinator surface `Iterator` does.
+sequence, so it has the same combinators `Iterator` has.
 
 ```gos
 let counted: Range = 0..5

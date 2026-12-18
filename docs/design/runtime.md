@@ -185,9 +185,9 @@ A goroutine yields the worker M at *safepoints*:
   the outermost loop of each loop nest, once per pass of that loop. A poll is a
   test of the runtime's `gos_rt_preempt_requested` byte and a branch to a cold
   call when it is set (`gossamer-mir/src/preempt.rs` chooses the headers). A
-  nest that is counted all the way down and calls none of the program's own
+  nest that is counted all the way down and calls none of the program's
   functions is not polled: it is the numeric kernel whose trip counts its
-  caller chose, and it runs to completion. A call into the program's own code
+  caller chose, and it runs to completion. A call into the program's code
   is not itself a safepoint; it makes the nest that contains it polled,
 - loop back-edges **on the bytecode VM**, which polls every 1,024 taken
   back-edges.
@@ -220,7 +220,7 @@ the back-edge poll.
 With max-procs workers this starves one worker, not the program: peers keep
 running. It becomes visible when such nests outnumber the workers, or when a
 single-worker configuration runs one. To hand the worker back from a long
-counted kernel, call one of the program's own functions in its outer loop, or
+counted kernel, call one of the program's functions in its outer loop, or
 make the outer loop a `while`; either makes the nest polled at its head.
 `runtime::cohort_cancelled()` is a cancellation check, not a safepoint.
 

@@ -7,8 +7,8 @@ section names the right one.
 
 ## Hashing
 
-`crypto::sha256::hex(bytes)` answers the digest as hex, and `digest`
-answers its bytes. SHA-384, SHA-512, SHA3, and BLAKE3 have the same shape.
+`crypto::sha256::hex(bytes)` returns the digest as hex, and `digest`
+returns its bytes. SHA-384, SHA-512, SHA3, and BLAKE3 have the same shape.
 MD5 and SHA-1 live in `crypto::insecure`, for old formats only.
 
 <!-- output: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824 -->
@@ -22,7 +22,7 @@ fn main() {
 
 ## Passwords
 
-Never store a password or its plain hash. `crypto::password::hash` answers
+Never store a password or its plain hash. `crypto::password::hash` returns
 an Argon2id string that holds its own salt and settings, and `verify`
 compares in constant time:
 
@@ -60,7 +60,7 @@ fn main() {
 ```
 
 Ed25519 signs with a secret key that only you hold, and anyone with the
-public key can check it; `verify` answers `Ok` for a good signature:
+public key can check it; `verify` returns `Ok` for a good signature:
 
 <!-- output: true -->
 ```gossamer

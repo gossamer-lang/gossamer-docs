@@ -35,7 +35,7 @@ It needs Gossamer 0.93.2 or newer.
 | `web::h3` | HTTP/3 over QUIC: a server that takes the same handlers as `std::http`, and a client (with the `h3` feature) |
 | `web::base64url` | The unpadded URL-safe base64 that tokens and cookies carry |
 | `web::i18n` | The language a browser asks for out of those a site has, one typed catalog of messages per language, and dates written in seven languages |
-| `web::media` | Uploads: the type a file's own bytes show, a size limit per kind, and responses that answer range requests |
+| `web::media` | Uploads: a file's type, read from its bytes, a size limit per kind, and responses that answer range requests |
 | `web::feed` | Atom feeds |
 | `web::markdown` | Markdown to HTML that is safe whoever wrote it |
 
@@ -50,7 +50,7 @@ what it captured.
 
 ## Sessions and Tokens
 
-A login answers a signed session cookie and a bearer token. A route reads the
+A login returns a signed session cookie and a bearer token. A route reads the
 session back, and another checks the token:
 
 ```gossamer
@@ -210,7 +210,7 @@ fn main() -> Result<(), errors::Error> {
 }
 ```
 
-A tool's own failure is a result with `is_error` set, which the agent reads. A
+A tool's failure is a result with `is_error` set, which the agent reads. A
 JSON-RPC error means the request itself was wrong.
 
 `mcp::http_handler(server_for)` serves the same protocol over Streamable HTTP
@@ -245,7 +245,7 @@ fn main() -> Result<(), errors::Error> {
 ## Uploads
 
 `media::accept` names what an uploaded file is from its first bytes, never from
-what the upload claims, and holds it to its kind's size limit. `media::respond`
+what the upload claims, and checks it against its kind's size limit. `media::respond`
 sends a stored file back whole or in the range a browser asks for, reading only
 the bytes it sends:
 
@@ -261,7 +261,7 @@ script.
 
 ## Feeds and Markdown
 
-`feed::respond(feed)` answers with an Atom feed. `markdown::render(text)`
+`feed::respond(feed)` responds with an Atom feed. `markdown::render(text)`
 returns HTML for the common core of Markdown plus GitHub's tables, task lists
 and strikethrough. HTML in the text is shown as text, and links keep only
 relative, `http`, `https`, `mailto` and `tel` addresses, so it is safe for text

@@ -15,7 +15,7 @@ Opaque application models and callback captures remain application-owned.
 | Widget states | 256 MiB per store, also session charged | Compact sparse maps; release on owner removal and tab/window disposal |
 | Full text layouts / paragraphs | 16 / 8 MiB per process | Capacity-accounted LRU, oversized bypass |
 | Monochrome / color glyphs | 12,000,000 bytes each | Same; both purge on low memory |
-| Font fallback / loaded-system answers | 2 MiB each | Same |
+| Font fallback / loaded-system lookups | 2 MiB each | Same |
 | OpenType plans / color-wheel rasters | 4 MiB each | Same |
 | Font registry / individual font | 128 / 32 MiB | Atomic batch admission; session-loaded faces release on shutdown; explicit registrations have `unregister` |
 | Font/application catalogs | 16 MiB each | Streaming cancellable walks; bounded individual files and depth |

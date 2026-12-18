@@ -74,21 +74,26 @@ reloads. `./run-site.sh` serves the whole site the way it deploys: the home
 page, the tour, the playground (`--wasm` builds the real VM from the
 Gossamer checkout) and the docs.
 
-`tools/check-docs.gos` holds the docs to the toolchain. Every ` ```gossamer `
-fence must be a program `gos check` accepts. A fence that is a piece of a
-larger program the prose describes is preceded by `<!-- fragment -->`; one
-that shows a rejected program is preceded by `<!-- compile_fail CODE -->` and
-must fail with that diagnostic; one preceded by `<!-- output: TEXT -->` must
-print `TEXT` when run. The markers are HTML comments, so they do not render.
-Fences in the Ecosystem pages are checked in a project that depends on the
-library they document. The tour's lessons and the home page's listings must
+`tools/check-docs.gos` checks the docs against the toolchain. Every ` ```gossamer `
+fence must be a program `gos check` accepts. A marker on the line before a
+fence changes that:
+
+- `<!-- fragment -->`: the fence is a piece of a larger program the prose
+  describes, and is not checked as a whole program.
+- `<!-- compile_fail CODE -->`: the fence shows a rejected program, and must
+  fail with that diagnostic.
+- `<!-- output: TEXT -->`: the fence must print `TEXT` when run.
+
+The markers are HTML comments, so they do not render. Fences in the
+Ecosystem pages are checked in a project that depends on the library they
+document. The tour's lessons and the home page's listings must
 run.
 
-Some pages are generated from Gossamer's sources: the stdlib and language
-reference pages by `gos doc --emit-stdlib docs/stdlib`, which also writes each
-module's item table from the manifest and the checker's signatures, and the
-stdlib overview, coverage matrix, lint and diagnostic catalogues and API
-catalogs by `cargo xtask docs-all --docs DIR`. `tools/generated.sh`
+Some pages are generated from Gossamer's sources. `gos doc --emit-stdlib
+docs/stdlib` writes the stdlib and language reference pages, including each
+module's item table. `cargo xtask docs-all --docs DIR` writes the stdlib
+overview, the coverage matrix, the lint and diagnostic catalogues and the API
+catalogs. `tools/generated.sh`
 regenerates all of them from the Gossamer checkout, and with `--check` fails
 when a page drifts, a description names a library path no module declares, or
 a documented feature has no page.

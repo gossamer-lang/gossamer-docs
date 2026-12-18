@@ -45,7 +45,7 @@ milliseconds with `gos run` and build to one native binary with
 | Integer division | `7 // 2`, `-7 // 2` is `-4` | `7 / 2`, `-7 / 2` is `-3` (toward zero); `div_euclid` floors |
 | Remainder | `-7 % 2` is `1` | `-7 % 2` is `-1`; `rem_euclid` matches Python |
 | Powers | `2 ** 10`, `x ** 0.5` | `2.pow(10)`, `x.sqrt()` |
-| Shared read-only value | a module-level config every function reads | `Frozen<Config>`: `Frozen::new(config)`, shared by count |
+| Shared read-only value | a module-level config every function reads | `Frozen<Config>`: `Frozen::new(config)`; copies are cheap and read-only |
 | Tasks | `asyncio.create_task(work())` | <code>spawn(&#124;&#124; work())</code> inside a `cohort { }` |
 | Waiting for tasks | `await asyncio.gather(a(), b())` | `cohort { }` with a `spawn` for each |
 | Entry point | `if __name__ == "__main__":` | statements at the top of the entry file, or `fn main()` |
@@ -96,8 +96,8 @@ they become the body of an implicit `fn main()`.
 ## Values, Not References
 
 Assigning a list in Python gives a second name for the same list. In
-Gossamer, assignment and argument passing give a value of its own, so a
-function cannot change a caller's list by surprise:
+Gossamer, assignment and argument passing copy the value, so a function
+cannot change a caller's list by surprise:
 
 ```python
 a = [1, 2]
@@ -132,7 +132,7 @@ fn main() {
 
 ## F-Strings
 
-Python's f-strings port almost unchanged. A placeholder holds any
+Python's f-strings port almost unchanged. A placeholder can contain any
 expression, with the format specs Python uses:
 
 ```python
@@ -150,8 +150,8 @@ println(f"{items.len()} items")
 
 Inside a placeholder, Python spellings change with the rest of the
 language: `len(items)` is `items.len()`, `.2f` is `.2`, and `{x=}` has no
-counterpart. `{:?}` plays the part of `!r`. `{}` renders any value, lists,
-dicts and structs included, so there is no `__str__` to write unless you
+counterpart. `{:?}` does the job of `!r`. `{}` renders any value, including
+lists, dicts and structs, so there is no `__str__` to write unless you
 want to override it with `impl Display`. An `Option` is the exception: take
 the value out first, or write `{name:?}` to show `Some(..)` or `None`.
 
@@ -211,7 +211,7 @@ println(f"{parsed:?}")
 ```
 
 A generator function with `yield` becomes a struct with
-`impl Iterator`, whose `next` answers the next value or `None`; it then
+`impl Iterator`, whose `next` returns the next value or `None`; it then
 works in `for` and with every chain method.
 
 ## Classes
@@ -328,7 +328,7 @@ let cfg = match read_config(path) {
 }
 ```
 
-`int(s)` raising `ValueError` becomes `s.to_i64()` answering `None`. Reserve
+`int(s)` raising `ValueError` becomes `s.to_i64()` returning `None`. Reserve
 `panic` for a broken invariant, the way an `assert` is used.
 
 ## Numbers
@@ -379,7 +379,7 @@ fn fnv1a(data: String) -> u32 {
 (Unicode scalars), as Python's `len(s)` and `s[i]` do; `s.byte_len()`,
 `s.byte_at(i)`, and `s.bytes()` work in bytes, like `s.encode()`. Do not mix
 the two. `bytes` is `Vec<u8>`, and strings cannot be changed in place:
-`s.replace(old, new)` answers a new string, as in Python.
+`s.replace(old, new)` returns a new string, as in Python.
 
 ```gos
 use std::{errors, fs}
@@ -397,10 +397,10 @@ fn main() -> Result<(), errors::Error> {
 ## Concurrency
 
 There is no `async` or `await` (GP0061), so no function needs a second
-color. A call that waits on the network or a file blocks only its own
+color. A call that waits on the network or a file blocks only its
 goroutine, and goroutines run in parallel on every core, with no global
 interpreter lock. A `cohort { }` is `asyncio.gather` and a `TaskGroup` in
-one: it joins every goroutine spawned in it on every exit and answers the
+one: it joins every goroutine spawned in it on every exit and returns the
 first failure, which cancels the rest. Outside `main`, a `spawn` sits inside
 one (GT0086).
 
@@ -424,8 +424,8 @@ fn fetch_both(a: String, b: String) -> Result<(), errors::Error> {
 }
 ```
 
-`join()` answers whether the goroutine finished, and the second `?` takes
-`http::get`'s own `Result` apart. A `queue.Queue` between producers and a
+`join()` returns a `Result` that says whether the goroutine finished, and
+the second `?` unwraps the `Result` from `http::get`. A `queue.Queue` between producers and a
 consumer is a channel; closing it ends the consumer's loop:
 
 <!-- output: 3 -->

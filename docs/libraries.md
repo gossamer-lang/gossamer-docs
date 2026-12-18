@@ -166,11 +166,10 @@ pgsql_gos = { git = "https://github.com/gossamer-lang/pgsql-gos", tag = "v1.2.3"
 A `version` requirement belongs to a registry dependency, which resolves
 within it; writing one beside `git` is rejected rather than silently ignored.
 There are two spellings and no third: `"1.2.3"` (or `"=1.2.3"`) is exactly
-that version, and `"^1.2.3"` is that version or any later one. A bare literal
-pins because a manifest that names a version and gets a different one is a
-surprise nobody asked for, and `^` has no ceiling because a ceiling would be a
-guess about code that has not been written yet - `project.lock` is where a
-reproducible graph is recorded. A third
+that version, and `"^1.2.3"` is that version or any later one. A bare version
+pins, because getting a different version than the manifest names would be a
+surprise. `^` has no upper bound, because a bound would be a guess about code
+nobody has written yet. For a reproducible build, rely on `project.lock`. A third
 source form names an archive directly, pinned by digest:
 
 ```toml

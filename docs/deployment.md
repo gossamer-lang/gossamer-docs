@@ -206,10 +206,10 @@ For shipping to a log aggregator that doesn't read the journal:
 ### GOMAXPROCS-equivalent
 
 Gossamer reads the OS CPU count at startup and runs up to that many
-scheduler threads, starting them as goroutines call for them, as Go
-does: an idle service runs a handful of threads, and one with work for
-every core runs a thread per core. A worker idle for 10 s exits, down to
-one, so threads started for a burst are given back. Override the bound with
+scheduler threads, as Go does, starting each one only when goroutines need
+it. An idle service runs a handful of threads; one with work for every core
+runs a thread per core. A worker idle for 10 s exits (down to one), so
+threads started for a burst go away again. Override the bound with
 `GOSSAMER_MAX_PROCS`:
 
 ```sh
@@ -260,7 +260,7 @@ page faults under churn.
 ## Health check / readiness
 
 A typical HTTP service exposes a liveness route and a readiness route. The
-readiness route answers from `lifecycle::is_ready()`, which is false before
+readiness route reports `lifecycle::is_ready()`, which is false before
 `lifecycle::ready()` and once shutdown begins, so the probe fails ahead of the
 drain:
 

@@ -22,7 +22,7 @@ JVM-hosted and does not use exceptions or `suspend`; it uses explicit
 | Data classes | `data class User(val name: String, val age: Int)` | `struct User { name: String, age: i64 }` |
 | Constructing a value | `User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
 | Copy with a change | `u.copy(age = 37)` | `User { age: 37, ..u }` |
-| Shared read-only value | a `val` holding config that every request reads | `Frozen<Config>`: `Frozen::new(config)`, shared by count |
+| Shared read-only value | a `val` holding config that every request reads | `Frozen<Config>`: `Frozen::new(config)`; copies are cheap and read-only |
 | Sealed classes | `sealed class Outcome` with subclasses | `enum Outcome { Win(String), Loss(String), Draw }` |
 | Companion objects | `companion object { fun local() = ... }` | An associated function: `Connection::local()` |
 | Singletons | `object Registry` | A `static` of a `sync` type, or a value passed in |
@@ -126,7 +126,7 @@ let line = f"{user.name} is {user.age} ({ratio:.2})"
 let size = f"{items.len()} items"
 ```
 
-`{}` renders any value, collections and structs included, the way a data
+`{}` renders any value, including collections and structs, the way a data
 class's `toString()` does; `{:?}` quotes strings and shows structure. `{{`
 and `}}` write braces, and `f"""..."""` is the multiline form.
 
@@ -242,7 +242,7 @@ let cfg = match read_config(path) {
 ## Collections
 
 Kotlin collection chains port as method chains. `map` and `filter` on a
-`Vec` answer a `Vec`, as Kotlin's list operations do; `iter()` makes the
+`Vec` return a `Vec`, as Kotlin's list operations do; `iter()` makes the
 chain lazy, like `asSequence()`. Collecting into `Option<Vec<T>>` stops at
 the first `None`, which replaces `mapNotNull` plus a size check.
 
@@ -302,7 +302,7 @@ if let Some(result) = rx.recv() {
 Structured concurrency is `cohort { }`, Kotlin's `coroutineScope`: it joins
 every goroutine spawned in it on every exit, and its value is the first
 failure, which cancels the rest. Outside `main`, a `spawn` sits inside one
-(GT0086). `async` / `await` are declined keywords (GP0061); a `spawn` answers
+(GT0086). `async` / `await` are declined keywords (GP0061); a `spawn` returns
 a handle whose `join()` is the await.
 
 ```gos
@@ -440,8 +440,8 @@ pub(package) fn round_trip(a: Amount) -> i64 { a.normalize() }
 
 A `pub` type may keep private methods and private fields, so a struct with any
 private field can only be built by the module that declares it. Importing does
-not widen anything: a `use` is a spelling convenience, and visibility is
-decided by where the name is used.
+change anything: a `use` only shortens a name, and visibility depends on
+where the name is used.
 
 Coming from Kotlin: `pub(package)` is `internal`, `pub` is
 `public`, and no annotation is closer to `private` than to Kotlin's default -

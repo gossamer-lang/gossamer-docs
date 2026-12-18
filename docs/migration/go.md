@@ -13,7 +13,7 @@ more explicit types and errors.
 | --- | --- | --- | --- |
 | Functions | `func add(a, b int) int { return a + b }` | `fn add(a: i64, b: i64) -> i64 { a + b }` | The last expression is the value; `return` leaves early. |
 | Variables | `x := 5`, then `x++` | `let mut x = 5`, then `x += 1` | `let x = 5` when it never changes. |
-| Multiple results | `q, r := divmod(7, 2)` | `let q, r = divmod(7, 2)` | The function answers a tuple, `-> (i64, i64)`. |
+| Multiple results | `q, r := divmod(7, 2)` | `let q, r = divmod(7, 2)` | The function returns a tuple, `-> (i64, i64)`. |
 | Counting loops | `for i := 0; i < n; i++` | `for i in 0..n` | `0..=n` includes `n`. |
 | Ranging | `for i, x := range xs` | `for (i, x) in xs.iter().enumerate()` | `for x in xs` when the index is not needed. |
 | Switch | `switch x { case 1, 2: ... default: ... }` | `match x { 1 | 2 => .., _ => .. }` | `match` is an expression, and must cover every case. |
@@ -21,7 +21,7 @@ more explicit types and errors.
 | Struct literals | `Point{X: 1, Y: 2}`, `Point{1, 2}` | `Point { x: 1, y: 2 }` | Every field by name. |
 | Zero values | `Config{}` with zero fields | `Config {}` when every field declares a default | A field default: `port: i64 = 8080`. |
 | Methods | `func (p Point) Norm() float64` | `fn norm(&self) -> f64` in the struct's body | `&mut self` for a pointer receiver that writes. |
-| Pointers | `*Config` passed to write through | `&mut Config`, spelled at the call: `f(&mut cfg)` | There is no `nil` pointer. |
+| Pointers | `*Config` passed to write through | `&mut Config`, written at the call too: `f(&mut cfg)` | There is no `nil` pointer. |
 | Shared read-only value | `*Config` every handler reads | `Frozen<Config>`: `Frozen::new(cfg)` | Writing through one is a compile error. |
 | Interfaces | `type Reader interface { Read([]byte) int }` | `trait Reader { fn read(&mut self, buf: &mut [u8]) -> i64 }` | Implemented by name: `impl Reader for File`. |
 | Sum types | an interface plus a type switch | `enum Msg { Data(String), Quit }` and `match` | The compiler checks every variant is handled. |
@@ -138,7 +138,7 @@ expression in each placeholder, and `format`, `println`, and `eprintln` fill
 
 A placeholder takes a spec after its first top-level `:`:
 `f"{total / n:.2}"`. `{}` renders any value,
-nested collections and structs included, so there is no `Stringer` to write;
+including nested collections and structs, so there is no `Stringer` to write;
 `impl Display for T { fn fmt(&self) -> String }` overrides it.
 
 ## Errors
@@ -237,7 +237,7 @@ fn fetch_both(a: String, b: String) -> Result<(), errors::Error> {
 ```
 
 `select` is Go-shaped, with Go's `v, ok := <-rx` spelled as the
-`Option` the receive answers:
+`Option` the receive returns:
 
 <!-- fragment -->
 ```gos
@@ -314,7 +314,7 @@ fn count_users() -> Result<i64, errors::Error> {
 
 Gossamer keeps ordinary loops for side effects and early returns.
 Transformations chain on the collection: `map` and `filter` on a `Vec`
-answer a `Vec`, and `iter()` makes the chain lazy.
+return a `Vec`, and `iter()` makes the chain lazy.
 
 ```gos
 let xs = #[1, 2, 3, 4, 5]
@@ -411,8 +411,8 @@ pub(package) fn round_trip(a: Amount) -> i64 { a.normalize() }
 
 A `pub` type may keep private methods and private fields, so a struct with any
 private field can only be built by the module that declares it. Importing does
-not widen anything: a `use` is a spelling convenience, and visibility is
-decided by where the name is used.
+change anything: a `use` only shortens a name, and visibility depends on
+where the name is used.
 
 Coming from Go, the biggest change is that visibility is
 declared, not inferred from capitalization. `Amount` and `amount` are equally

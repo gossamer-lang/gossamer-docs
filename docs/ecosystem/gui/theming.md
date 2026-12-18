@@ -2,7 +2,7 @@
 
 Widgets paint from a `Theme`, never from literals: colors, type, sizes,
 shadows, timings and icons are tokens, so a palette swap, a density change,
-200% text or an application's own look reaches every control.
+200% text or an application's custom look reaches every control.
 
 ## Palettes
 

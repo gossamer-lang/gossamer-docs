@@ -26,7 +26,7 @@ highlights.
 
 For an asynchronous source the widget waits `debounce_ms` after typing stops,
 then emits `UiMsg::CompletionRequest(id, request, query, revision)`. The
-application answers with `Effect::Complete(id, request, items, error)`, from
+application replies with `Effect::Complete(id, request, items, error)`, from
 `update` or after work on a worker goroutine. Results for anything but the
 latest request, for a text revision the field has moved past, or for a widget
 that has gone away, are dropped, even when the provider ignored cancellation.

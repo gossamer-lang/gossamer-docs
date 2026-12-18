@@ -24,7 +24,7 @@ types is a `trait`, a missing value is an `Option<T>`, and a failure is a
 | Pattern matching | `switch (x) { case A a -> ...; }` | `match x { ... }` |
 | Records | `record User(String name, int age) {}` | `struct User { name: String, age: i64 }` |
 | Constructing a value | `new User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
-| Shared read-only value | `static final Config CONFIG` every class reads | `Frozen<Config>`: `Frozen::new(config)`, shared by count |
+| Shared read-only value | `static final Config CONFIG` every class reads | `Frozen<Config>`: `Frozen::new(config)`; copies are cheap and read-only |
 | Sealed hierarchies | `sealed interface Shape permits Circle, Rect` | `enum Shape { Circle(f64), Rect { w: f64, h: f64 } }` |
 | Interfaces | `interface Area { double area(); }` | `trait Area { fn area(&self) -> f64 }` |
 | Inheritance | `class Dog extends Animal` | None: a trait for shared behaviour, a field for shared data |
@@ -85,7 +85,7 @@ parentheses.
 ## Values, Not References
 
 Every Java object variable is a reference, so two names can see one object.
-In Gossamer, assignment and argument passing give a value of its own:
+In Gossamer, assignment and argument passing copy the value:
 
 ```java
 var a = new ArrayList<>(List.of(1, 2));
@@ -103,7 +103,7 @@ println(f"{b}")
 ```
 
 Passing a collection copies nothing a callee only reads. A function that must
-change its caller's value takes `&mut T`, and the call site spells it:
+change its caller's value takes `&mut T`, and the call site writes `&mut` too:
 
 ```gos
 fn add_default(tags: &mut Vec<String>) {
@@ -137,7 +137,7 @@ let line = f"{user.name} is {user.age} ({ratio:.2})"
 let size = f"{items.len()} items"
 ```
 
-`{}` renders any value, collections and structs included, the way a record's
+`{}` renders any value, including collections and structs, the way a record's
 `toString()` does; `{:?}` quotes strings. `{{` and `}}` write braces, and
 `f"""..."""` is the multiline form, like a Java text block.
 
@@ -205,8 +205,8 @@ fn main() {
 }
 ```
 
-There is no inheritance. Behaviour two types share is a trait both
-implement; data two types share is a struct one holds as a field. Generic
+There is no inheritance. Behaviour two types have in common is a trait both
+implement; data they have in common is a struct each keeps as a field. Generic
 code names the traits it needs, `fn largest<T: Ord>(xs: [T]) -> T`, where
 Java writes `<T extends Comparable<T>>`. There is no `dyn` dispatch: where
 Java holds a `List<Shape>` of mixed classes, Gossamer holds a `Vec<Shape>` of
@@ -278,7 +278,7 @@ where Java writes an `if (x == null) return;` guard.
 
 ## Exceptions To Result
 
-A method that `throws` becomes a function answering `Result<T, E>`, and `?`
+A method that `throws` becomes a function returning `Result<T, E>`, and `?`
 passes a failure to the caller, as an undeclared rethrow does:
 
 ```java
@@ -318,7 +318,7 @@ reference goes.
 
 ## Streams To Collection Methods
 
-`map` and `filter` on a `Vec` answer a `Vec`, so a stream pipeline that ends
+`map` and `filter` on a `Vec` return a `Vec`, so a stream pipeline that ends
 in `toList()` is a plain method chain. `iter()` makes the chain lazy, like
 `stream()`, and ends with a terminal such as `sum`, `count`, or `collect`:
 

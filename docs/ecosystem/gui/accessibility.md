@@ -25,10 +25,10 @@ of a decorated subtree. A `Custom` widget declares its own `role` and `label`.
 `Effect::Announce(text)` speaks a status message through assistive technology
 without moving focus, for results that appear away from the focus (a save
 finished, a search found nothing). Toasts and dialogs announce themselves the
-same way. Assistive technology hears at most one announcement every 750 ms: a
-repeat of what was just said is dropped, and a burst keeps its newest three,
-spoken in order, so status chatter never buries speech for focus and caret
-moves. `Session::spoken()` answers what was actually said.
+same way. Assistive technology hears at most one announcement every 750 ms. A
+repeat of what was just said is dropped, and from a burst only the newest
+three are spoken, in order, so status messages never drown out what is said
+about focus and caret moves. `Session::spoken()` returns what was actually said.
 
 Keep controls reachable by keyboard (see [keyboard](keyboard.md)): every
 focusable control is in the Tab order, and a modal dialog keeps focus inside
@@ -43,7 +43,7 @@ answer are `alertdialog`s, described by their message and announced with it.
 
 ## Inspecting the tree
 
-`Session::semantics(w)` answers a window's root node and `dump()` its text form,
+`Session::semantics(w)` returns a window's root node and `dump()` its text form,
 one node per line with role, name, value and states:
 
 ```text
@@ -69,7 +69,7 @@ set text, replace text, select text) back to the widget on the UI thread.
 stays off under the offscreen and dummy video drivers, or with
 `GUI_ACCESSIBILITY=off`; `GUI_ACCESSIBILITY=on` forces it on.
 
-On Windows and macOS windowing's providers answer the screen reader
+On Windows and macOS windowing's providers respond to the screen reader
 (`windowing::access`): UI Automation, where each element is a COM provider
 with the control patterns its state calls for (Invoke, Toggle, Value,
 RangeValue, ExpandCollapse, SelectionItem), and NSAccessibility, where each

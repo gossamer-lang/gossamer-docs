@@ -54,10 +54,11 @@ To write a literal brace, double it: `{{` and `}}`.
 
 ## Printing any value
 
-`{}` prints any value but an `Option` or a `Result`, including collections,
-structs, and enums, in the same form you would write to build it. An `Option`
-inside a collection keeps that form; one on its own has no `{}` text, so take
-the value out first, or write `{x:?}` to show `Some(..)` or `None`:
+`{}` prints any value, including collections, structs, and enums, in the
+same form you would write to build it. The exception is an `Option` or a
+`Result` on its own: `{}` refuses it. Take the value out first, or write
+`{x:?}` to show `Some(..)` or `None`. Inside a collection, an `Option` prints
+as usual:
 
 <!-- output: #[1, 2] {"ada": 1} #[Some("x")] (3, 4) -->
 ```gossamer

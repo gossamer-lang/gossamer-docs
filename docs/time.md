@@ -88,5 +88,5 @@ fn main() -> Result<(), errors::Error> {
 }
 ```
 
-`add_date` answers an `Err` when the new date lands on a time the zone skips
+`add_date` returns an `Err` when the new date lands on a time the zone skips
 or repeats, rather than guessing.

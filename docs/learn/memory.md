@@ -4,10 +4,10 @@ Gossamer frees each value as soon as nothing uses it. You never free memory
 by hand or write lifetimes, and the program never pauses for a garbage
 collector. This page covers the few rules you need to know.
 
-## Every value is your own
+## Assignment copies
 
-Assigning a value or passing it to a function gives the receiver its own
-value. Changing one never changes the other:
+Assigning a value or passing it to a function makes a copy. Changing one
+never changes the other:
 
 <!-- output: #[1, 2] #[1, 2, 3] -->
 ```gossamer
@@ -17,22 +17,22 @@ b.push(3)
 println(f"{a} {b}")
 ```
 
-This holds for numbers, strings, collections, structs, and enums alike.
+This is true of numbers, strings, collections, structs, and enums alike.
 
 Copying a large collection on every assignment would be slow, so Gossamer
-copies only when it has to. A name that only reads the value shares the
+copies only when it has to. A name that only reads the value uses the
 original storage, so passing a list to a function that reads it costs
 nothing. A copy happens when a `let mut` or `mut` name gets the value, and
 even that is skipped when the original is never used again.
 
-`clone()` exists for the rare case where you want a second value from one you
-still plan to change. Passing a value twice never needs it.
+Because assignment already makes a separate copy, you rarely need `clone()`.
+Passing a value twice never needs it.
 
 ## Sharing one value
 
 Put a value that many places read and nothing changes, like a server's
-settings, in a `Frozen`. All copies read the same value, and each copy costs
-one count:
+settings, in a `Frozen`. All copies read the same value, and copying it is
+cheap however big the value is:
 
 <!-- output: 8080 8080 -->
 ```gossamer
@@ -87,8 +87,8 @@ zero, the value is freed on the spot. You can tell exactly when that happens,
 which matters for things like files and connections.
 
 A type that implements `Drop` gets a `drop` method that runs at that moment.
-Such a type is a shared handle: assigning it shares the one value instead of
-copying it, and `drop` runs once, when the last holder goes away:
+Such a type is a shared handle: after assigning it, both names refer to the
+same value, and `drop` runs once, when the last name using it goes away:
 
 <!-- output: using db\nreleased db\ndone -->
 ```gossamer

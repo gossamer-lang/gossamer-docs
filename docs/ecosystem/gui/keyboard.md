@@ -79,9 +79,10 @@ over a control the press did not start on. Radio groups and segmented
 controls move their choice with the arrows (Left and Right swap in
 right-to-left layouts), skip disabled options and wrap at the ends; choosing
 the option already chosen reports nothing. A menu button opens its menu on
-Enter, Space or Down, a split button on Down or a press on its arrow part
-(Enter and Space run its main action), and a press on either while its menu is
-open closes the menu; so does a press on a select whose list is open. A
+Enter, Space or Down. A split button opens its menu on Down or a press on its
+arrow part; Enter and Space run its main action. Pressing either kind while
+its menu is open closes the menu, and so does pressing a select whose list is
+open. A
 disclosure header opens and closes its section with Enter or Space. A banner's
 buttons (its actions, then Dismiss) are reached with Left and Right and run
 with Enter or Space; Escape or Delete dismisses it. A toolbar is one Tab stop:

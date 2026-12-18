@@ -28,7 +28,7 @@ channels instead of `async` / `await` over `Task`.
 | Records | `record User(string Name, int Age);` | `struct User { name: String, age: i64 }` |
 | Constructing a value | `new User("Ada", 36)` | `User { name: "Ada", age: 36 }` |
 | Nondestructive mutation | `u with { Age = 37 }` | `User { age: 37, ..u }` |
-| Shared read-only value | `static readonly Config Config` every class reads | `Frozen<Config>`: `Frozen::new(config)`, shared by count |
+| Shared read-only value | `static readonly Config Config` every class reads | `Frozen<Config>`: `Frozen::new(config)`; copies are cheap and read-only |
 | Interfaces | `interface IArea { double Area(); }` | `trait Area { fn area(&self) -> f64 }` |
 | Inheritance | `class Dog : Animal` | None: a trait for shared behaviour, a field for shared data |
 | Closed hierarchies | `abstract record Shape;` with derived records | `enum Shape { ... }` |
@@ -89,9 +89,9 @@ private, with a method that checks it on the way in.
 ## Values, Not References
 
 A C# `class` is a reference type, so two names can see one object, while a
-`struct` is copied. Every Gossamer type behaves like a C# `struct` from the
-reader's side: assignment and argument passing give a value of its own, and
-copying a large collection costs nothing until one side writes it.
+`struct` is copied. Every Gossamer type behaves like a C# `struct`: assignment and argument
+passing copy the value, and copying a large collection costs nothing until
+one side changes it.
 
 ```csharp
 var a = new List<int> { 1, 2 };
@@ -108,7 +108,7 @@ println(f"{a}")
 println(f"{b}")
 ```
 
-A `ref` parameter is `&mut T`, spelled at the call site as C# spells `ref`:
+A `ref` parameter is `&mut T`, and the call site writes `&mut` where C# writes `ref`:
 
 ```gos
 fn add_default(tags: &mut Vec<String>) {
@@ -122,7 +122,7 @@ fn main() {
 }
 ```
 
-There is no `out`: a function with two results answers a tuple,
+There is no `out`: a function with two results returns a tuple,
 `let quotient, remainder = div_rem(7, 2)`.
 
 ## Interpolated Strings
@@ -140,7 +140,7 @@ ones:
 | `$"{{"` | `f"{{"` |
 | `$"""..."""` raw string | `f"""..."""` |
 
-`{}` renders any value, collections and structs included, the way a record's
+`{}` renders any value, including collections and structs, the way a record's
 `ToString()` does; `{:?}` quotes strings.
 
 ## Records And Classes To Structs
@@ -287,12 +287,12 @@ if let Some(n) = name {
 ```
 
 `let Some(n) = name else { return }` leaves early when the value is absent,
-and `?` on an `Option` inside a function answering `Option` is the `?.`
+and `?` on an `Option` inside a function returning `Option` is the `?.`
 chain.
 
 ## Exceptions To Result
 
-A method that throws becomes a function answering `Result<T, E>`, and `?`
+A method that throws becomes a function returning `Result<T, E>`, and `?`
 passes a failure to the caller:
 
 ```csharp
@@ -333,7 +333,7 @@ which runs at every exit of its block, or a struct with `impl Drop`, whose
 
 ## LINQ To Collection Methods
 
-`map` and `filter` on a `Vec` answer a `Vec`, so a query that ends in
+`map` and `filter` on a `Vec` return a `Vec`, so a query that ends in
 `ToList()` is a plain method chain. `iter()` makes the chain lazy, like an
 `IEnumerable`, and ends with a terminal such as `sum`, `count`, `any`, or
 `collect`:
@@ -369,7 +369,7 @@ let top = ranked.iter().take(3).collect()
 
 Gossamer has no `async` or `await`, so there are no colored functions: any
 function can block on I/O, and the scheduler runs other goroutines meanwhile.
-`spawn` starts work and answers a handle whose `join()` is the `await`.
+`spawn` starts work and returns a handle whose `join()` is the `await`.
 `cohort { }` is `Task.WhenAll` with structure: it joins every goroutine spawned
 inside it on every exit, and the first failure cancels the rest. Outside
 `main`, a `spawn` sits inside one (GT0086).
@@ -403,7 +403,7 @@ fn main() {
 
 A `CancellationToken` is the cohort itself: when one goroutine fails, or a
 `cohort(timeout: ms)` header runs out, the rest are cancelled, a pending
-`recv` answers `None`, and `sleep` returns early. Long computation polls
+`recv` returns `None`, and `sleep` returns early. Long computation polls
 `runtime::cohort_cancelled()`. A `Channel<T>` from
 `System.Threading.Channels` is a channel:
 

@@ -89,7 +89,7 @@ In precedence order:
 cache's opt-out. `gos cache`, `gos cache --prune`, and `gos clean
 --frontend` report and reclaim these directories under the `frontend` class,
 and the daily background trim (`gos cache --trim`, scheduled by
-`GOS_CACHE_TRIM`) holds the shared one to its cap. A blob read from the cache
+`GOS_CACHE_TRIM`) keeps the shared one under its cap. A blob read from the cache
 has its modification time refreshed, at most hourly, so the least recently
 used blobs go first.
 
