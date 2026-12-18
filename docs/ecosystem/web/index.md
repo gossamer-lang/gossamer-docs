@@ -7,20 +7,24 @@ application builds on top of them.
 
 ```toml
 [dependencies]
-"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.1.0" }
+"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.2.0" }
 ```
 
 ```gossamer
 use web::{jwt, session}
 ```
 
-It needs Gossamer 0.93.0 or newer.
+It needs Gossamer 0.93.2 or newer.
 
 | Module | What it does |
 |---|---|
 | `web::session` | Session cookies, signed (readable, tamper-proof) or sealed with AES-256-GCM, or server-side sessions behind a `Backend` |
 | `web::csrf` | Cross-site request forgery checks: a signed double-submit token and an origin check |
 | `web::jwt` | JSON Web Tokens: HS256/384/512, ES256 and EdDSA, with expiry, issuer and audience checks |
+| `web::jwks` | JSON Web Key Sets: an identity provider's public keys, fetched and refreshed, and tokens checked against the key their `kid` names |
+| `web::oidc` | Signing in with another site: OpenID Connect discovery, the authorization code flow with PKCE, and ID token checks |
+| `web::totp` | One-time codes from authenticator apps (RFC 6238), and the `otpauth://` link they scan |
+| `web::qr` | QR codes as inline SVG |
 | `web::validate` | Field validation that reports every problem at once, nested structs included, and a password rule |
 | `web::form` | HTML forms bound to a struct, with what was typed and each field's errors kept for showing the form again |
 | `web::mail` | Email over SMTP (STARTTLS or implicit TLS), and console and folder mailers for development |
@@ -35,9 +39,10 @@ It needs Gossamer 0.93.0 or newer.
 | `web::feed` | Atom feeds |
 | `web::markdown` | Markdown to HTML that is safe whoever wrote it |
 
-The package carries a Rust binding for JWT signatures, which `gos`
-builds with Cargo the first time a program uses it, so a Rust toolchain must
-be installed. It needs Gossamer 0.91.0 or newer.
+The package carries a Rust binding for JWT signatures, JSON Web Keys, the
+HMAC-SHA-1 that authenticator apps use, and QR codes, which `gos` builds with
+Cargo the first time a program uses it, so a Rust toolchain must be
+installed.
 
 Application state needs no library: build the router from closures that
 capture the pool, the cache and the configuration, and each handler reads
@@ -84,6 +89,58 @@ fn main() -> Result<(), errors::Error> {
 `session::Store` keeps its cookie signed by default. `session::encrypted(key)`
 seals it with a 32-byte key, so the client can neither read nor change it. The
 cookie is sent only over HTTPS unless the store sets `secure: false`.
+
+## Identity Providers and Authenticator Apps
+
+`web::jwks` checks a token an identity provider issued against the provider's
+published keys. The keys are fetched on first use, kept for the response's
+`max-age`, and fetched again when a token names a key the set lacks:
+
+<!-- fragment -->
+```gossamer
+use web::jwks
+
+let keys = jwks::Remote::new("https://login.example.com/.well-known/jwks.json")
+let expect = jwks::Expect { issuer: "https://login.example.com/", audiences: #["https://api.example.com"] }
+let claims = keys.verify(token, expect)?
+```
+
+A key verifies only the algorithms of its type (RSA keys RS256 to RS512, P-256
+keys ES256, Ed25519 keys EdDSA), and HMAC tokens are refused.
+
+`web::oidc` signs a visitor in with another site. Keep `state`, `nonce` and the
+PKCE verifier in the session, send the visitor to `authorize_url`, then
+exchange the code the provider sends back:
+
+<!-- fragment -->
+```gossamer
+use web::{jwks, oidc}
+
+let p = oidc::discover("https://accounts.google.com")?
+let pkce = oidc::pkce()?
+let state = oidc::random_token()?
+let nonce = oidc::random_token()?
+let to = oidc::authorize_url(p, oidc::AuthRequest { client_id, redirect_uri, scopes: #["openid", "email"], state, nonce, code_challenge: pkce.challenge })
+// ... at redirect_uri, after checking the returned state:
+let tokens = oidc::exchange(p, oidc::Client { id: client_id, secret }, code, redirect_uri, pkce.verifier)?
+let claims = oidc::verify_id_token(jwks::Remote::new(p.jwks_uri), tokens.id_token, p.issuer, client_id, nonce)?
+```
+
+A provider without OpenID Connect (GitHub) is an `oidc::Provider` with its
+endpoints filled in; read the user with `oidc::userinfo(p, tokens.access_token)`.
+
+`web::totp` makes and checks authenticator app codes. `verify` returns the
+time step a code matched; keep the last one and refuse a code whose step is
+not later, so each code works once. `web::qr` draws the setup link:
+
+<!-- fragment -->
+```gossamer
+use web::{qr, totp}
+
+let secret = totp::new_secret()?
+let image = qr::svg(totp::uri(secret, "Example", "ada@example.com"))?
+if let Some(step) = totp::verify(secret, code, time::now() / 1000) { .. }
+```
 
 ## Validation
 
