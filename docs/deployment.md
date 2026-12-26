@@ -103,7 +103,6 @@ Restart=on-failure
 RestartSec=5s
 
 # Environment
-Environment="GOSSAMER_LOG=info"
 Environment="LISTEN_ADDR=0.0.0.0:8080"
 
 # Hardening
@@ -221,10 +220,12 @@ Set this in the systemd unit's `Environment=` line.
 ### Stack size per goroutine
 
 Goroutines are stackful coroutines multiplexed M:N onto the worker
-thread pool, not OS threads - a blocked goroutine costs its stack of
-mmap'd address space, not a thread. Each goroutine reserves 1 MiB by default;
-pages are committed as they are touched. Tune the reservation with
-`GOSSAMER_GOROUTINE_STACK` (minimum 32 KiB):
+thread pool, not OS threads - a blocked goroutine costs the stack pages its
+frames touched, not a thread. A goroutine starts on a short stack beside
+others and continues on a large one when it needs the room, up to 1 GiB, or
+half the memory the service may use where that is less. To give every
+goroutine one stack of a fixed size instead, set `GOSSAMER_GOROUTINE_STACK`
+(minimum 32 KiB):
 
 ```sh
 GOSSAMER_GOROUTINE_STACK=2097152 ./myservice  # 2 MiB stacks

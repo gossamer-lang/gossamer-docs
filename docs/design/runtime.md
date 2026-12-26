@@ -130,7 +130,7 @@ A `MultiScheduler` owns:
 `spawn(|| expr(args))` is a real stackful coroutine. Construction:
 
 1. `gossamer_runtime::sched_global::spawn(closure)` allocates a
-   1 MiB `corosensei::Coroutine` stack (override:
+   `corosensei::Coroutine` stack of up to 1 GiB (override:
    `GOSSAMER_GOROUTINE_STACK=N`). The stack is an `mmap` reservation
    fronted by a guard page; the OS commits pages on first touch, so
    resident memory tracks the depth a goroutine actually uses rather
@@ -155,9 +155,9 @@ migrate between OS threads while suspended, so a goroutine resumes on
 the worker it first landed on.
 
 A blocked goroutine costs only the few KiB of stack its shallow
-frame actually touched - not an OS thread, and not the 1 MiB
+frame actually touched - not an OS thread, and not its whole
 reservation. Thousands of concurrent goroutines stay in the tens of
-MiB of resident memory; the 1 MiB reservations consume address space
+MiB of resident memory; the reservations consume address space
 (abundant on 64-bit) that never becomes resident until used. The
 [Goroutine stack model](goroutine_stacks.md) note explains why this
 guard-page / lazy-commit scheme was chosen over Go-style copyable
@@ -235,28 +235,32 @@ terminal calls, and third-party binding code still require effect-ledger audit.
 
 ## Netpoller
 
-`gossamer-runtime::sched::poller::OsPoller` wraps `mio` (epoll on
+`gossamer-runtime::netpoll::Poller` wraps `mio` (epoll on
 Linux, kqueue on macOS / BSD, IOCP on Windows). Each scheduler
 worker has a poller of its own: a worker with nothing to run blocks in
 it until a descriptor is ready or its earliest timer is due, and the
 goroutines that become runnable resume on that worker. Threads outside
-the scheduler share one more poller, driven by a `gos-netpoller` thread
-started the first time it is needed. Timers (`time::sleep`,
+the scheduler share one more poller, driven by a `gos-netpoll` thread.
+HTTP/2, the bytecode VM's sockets, and timers armed off a worker use a
+separate one (`sched::poller::OsPoller`, a `gos-netpoller` thread). Both
+threads start the first time they are needed. Timers (`time::sleep`,
 `time::after`, I/O deadlines) live in the same pollers. Every
 `os::signal::on` subscription is relayed by one `gos-sig` thread.
 
 ## HTTP server
 
-`gossamer-std::http::server::run` and the compiled-tier
-`gos_rt_http_serve` both:
+The bytecode VM's server (`gossamer-std::http`) gives each accepted
+connection a goroutine. The compiled tiers' server (`gos_rt_http_serve` and
+`http::Server`) does not:
 
-- bind a non-blocking `TcpListener`,
-- park on the netpoller for accept readiness,
-- spawn each accepted connection as a goroutine via
-  `sched_global::spawn`,
-- read / write under the netpoller - `WouldBlock` parks the
-  goroutine; the worker thread immediately picks up another
-  connection.
+- a connection waiting for its next request holds no goroutine and no
+  buffer; it rests in its worker's poller entry for the socket,
+- once a socket is readable, a serving goroutine on that worker reads the
+  request, runs its handler, and writes the response, then takes the next
+  ready connection,
+- a handler that waits parks its goroutine with the request, and the worker
+  calls another goroutine to serve its connections, so a slow handler delays
+  no one else.
 
 Graceful shutdown is driven by:
 

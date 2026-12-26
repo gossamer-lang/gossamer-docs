@@ -3,48 +3,67 @@
 Every goroutine runs on its own stackful coroutine
 ([`gossamer-coro`](https://docs.rs/corosensei) over `corosensei`),
 scheduled M:N across a small pool of worker threads. This note explains
-how those stacks are sized and grown, and why Gossamer uses
-**guard-page / lazy-commit** stacks rather than Go's **copyable** ones.
+how those stacks are sized and grown, and why Gossamer continues a full
+stack on a second one rather than copying it, as Go does.
 
 ## How a goroutine stack works
 
-A new goroutine reserves a fixed range of virtual address space (1 MiB
-by default; override with `GOSSAMER_GOROUTINE_STACK=N`). The range is an
-anonymous `mmap` with a `PROT_NONE` guard page at the low end. Two
-properties follow from that single decision:
+A goroutine of a compiled program starts on a **slot**: 512 KiB of address
+space beside other slots, with a guard page at the low end. Slots are carved
+from arenas of 64 MiB, mapped once and kept. A program that sets
+`GOSSAMER_GOROUTINE_STACK=N`, a library build, and every platform but Linux,
+macOS and the BSDs reserve a whole stack per goroutine instead, as `main`
+does (see below).
 
-- **Lazy commit.** The operating system does not back the reservation
-  with physical pages until the goroutine actually touches them. A
-  goroutine that only ever uses a few hundred bytes of stack costs a few
-  hundred bytes of resident memory, even though its reservation is
-  1 MiB. Resident memory tracks real depth, not the reservation.
-- **The stack never moves.** The reservation is chosen once, at
-  allocation, and its base address is stable for the goroutine's whole
-  life. Nothing ever relocates a live stack.
+- **Lazy commit.** The operating system backs a slot with physical pages
+  only as frames touch them. A goroutine that waits a few calls deep holds
+  one or two pages.
+- **Shared page tables.** Four slots share one page-table page, and all the
+  slots of an arena share one mapping. A goroutine costs about 1 KiB of page
+  tables and no mapping of its own, so the number of goroutines is bounded
+  by memory, not by address space or by the system's mapping limit.
+- **The stack never moves.** A frame keeps its address for as long as it
+  lives. Nothing relocates a live stack.
 
-A byte-budget recursion guard is armed at the shallow entry point of
-each goroutine (and re-armed on every resume, since a goroutine can
-migrate between worker threads). The bytecode VM consults it on every
-call, so runaway recursion there trips a clean `GX0008` diagnostic
-before it can reach the hardware guard page.
+### Continuing on a large stack
 
-Compiled frames do not consult it: neither backend emits a prologue
-safepoint. JIT-compiled and native recursion instead reaches the guard
-page, where the installed handler reports the same `GX0008` code and
-exits with the same status the VM uses, naming the faulting address it
-alone knows. Both paths are deterministic and neither corrupts memory.
+A slot keeps 256 KiB in reserve. Compiled code checks the room left when it
+enters a function that could use the slot up: one that calls itself, directly
+or through others, one a function pointer or the runtime can reach, and one
+at the end of a long chain of calls. The check reads the thread's stack limit
+and compares it with the stack pointer. Functions that only call downward in
+a short chain carry no check.
 
-Checking the budget in compiled prologues was measured and rejected: an
-opaque runtime call at every function entry blocks inlining, and a
-call-heavy benchmark (recursive `fib(40)`, `--release`) went from 0.16 s
-to 0.96 s. The guard page costs nothing until it is hit.
+When the check finds the stack pointer below the limit, the call runs again
+on a **large stack**: address space for the whole stack limit (1 GiB, or half
+the memory the program may use where that is less), committed a page at a
+time. The function's frame on the slot waits for the answer. Nothing on a
+large stack checks again, so recursion past the limit reaches its guard page
+and reports `GX0008`, as it does on `main`.
 
-Because the reservation is generous and commit is lazy, both cheap
-goroutines and deep recursion fall out of the same mechanism: thousands
-of concurrent goroutines stay in the tens of MiB of resident memory,
-while a deeply recursive function (a recursive descent parser, a
-tree walk) runs to a depth bounded only by the reservation, not by a
-small initial stack.
+Three kinds of code take the large stack as soon as they are entered on a
+slot, without comparing anything:
+
+- a function whose own frame is large (an array of thousands of elements
+  held by value), because its frame cannot be made before a check;
+- a function that calls C or a Rust binding, because that code checks
+  nothing and may need more than the reserve;
+- runtime code that walks a value as deep as the program built it (dropping,
+  comparing, hashing or printing a nested value), once the slot runs low.
+
+A goroutine that waits while it is on a large stack keeps that stack until
+the call returns. Each worker thread keeps one large stack ready, so a call
+that crosses the limit again and again maps nothing.
+
+### `main` and the guard
+
+`main` runs on a stack reserved whole: address space for the stack limit with
+a guard page at the low end. A byte-budget recursion guard is armed at the
+shallow entry point of each goroutine and travels with it across worker
+threads. The bytecode VM consults it on every call, so runaway recursion
+there reports `GX0008` before it can reach the guard page. Compiled recursion
+that runs out of a large stack reaches the guard page, where the installed
+handler reports the same `GX0008` and exits with the same status.
 
 ## Why not copyable stacks (Go's approach)
 
@@ -81,35 +100,22 @@ price is much higher here than in Go:
   copying frames" is three different problems across the three tiers,
   and unifying them is awkward.
 
-Guard-page / lazy-commit stacks sidestep all three: no stack maps, no
-FFI pinning problem (the stack never moves), and the same reservation
-model works uniformly under every tier.
+Short stacks that continue on a large one sidestep all three: no stack maps,
+no FFI pinning problem (no frame ever moves, and foreign code runs on the
+large stack), and the VM keeps its own frames as before.
 
 ## Tradeoffs
 
-| Property | Copyable stacks (Go) | Guard-page growth (Gossamer) |
+| Property | Copyable stacks (Go) | Slots that continue (Gossamer) |
 |---|---|---|
-| Cheap idle goroutines | Best (KB-scale minimum) | Good (small committed floor) |
-| Deep recursion | Yes (grows unbounded) | Yes (up to the reservation) |
+| Cheap idle goroutines | Best (KB-scale minimum) | Good (one or two pages, about 1 KiB of page tables) |
+| Deep recursion | Yes (grows unbounded) | Yes (up to the stack limit) |
 | Stack maps required | Yes (large, per-backend) | No |
-| Safe with native FFI | Needs a system-stack escape hatch | Yes (stack never moves) |
-| Can shrink / maximum density | Yes | No (address space held, pages lazy) |
-| Effort and risk to build | Very high | Low to moderate |
+| Safe with native FFI | Needs a system-stack escape hatch | Yes (foreign code runs on the large stack) |
+| Cost in compiled code | A check in most functions | A check in functions that can recurse or be reached through a pointer |
+| A call that crosses the limit in a loop | Free after the copy | Switches stacks on each crossing |
 
-The one column Gossamer gives up is the last-but-one: a guard-page stack
-cannot shrink, and its density is bounded by **address space** rather
-than by physical memory. On a 64-bit host address space is abundant, so
-this only becomes a first-order constraint at extreme goroutine counts
-(tens of millions of simultaneously live goroutines) or in a very tight
-embedded memory budget. In those regimes copyable stacks pull ahead -
-and even there, the native-FFI escape hatch would still be owed.
-
-## When this decision would be revisited
-
-Copyable stacks become the right investment only if goroutine density at
-the 10-million-plus scale, or resident memory per idle goroutine in an
-embedded deployment, becomes a first-order goal - and only alongside a
-willingness to build precise stack maps across both compiled backends
-and a system-stack escape hatch for native calls. Until then, guard-page
-on-demand growth is the Go-competitive path that fits Gossamer's
-reference-counted, FFI-first, tri-tier design.
+A goroutine's floor is a page, not the few hundred bytes a copied stack can
+shrink to, and a call that sits exactly at the limit switches stacks each
+time it is made. Copyable stacks would win on both, at the price of stack
+maps in two backends.
