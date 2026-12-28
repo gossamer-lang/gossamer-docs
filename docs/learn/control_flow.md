@@ -72,6 +72,18 @@ for name in names {
 }
 ```
 
+To change the elements, loop over `&mut` of the list. `*n` reads and
+writes the element:
+
+<!-- output: #[2, 4, 6] -->
+```gossamer
+let mut numbers = #[1, 2, 3]
+for n in &mut numbers {
+    *n *= 2
+}
+println(numbers)
+```
+
 `enumerate` gives you each position along with the value:
 
 <!-- output: 0: ada\n1: grace -->

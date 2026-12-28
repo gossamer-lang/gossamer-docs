@@ -25,7 +25,7 @@ hello/
 [project]
 id = "example.com/hello"
 version = "0.1.0"
-gossamer-version = "^v0.94.7"
+gossamer-version = "^v0.94.8"
 
 [dependencies]
 ```

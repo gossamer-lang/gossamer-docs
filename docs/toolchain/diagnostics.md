@@ -260,6 +260,7 @@ prints the same text. This page is generated from
 | [`GT0158`](#gt0158) | Types | `&mut r` was written where `r` is already a `&mut` reference, such as a list tail bound by matching on a `&mut` list. |
 | [`GT0159`](#gt0159) | Types | Code wrote through a `Frozen<T>`: it assigned a field, called a mutating method on it or a field, or took `&mut` of a field. |
 | [`GT0160`](#gt0160) | Types | A type name was written where a value is expected: a primitive such as `i64`, a prelude or standard library type such as `Vec` or `time::Duration`, an enum, a trait, a `type` or `newtype` name, or a type parameter. |
+| [`GT0161`](#gt0161) | Types | A `for` loop walked `&mut` of a map, a set, or a `String`. |
 | [`GX0001`](#gx0001) | Runtime | An operation received a value of an incompatible type. |
 | [`GX0002`](#gx0002) | Runtime | A name resolved at parse/resolve time to nothing callable at runtime. |
 | [`GX0003`](#gx0003) | Runtime | A call supplied the wrong number of arguments for the callee's declared arity. |
@@ -2729,6 +2730,15 @@ as `i64`, a prelude or standard library type such as `Vec` or
 type parameter. A type is named in a type position (`let n: i64`)
 or as the head of a longer path (`i64::MAX`, `Shape::Circle(2.0)`).
 Write the value: a literal, a constructor, or a variant.
+
+## `GT0161` <a id="gt0161"></a>
+
+**Types**
+
+A `for` loop walked `&mut` of a map, a set, or a `String`. Those
+hand the loop their elements to read, so the `&mut` does nothing.
+To change a map's values, write by key:
+`for k in m.keys() { m[k] += 1 }`. `--fix` drops the `&mut`.
 
 ## `GX0001` <a id="gx0001"></a>
 

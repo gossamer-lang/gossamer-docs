@@ -21,3 +21,48 @@ fn main() {
     println(xs)  // #[1, 3]
 }
 ```
+
+## Changing the elements
+
+`for x in &mut xs` binds a `&mut` to each element of a `Vec`, a fixed array, a
+slice, or a window (`&mut xs[1..4]`), so the body changes the elements in
+place, whatever type they hold:
+
+```gossamer
+struct Player {
+    name: String
+    scores: Vec<i64>
+}
+
+fn main() {
+    let mut numbers = #[1, 2, 3]
+    for n in &mut numbers { *n *= 10 }
+    println(numbers)  // #[10, 20, 30]
+
+    let mut players = #[Player { name: "Ada", scores: #[] }]
+    for p in &mut players { p.scores.push(7) }
+    println(players[0].scores)  // #[7]
+}
+```
+
+A tuple or struct pattern binds a `&mut` to each part it names:
+
+```gossamer
+fn main() {
+    let mut pairs = #[(1, 2), (3, 4)]
+    for (a, b) in &mut pairs { *b += *a }
+    println(pairs)  // #[(1, 3), (3, 7)]
+}
+```
+
+A map, a set, and a `String` give a loop their elements to read, so `&mut` of
+one there is [`GT0161`](../toolchain/diagnostics.md#gt0161). Write a map's
+values by key:
+
+```gossamer
+fn main() {
+    let mut stock = { "pear": 1, "plum": 4 }
+    for name in stock.keys() { stock[name] += 1 }
+    println(stock["plum"])  // 5
+}
+```
