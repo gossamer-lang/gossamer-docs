@@ -215,6 +215,8 @@ threads started for a burst go away again. Override the bound with
 GOSSAMER_MAX_PROCS=4 ./myservice
 ```
 
+The bound stops at four threads per CPU, and at 256.
+
 Set this in the systemd unit's `Environment=` line.
 
 ### Stack size per goroutine
@@ -246,7 +248,7 @@ Use `Weak<T>` to break cycles when cross-tier reclamation matters. `arena { }`
 regions free short-lived graphs wholesale.
 
 There is no tracing collector or GC tuning knob. Resident memory is still
-affected by allocator retention, fixed stack reservations, uncollectable
+affected by allocator retention, goroutine stacks, uncollectable
 cycles, JIT code, and caches, so size container limits from measured service
 peaks rather than assuming RSS immediately follows the live object graph.
 
@@ -365,10 +367,10 @@ Each asset carries its signature as a Sigstore bundle beside it,
 workflow's identity:
 
 ```sh
-cosign verify-blob --bundle gos-0.86.1-linux-x86_64.tar.gz.sigstore.json \
-  --certificate-identity https://github.com/gossamer-lang/gossamer/.github/workflows/release.yml@refs/tags/v0.86.1 \
+cosign verify-blob --bundle gos-0.94.6-linux-x86_64.tar.gz.sigstore.json \
+  --certificate-identity https://github.com/gossamer-lang/gossamer/.github/workflows/release.yml@refs/tags/v0.94.6 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  gos-0.86.1-linux-x86_64.tar.gz
+  gos-0.94.6-linux-x86_64.tar.gz
 ```
 
 ## Cross-references

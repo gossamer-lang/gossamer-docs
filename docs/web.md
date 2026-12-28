@@ -34,8 +34,9 @@ fn main() -> Result<(), errors::Error> {
 ```
 
 `r.header_value(name)` reads a header whatever its case and returns `""`
-when it is absent. `r.query_pairs` holds the decoded query string, and
-`r.body` the request body as text.
+when it is absent. `r.query_value(name)` returns the first decoded value of a
+query parameter as an `Option`, and `r.query_pairs` holds all of them.
+`r.body` is the request body as text.
 
 ## Server settings
 
@@ -156,7 +157,9 @@ fn main() -> Result<(), errors::Error> {
 
 Keep a page's HTML in its own `.html` file, and read it while compiling with
 `comptime { fs::read_to_string("page.html").unwrap() }` so the binary carries
-it.
+it. The path is relative to the source file. To read from another folder of the
+project, start the path with `env::project_dir()`, which returns the folder
+that holds `project.toml` while the program compiles.
 
 ## What is not in the standard library
 

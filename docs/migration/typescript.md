@@ -425,10 +425,11 @@ zero, as `Math.trunc(a / b)` does.
 
 | TypeScript | Gossamer |
 | --- | --- |
-| `Math.floor(a / b)` on integers | `a.div_euclid(b)` for non-negative results, or `a / b` toward zero |
+| `Math.floor(a / b)` on integers | `a.div_euclid(b)` for a positive `b`; `a / b` rounds toward zero |
 | `a % b` | `a % b`, the sign of `a`; `a.rem_euclid(b)` for `0..b` |
 | `x | 0`, `Math.imul(a, b)` | `x as% i32`, `a *% b` on `i32` |
 | `Number.MAX_SAFE_INTEGER` | `i64::MAX`, with no gap |
+| `2 ** 10` | `2.pow(10)`; `**` is GP0061 |
 | `10n ** 30n` | `math::big::Int`, or `i128` when it fits |
 | `0.1 + 0.2 === 0.3` | `math::Decimal` for exact decimals |
 | `Number(x)` on an integer | `x as f64` |

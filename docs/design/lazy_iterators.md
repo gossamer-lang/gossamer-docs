@@ -7,27 +7,27 @@ traverses them eagerly: `xs.map(f)` and `iter::map(xs, f)` return a `Vec`, and
 
 ## Goals
 
-The public protocol supports lazy `map`, `filter`, `take`, `skip`,
-`enumerate`, `chain`, and `zip` without allocating an intermediate `Vec`.
+The public protocol supports lazy `map`, `filter`, `filter_map`, `flat_map`,
+`take`, `take_while`, `skip`, `enumerate`, `chain`, and `zip` without
+allocating an intermediate `Vec`.
 Terminal operations stop the source as soon as their result is known and
 preserve the same closure call order in the VM, Cranelift JIT, and LLVM.
 
-The built-in protocol and supported adapters are public in this release.
-User-defined iterator implementations, extra adapters such as `filter_map` and
-`flat_map`, and dynamic iterator trait objects are deferred until
-representation and optimization data are available.
+A type of your own joins the protocol with `impl Iterator`: it works in `for`
+and gains the same adapters and terminals. There are no iterator trait
+objects, since Gossamer has no `dyn`.
 
 ## Source ownership
 
 An iterator is a linear state value. Calling `next(&mut self)` mutates its
 cursor and returns `Option<Item>`.
 
-- `RangeIter` owns its integer cursor and optional bounds. An open upper bound
-  follows Rust overflow behavior: debug builds panic before yielding
-  `i64::MAX`; release builds yield `i64::MAX`, wrap to `i64::MIN`, and
-  continue.
+- `RangeIter` owns its integer cursor and optional bounds. A range with no
+  upper bound panics before yielding `i64::MAX`, on every tier and in release
+  builds.
 - `SliceIter<'a, T>` borrows an immutable slice. Structural mutation of the
-  source `Vec` is rejected while this iterator is live.
+  source `Vec` is rejected while this iterator is live. An iterator over a
+  fixed array walks the elements the array held when it was made.
 - `VecIntoIter<T>` owns the source allocation and moves each element out once.
 - Adapter states own their upstream iterator and closure. They do not expose
   the upstream state separately.
@@ -89,10 +89,8 @@ adapters only when a terminal requests an item. Adapter closures are called only
 for items that reach the adapter.
 
 Cranelift JIT and LLVM AOT use the same public contract through opaque runtime
-handles for the supported 0.30 surface. Scalar `Iterator<i64>` pipelines cover
-sources, `map`, `filter`, `take`, `skip`, `chain`, and scalar terminals. Pair
-iterator handles cover `enumerate`, `zip`, `collect`, and `count` for
-`(i64, i64)` items. The internal `IterSource`, `IterAdapter`, and `IterNext`
+handles. An iterator can yield any type, and compiled code can advance it with
+`next()`, pass it to a function, and return it, as the VM can. The internal `IterSource`, `IterAdapter`, and `IterNext`
 MIR statements are verified and preserved by optimization passes, but strict
 lowering rejects them if a future lowering path emits them before executable
 backend lowering is added.

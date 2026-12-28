@@ -99,7 +99,7 @@ shared pool. Workers start as goroutines call for them: one at start,
 and another when a goroutine is placed while every started worker
 already has one. The pool's bound defaults to `num_cpus()`, overridable
 via `GOSSAMER_MAX_PROCS=N` or `runtime::set_max_procs(n)` from
-user code. A parked worker sleeps until a wake or its next timer, and
+user code, up to four workers per CPU and 256 in all. A parked worker sleeps until a wake or its next timer, and
 the watchdog sleeps while no worker needs it (on Linux, unless a worker sits
 in a blocking call), so an idle program makes no system calls. A worker
 that has had no goroutine of its own for 10 s exits, down to one, so a
@@ -129,12 +129,12 @@ A `MultiScheduler` owns:
 
 `spawn(|| expr(args))` is a real stackful coroutine. Construction:
 
-1. `gossamer_runtime::sched_global::spawn(closure)` allocates a
-   `corosensei::Coroutine` stack of up to 1 GiB (override:
-   `GOSSAMER_GOROUTINE_STACK=N`). The stack is an `mmap` reservation
-   fronted by a guard page; the OS commits pages on first touch, so
-   resident memory tracks the depth a goroutine actually uses rather
-   than the reservation. See [Goroutine stack model](goroutine_stacks.md).
+1. `gossamer_runtime::sched_global::spawn(closure)` takes a 512 KiB stack
+   slot for a `corosensei::Coroutine` on Linux, macOS and the BSDs. The OS
+   commits its pages on first touch, and a call that needs more room
+   continues on a large stack of up to 1 GiB. `GOSSAMER_GOROUTINE_STACK=N`
+   gives every goroutine one stack of a fixed size instead, as Windows always
+   does. See [Goroutine stack model](goroutine_stacks.md).
 2. The coroutine's entry shim publishes its `Yielder` pointer to a
    shared slot, sets the worker's TLS yielder, then runs `closure`.
 3. The scheduler wraps the coroutine in a `GoroutineTask` whose
@@ -154,14 +154,10 @@ task back onto its home worker's inbox. A stackful coroutine cannot
 migrate between OS threads while suspended, so a goroutine resumes on
 the worker it first landed on.
 
-A blocked goroutine costs only the few KiB of stack its shallow
-frame actually touched - not an OS thread, and not its whole
-reservation. Thousands of concurrent goroutines stay in the tens of
-MiB of resident memory; the reservations consume address space
-(abundant on 64-bit) that never becomes resident until used. The
-[Goroutine stack model](goroutine_stacks.md) note explains why this
-guard-page / lazy-commit scheme was chosen over Go-style copyable
-stacks.
+A blocked goroutine costs the stack pages its frames touched and about
+1 KiB of page tables, not an OS thread. The
+[Goroutine stack model](goroutine_stacks.md) note explains why Gossamer
+continues a full stack on a second one instead of copying it, as Go does.
 
 The wake-before-park race window (where `unpark(gid)` arrives
 before the goroutine has actually been moved into `parked`) is
@@ -260,7 +256,15 @@ connection a goroutine. The compiled tiers' server (`gos_rt_http_serve` and
   ready connection,
 - a handler that waits parks its goroutine with the request, and the worker
   calls another goroutine to serve its connections, so a slow handler delays
-  no one else.
+  no one else,
+- between handlers, the runtime does its own work on the worker thread's
+  stack instead of a waiting goroutine's.
+
+`http::router` splits a request's path once and compares it with each route's
+segments. A table of more than 64 routes keeps a tree of path segments with
+one node for each literal or `{name}` step, and a lookup visits only the
+branches that match. When several routes match, the one registered first
+answers, whatever the size of the table.
 
 Graceful shutdown is driven by:
 

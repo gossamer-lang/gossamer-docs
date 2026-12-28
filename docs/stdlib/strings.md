@@ -2,7 +2,7 @@
 
 Status: experimental
 
-String operations.
+Shell words and byte offsets. Every other text operation is a `String` method, such as `s.trim()` or `s.strip_prefix(p)`.
 
 ## Items
 

@@ -259,6 +259,7 @@ prints the same text. This page is generated from
 | [`GT0157`](#gt0157) | Types | A value was assigned to a `&mut` reference binding, as in `r = v` where `r: &mut T`. |
 | [`GT0158`](#gt0158) | Types | `&mut r` was written where `r` is already a `&mut` reference, such as a list tail bound by matching on a `&mut` list. |
 | [`GT0159`](#gt0159) | Types | Code wrote through a `Frozen<T>`: it assigned a field, called a mutating method on it or a field, or took `&mut` of a field. |
+| [`GT0160`](#gt0160) | Types | A type name was written where a value is expected: a primitive such as `i64`, a prelude or standard library type such as `Vec` or `time::Duration`, an enum, a trait, a `type` or `newtype` name, or a type parameter. |
 | [`GX0001`](#gx0001) | Runtime | An operation received a value of an incompatible type. |
 | [`GX0002`](#gx0002) | Runtime | A name resolved at parse/resolve time to nothing callable at runtime. |
 | [`GX0003`](#gx0003) | Runtime | A call supplied the wrong number of arguments for the callee's declared arity. |
@@ -2717,6 +2718,17 @@ Code wrote through a `Frozen<T>`: it assigned a field, called a
 mutating method on it or a field, or took `&mut` of a field. A
 `Frozen` value is read-only. To change it, call `.get()`, change the
 copy, and freeze it with `Frozen::new`.
+
+## `GT0160` <a id="gt0160"></a>
+
+**Types**
+
+A type name was written where a value is expected: a primitive such
+as `i64`, a prelude or standard library type such as `Vec` or
+`time::Duration`, an enum, a trait, a `type` or `newtype` name, or a
+type parameter. A type is named in a type position (`let n: i64`)
+or as the head of a longer path (`i64::MAX`, `Shape::Circle(2.0)`).
+Write the value: a literal, a constructor, or a variant.
 
 ## `GX0001` <a id="gx0001"></a>
 

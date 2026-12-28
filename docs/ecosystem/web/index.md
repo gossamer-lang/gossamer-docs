@@ -284,7 +284,7 @@ http::serve(addr, tracing::traced(tracer, handler))?
 it:
 
 ```toml
-"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.1.0", features = ["h3"] }
+"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.2.0", features = ["h3"] }
 ```
 
 `h3::serve(addr, cert, key, handler)` serves HTTP/3 with the same handlers as

@@ -104,7 +104,7 @@ For receiver methods on built-in types, see [`Methods by type`](../method_suppor
 | [`std::runtime`](runtime.md) | Goroutine / scheduler introspection and tuning. |
 | [`std::slog`](slog.md) | Structured, levelled logging. |
 | [`std::strconv`](strconv.md) | Conversions between strings and primitive numeric types. |
-| [`std::strings`](strings.md) | String operations. |
+| [`std::strings`](strings.md) | Shell words and byte offsets. Every other text operation is a `String` method, such as `s.trim()` or `s.strip_prefix(p)`. |
 | [`std::sync`](sync.md) | Synchronisation primitives beyond channels. State goroutines share and change together lives in a `MutexCell`; `Mutex` guards code. See https://gossamer-lang.org/docs/stdlib/mutex_cell/. |
 | [`std::term`](term.md) | The terminal a program runs in: detection, size, raw mode, and input, on the standard streams or on a descriptor the program opened (`fs::File::fd` of `/dev/tty` or `CONIN$`). Written in Gossamer over the platform C library. |
 | [`std::testing`](testing.md) | Assertions and sub-test harness helpers. |

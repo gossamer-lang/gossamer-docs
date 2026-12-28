@@ -595,7 +595,7 @@
       "name": "std::collections::Vec",
       "kind": "type",
       "signature": null,
-      "description": "Growable contiguous sequence. Vec literals use `[a, b]` and empty Vec literals use `[]`.",
+      "description": "Growable contiguous sequence. Vec literals use `#[a, b]` and empty Vec literals use `#[]`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",
@@ -5341,6 +5341,25 @@
       "reference_status": "catalog_only"
     },
     {
+      "id": "std-env-project-dir",
+      "name": "std::env::project_dir",
+      "kind": "function",
+      "signature": "fn project_dir() -> Option<String>",
+      "description": "Returns the project directory (holding project.toml) while compiling; None at run time.",
+      "lifecycle": "stable",
+      "tier_support": [
+        "not_audited",
+        "not_audited",
+        "not_audited"
+      ],
+      "platform_support": "not_audited",
+      "limits": [],
+      "cookbook_tags": [],
+      "doc_anchor": "stdlib.md#stdenv",
+      "example_id": null,
+      "reference_status": "catalog_only"
+    },
+    {
       "id": "std-env-set-current-dir",
       "name": "std::env::set_current_dir",
       "kind": "function",
@@ -8612,8 +8631,8 @@
       "id": "std-http-middleware-compress-gzip",
       "name": "std::http::middleware::compress_gzip",
       "kind": "function",
-      "signature": "fn compress_gzip(inner: T) -> middleware::Chain",
-      "description": "`compress_gzip(inner) -> Chain` - gzips a response body of 1 KiB or more for a client whose `Accept-Encoding` takes gzip, setting `Content-Encoding: gzip`; a response whose body is large enough to compress gets `Vary: Accept-Encoding`.",
+      "signature": "fn compress_gzip(inner: T, level: i64 = 6) -> middleware::Chain",
+      "description": "`compress_gzip(inner, level: i64 = 6) -> Chain` - gzips, at `level` (`0`, stored, to `9`, smallest), a response body of 1 KiB or more for a client whose `Accept-Encoding` takes gzip, setting `Content-Encoding: gzip`; a response whose body is large enough to compress gets `Vary: Accept-Encoding`.",
       "lifecycle": "experimental",
       "tier_support": [
         "not_audited",

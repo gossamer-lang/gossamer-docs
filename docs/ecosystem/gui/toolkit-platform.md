@@ -77,6 +77,18 @@ controls. Sidebar selection uses `Select`; breadcrumb buttons use `Click`;
 disclosure headers use `Toggle`. The showcase has date/color and navigation
 pages and color/font/date/preferences/wizard dialog launchers.
 
+## Arranging windows
+
+`Effect::Arrange { windows, arrangement, gap }` lays the named windows out over
+the display the first one is on, `gap` units apart. An `Arrangement` is a
+`Grid`, `Columns`, `Rows`, `Main` (the first window along one edge) or
+`Centered` (the first window in the middle). A window that is minimized, docked
+or on another virtual desktop keeps its place. Wayland places windows itself,
+so nothing moves there.
+
+`UiMsg::WindowFullscreenChanged(window, on)` arrives when a window enters or
+leaves fullscreen, whether the application or the desktop asked for it.
+
 ## Localization
 
 `localization::Catalog` supports contexts, integer plural forms and safe

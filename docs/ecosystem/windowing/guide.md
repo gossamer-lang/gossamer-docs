@@ -73,6 +73,12 @@ title, size, limits, position, fullscreen state (desktop or an exclusive
 `RedrawRequested`. `set_hit_test(..)` declares draggable and resizable
 regions of a borderless window's own title bar.
 
+`set_frame(rect)` puts a window, title bar included, on a rectangle of the
+desktop, and `borders()` returns the size of the frame around its content.
+`raise()` brings it to the front without taking the focus, and
+`on_current_desktop()` says whether it is on the virtual desktop the user is
+on. Wayland places windows itself and reports no frame or desktop.
+
 `app.on_live_resize(|win| ..)` redraws while the user drags a window border
 on Windows and macOS, where the system runs a loop of its own until the drag
 ends and `wait` does not return meanwhile.
@@ -147,6 +153,10 @@ eraser state.
   desktop publishes and that DPI already holds the text factor, it is `None`.
   `tests/preferences/run.sh` checks it against a stand-in portal on all four
   tiers, and on X11 against a nested Xephyr with each source of the scale.
+  `system::own_scope(app_id)` moves the process into a systemd scope of its
+  own on Linux, so stopping the launcher that started it, or one child running
+  out of memory, leaves the application running. Call it before starting any
+  other process.
 - `windowing::tray`: an icon in the system tray with a native menu
   (`app.tray(Some(icon), "tooltip")?`, then `tray.set_menu(entries)`); a
   chosen item arrives as `Event::MenuSelected` with `MenuSource::Tray`.

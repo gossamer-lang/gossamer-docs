@@ -8,21 +8,20 @@ use it, what it replaces, and how narrowly Gossamer itself relies on it.
 
 ## What a native build actually needs
 
-`gos build` and `gos build --release` differ in the external tools they
-call:
+`gos build` and `gos build --release` both compile with LLVM and call the same
+external tools. `--release` runs the full `-O3` pipeline. Each needs:
 
-| Command | Backend | External tools |
-| --- | --- | --- |
-| `gos build` | Cranelift AOT | A C linker only (`cc` / `$CC` / `ld.lld`) |
-| `gos build --release` | LLVM `-O3` | `llc` + `opt` (LLVM 18 and newer; 22 preferred), via `PATH` or `GOS_LLC` / `GOS_LLVM_OPT` |
+- `llc` and `opt` (LLVM 18 and newer; 22 preferred), from `PATH` or
+  `GOS_LLC` / `GOS_LLVM_OPT`;
+- a C linker (`cc`, `$CC` or `ld.lld`).
 
 The `gos` binary links no libLLVM - it shells out to `llc` / `opt` - so
 the toolchain itself is portable regardless of how you build your own
 programs. Two consequences follow:
 
-- **Zig does not replace LLVM.** `gos build --release` needs a real
+- **Zig does not replace LLVM.** `gos build` needs a real
   `llc` / `opt`. Zig bundles clang but not standalone `llc` / `opt`, so
-  it cannot stand in for the `--release` codegen tools.
+  it cannot stand in for them.
 - **Zig can serve as the linker / C driver.** Where a build needs a C
   compiler or a libc sysroot - final linking, or building C
   dependencies such as mimalloc, ring, and zstd - `zig cc` supplies
@@ -59,9 +58,8 @@ For native builds zig is never required:
   dependencies, with no cross-architecture sysroot problem on the
   native target. This is how the static `gos-<version>-linux-x86_64-musl`
   release binary is produced.
-- **`gos build` (Cranelift).** Only a host `cc`.
-- **`gos build --release` (LLVM).** `llc` / `opt` from a system LLVM,
-  or pointed at with `GOS_LLC` / `GOS_LLVM_OPT`.
+- **`gos build`, with or without `--release`.** A host `cc`, and `llc` /
+  `opt` from a system LLVM or from `GOS_LLC` / `GOS_LLVM_OPT`.
 
   **LLVM 18 and newer build the same program.** The emitter writes IR
   every one of those majors parses, and every fixture produces

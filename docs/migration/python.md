@@ -44,7 +44,7 @@ milliseconds with `gos run` and build to one native binary with
 | Printing | `print(x)` | `println(x)` |
 | Integer division | `7 // 2`, `-7 // 2` is `-4` | `7 / 2`, `-7 / 2` is `-3` (toward zero); `div_euclid` floors |
 | Remainder | `-7 % 2` is `1` | `-7 % 2` is `-1`; `rem_euclid` matches Python |
-| Powers | `2 ** 10`, `x ** 0.5` | `2.pow(10)`, `x.sqrt()` |
+| Powers | `2 ** 10`, `x ** 0.5` | `2.pow(10)`, `x.sqrt()`; `**` is GP0061 |
 | Shared read-only value | a module-level config every function reads | `Frozen<Config>`: `Frozen::new(config)`; copies are cheap and read-only |
 | Tasks | `asyncio.create_task(work())` | <code>spawn(&#124;&#124; work())</code> inside a `cohort { }` |
 | Waiting for tasks | `await asyncio.gather(a(), b())` | `cohort { }` with a `spawn` for each |

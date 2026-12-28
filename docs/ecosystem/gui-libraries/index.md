@@ -104,6 +104,7 @@ toolchain builds or what the toolkit loads only when a feature is used.
 
 ## Versions
 
-`gui-gos` 0.4.0 depends on `windowing-gos` at `v0.3.0` and `gui-engine-gos`
-at `v0.5.0`, `gui-engine-gos` 0.5.0 depends on `windowing-gos` at `v0.3.0`, and
-all three require Gossamer `^v0.81.1`. `gos fetch` prepares the tagged dependencies.
+`gui-gos` 0.6.3 depends on `windowing-gos` at `v0.4.8` and `gui-engine-gos`
+at `v0.8.3`, and requires Gossamer `^v0.94.2`. `gui-engine-gos` 0.8.3 depends on
+`windowing-gos` at `v0.4.8`, and both require Gossamer `^v0.93.3`. `gos fetch`
+prepares the tagged dependencies.

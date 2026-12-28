@@ -47,10 +47,10 @@ fn main() {
 ```toml
 # project.toml
 [dependencies]
-"github.com/gossamer-lang/windowing-gos" = { git = "https://github.com/gossamer-lang/windowing-gos", tag = "v0.3.0" }
+"github.com/gossamer-lang/windowing-gos" = { git = "https://github.com/gossamer-lang/windowing-gos", tag = "v0.4.8" }
 ```
 
-Then run `gos fetch`. You need Gossamer 0.81.1 or later, a Rust toolchain, CMake and a
+Then run `gos fetch`. You need Gossamer 0.93.3 or later, a Rust toolchain, CMake and a
 C compiler.
 The first build compiles SDL once; later builds reuse it. On Linux, install
 the X11 and Wayland development headers first:

@@ -8,7 +8,7 @@ Built-in container types.
 
 | Item | Signature | Description |
 |---|---|---|
-| `Vec` | `type Vec` | Growable contiguous sequence. Vec literals use `[a, b]` and empty Vec literals use `[]`. |
+| `Vec` | `type Vec` | Growable contiguous sequence. Vec literals use `#[a, b]` and empty Vec literals use `#[]`. |
 | `Deque` | `type Deque` | Double-ended queue with explicit front/back methods; use `Deque::new()` or `Deque::from([a, b])`. |
 | `Queue` | `type Queue` | FIFO-only queue; use `Queue::new()` or `Queue::from([a, b])`. |
 | `Stack` | `type Stack` | LIFO-only stack; use `Stack::new()` or `Stack::from([a, b])`. |

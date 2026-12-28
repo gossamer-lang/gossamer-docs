@@ -25,12 +25,14 @@ program, `feed` writes a recorded stream straight to the screen. `input` sends
 keystrokes, and `paste` sends text, bracketed when the program asked for
 bracketed paste. `resize`, `scroll`, `select`
 and `copy` behave as in a desktop terminal, and `snapshot` returns the
-visible cells.
+visible cells. A selection stays on its text while the view scrolls and can
+reach into the scrollback, and Select All takes the whole of it.
 
 `UiMsg::Terminal(id, Event)` reports `Title`, `Bell`, `Exited(status)`
 (128 + the signal for a killed program), `Failed` when the program cannot be
 waited for, and `Refused` when a smaller byte limit keeps the screen from
-taking its view's size. Programs also reach the application through it:
+taking its view's size. `Focused` and `Unfocused` say when the view takes and
+gives up keyboard focus, and `Selected(bool)` whether any text is selected. Programs also reach the application through it:
 `Notify(title, body)` for desktop notifications (OSC 9 and 777),
 `Clipboard(text)` and `PrimarySelection(text)` for clipboard writes (OSC 52;
 the terminal never responds to a clipboard read), and `PathActivated(path, line,

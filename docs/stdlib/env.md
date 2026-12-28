@@ -7,6 +7,7 @@ Process environment, command-line arguments, working directory.
 | Item | Signature | Description |
 |---|---|---|
 | `args` | `fn args() -> Vec<String>` | Returns the program's command-line arguments. |
+| `project_dir` | `fn project_dir() -> Option<String>` | Returns the project directory (holding project.toml) while compiling; None at run time. |
 | `program_name` | `fn program_name() -> String` | Returns the path used to invoke the program (argv[0]). |
 | `var` | `fn var(name: String) -> Option<String>` | Returns the value of an environment variable. |
 | `set_var` | `fn set_var(name: String, value: String) -> ()` | Sets an environment variable in the current process. |
