@@ -261,6 +261,7 @@ prints the same text. This page is generated from
 | [`GT0159`](#gt0159) | Types | Code wrote through a `Frozen<T>`: it assigned a field, called a mutating method on it or a field, or took `&mut` of a field. |
 | [`GT0160`](#gt0160) | Types | A type name was written where a value is expected: a primitive such as `i64`, a prelude or standard library type such as `Vec` or `time::Duration`, an enum, a trait, a `type` or `newtype` name, or a type parameter. |
 | [`GT0161`](#gt0161) | Types | A `for` loop walked `&mut` of a map, a set, or a `String`. |
+| [`GT0162`](#gt0162) | Types | An `eq`, `cmp`, `partial_cmp`, `fmt` or `hash` written for a type with a const parameter used that parameter, and no array field of the type has it as its length. |
 | [`GX0001`](#gx0001) | Runtime | An operation received a value of an incompatible type. |
 | [`GX0002`](#gx0002) | Runtime | A name resolved at parse/resolve time to nothing callable at runtime. |
 | [`GX0003`](#gx0003) | Runtime | A call supplied the wrong number of arguments for the callee's declared arity. |
@@ -1977,6 +1978,11 @@ nothing decides the parameter's type. The field's layout depends on
 that type: annotate the parameter, `|r: http::Request| r.path`, or
 pass the closure where its parameter type is known.
 
+The same code marks a pattern on a `&mut` value whose payload type is
+decided only later: `let mut o = None`, then `if let Some(x) = &mut o`,
+then `o = Some(1)`. A number binds as a copy and a list as a `&mut`,
+so write the type at the declaration: `let mut o: Option<i64> = None`.
+
 ## `GT0093` <a id="gt0093"></a>
 
 **Types**
@@ -2739,6 +2745,17 @@ A `for` loop walked `&mut` of a map, a set, or a `String`. Those
 hand the loop their elements to read, so the `&mut` does nothing.
 To change a map's values, write by key:
 `for k in m.keys() { m[k] += 1 }`. `--fix` drops the `&mut`.
+
+## `GT0162` <a id="gt0162"></a>
+
+**Types**
+
+An `eq`, `cmp`, `partial_cmp`, `fmt` or `hash` written for a type with
+a const parameter used that parameter, and no array field of the
+type has it as its length. Lists, maps, sorting and printing call
+these methods with the values alone, so the parameter is unknown
+there. Store it in a field when the value is built, and read the
+field.
 
 ## `GX0001` <a id="gx0001"></a>
 

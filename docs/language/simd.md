@@ -74,8 +74,9 @@ sum answers the same bits on the bytecode VM, the JIT, and a native build.
 
 ## Windows over a sequence
 
-`Simd::load(xs, offset)` reads `N` lanes of a `Vec`, a slice, or a fixed array,
-and `v.store(&mut xs, offset)` writes them back through `&mut`. The window is
+`Simd::load(xs, offset)` reads `N` lanes of a `Vec`, a slice, a fixed array,
+or an `ffi::View` over C memory, and `v.store(&mut xs, offset)` writes them
+back through `&mut`. The window is
 checked once: an `offset` whose window reaches past either end panics with the
 same message on every tier, before any lane is read or written.
 `Simd::load_or(xs, offset, fill)` never panics: lanes outside `xs` read `fill`,
