@@ -1,12 +1,12 @@
 # Standard library compared
 
-What each language ships in its standard distribution, row by row, for Gossamer 0.94.11, Rust, Go, Python, C#, Java, Zig, and Ruby. The rows are the capabilities programs reach for; the point is to show where Gossamer has a gap, and where it ships what the others leave to packages.
+What each language ships in its standard distribution, row by row, for Gossamer 0.94.12, Rust, Go, Python, C#, Java, Zig, and Ruby. The rows are the capabilities programs reach for; the point is to show where Gossamer has a gap, and where it ships what the others leave to packages.
 
 !!! info "What counts as the standard library"
 
     Only what installs with the toolchain, before any package manager runs.
 
-    - **Gossamer 0.94.11**: the `std` modules listed in the [module reference](stdlib/index.md).
+    - **Gossamer 0.94.12**: the `std` modules listed in the [module reference](stdlib/index.md).
     - **Rust 1.95**: `std` only; crates.io crates are packages.
     - **Go 1.25**: the standard library; `golang.org/x` modules are packages.
     - **Python 3.14**: the standard library; PyPI is packages.
@@ -23,7 +23,7 @@ How many of the 128 capabilities below each standard library covers.
 
 <div class="cov-summary">
 <div class="cov-card cov-card--gos">
-<div class="cov-card__name">Gossamer <span>0.94.11</span></div>
+<div class="cov-card__name">Gossamer <span>0.94.12</span></div>
 <div class="cov-card__big">104<span> / 128</span></div>
 <div class="cov-card__sub">2 partial, 0 3rd party, 11 missing, 11 by design</div>
 <div class="cov-bar" aria-hidden="true">

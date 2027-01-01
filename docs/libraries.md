@@ -31,11 +31,11 @@ Rust](rust_bindings.md)).
 id      = "example.com/widget"
 version = "0.1.0"
 # Which toolchain this project is written against, matching the release
-# tag. A bare version names that toolchain and no other; `^v0.94.11`
+# tag. A bare version names that toolchain and no other; `^v0.94.12`
 # names it as a floor and accepts every later one. `gos new` stamps a
 # floor. A toolchain the requirement does not accept refuses to build
 # the project rather than failing later on a surface it does not have.
-gossamer-version = "^v0.94.11"
+gossamer-version = "^v0.94.12"
 authors = ["Leslie Tungsten <ltungsten@example.com>"]
 license = "Apache-2.0"
 # Whether the program may call C through `unsafe extern "C"` declarations,
