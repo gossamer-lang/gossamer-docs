@@ -7,14 +7,14 @@ application builds on top of them.
 
 ```toml
 [dependencies]
-"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.2.0" }
+"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.3.0" }
 ```
 
 ```gossamer
 use web::{jwt, session}
 ```
 
-It needs Gossamer 0.93.2 or newer.
+It needs Gossamer 0.94.12 or newer.
 
 | Module | What it does |
 |---|---|
@@ -30,7 +30,7 @@ It needs Gossamer 0.93.2 or newer.
 | `web::mail` | Email over SMTP (STARTTLS or implicit TLS), and console and folder mailers for development |
 | `web::throttle` | Failure counts over a sliding window, per key |
 | `web::proxy` | The client's address and the site's URL behind a trusted reverse proxy |
-| `web::mcp` | MCP servers for agents: tools and resources over stdio or Streamable HTTP, and JSON Schema from a type |
+| `web::mcp` | MCP servers for agents: tools, resources and prompts over stdio or Streamable HTTP, and JSON Schema from a type |
 | `web::tracing` | A handler wrapper that records one span per request with the `trace` library |
 | `web::h3` | HTTP/3 over QUIC: a server that takes the same handlers as `std::http`, and a client (with the `h3` feature) |
 | `web::base64url` | The unpadded URL-safe base64 that tokens and cookies carry |
@@ -180,7 +180,7 @@ fn main() {
 
 ## MCP Servers
 
-`web::mcp` serves tools and resources to agents over the Model Context
+`web::mcp` serves tools, resources and prompts to agents over the Model Context
 Protocol. A tool has a name, a description, the JSON Schema of its arguments,
 and the function that runs a call. `mcp::schema::<T>()` writes the schema of a
 struct:
@@ -213,10 +213,49 @@ fn main() -> Result<(), errors::Error> {
 A tool's failure is a result with `is_error` set, which the agent reads. A
 JSON-RPC error means the request itself was wrong.
 
+A resource is a document at a URI, and its `read` runs each time an agent reads
+it. A `{name}` in the URI makes it a template, and `read` gets what the name
+matched. A prompt is a message a person picks by name in their client, with
+arguments they fill in:
+
+```gossamer
+use {std::errors, web::mcp}
+
+struct Topic {
+    topic: String
+}
+
+fn note(captures: Vec<(String, String)>) -> Result<mcp::Contents, mcp::Refusal> {
+    match captures[0].1 {
+        "1" => Ok(mcp::Contents::Text("Moths fly at night."))
+        _ => Err(mcp::Refusal::NotFound)
+    }
+}
+
+fn outline(arguments: Vec<(String, String)>) -> Result<Vec<mcp::Message>, mcp::Refusal> {
+    Ok(#[mcp::Message { role: mcp::Role::User, text: f"Outline a note about {arguments[0].1}" }])
+}
+
+fn main() -> Result<(), errors::Error> {
+    let server = mcp::Server {
+        name: "notes"
+        version: "1.0.0"
+        resources: #[mcp::Resource { uri: "notes://{id}", name: "note", description: "One note", read: note }]
+        prompts: #[mcp::Prompt { name: "outline", description: "Outlines a note", arguments: mcp::arguments::<Topic>(), get: outline }]
+    }
+    server.serve_stdio()
+}
+```
+
+`mcp::Contents::Binary` returns bytes, such as an image.
+
 `mcp::http_handler(server_for)` serves the same protocol over Streamable HTTP
-inside `std::http`. It builds the server for each request, so the tools a
-caller may call can depend on who the caller is. It issues and checks
-`Mcp-Session-Id`, and ends a session on `DELETE`.
+inside `std::http`. It builds the server for each request, so what an agent
+may use can depend on who the caller is. It keeps no sessions, so several
+processes can serve one endpoint. A web page of another site gets a 403 unless
+`trusted_origins` lists it.
+
+The server speaks MCP `2026-07-28` and the versions before it.
 
 ## Languages
 
@@ -284,7 +323,7 @@ http::serve(addr, tracing::traced(tracer, handler))?
 it:
 
 ```toml
-"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.2.0", features = ["h3"] }
+"github.com/gossamer-lang/web-gos" = { git = "https://github.com/gossamer-lang/web-gos", tag = "v0.3.0", features = ["h3"] }
 ```
 
 `h3::serve(addr, cert, key, handler)` serves HTTP/3 with the same handlers as
